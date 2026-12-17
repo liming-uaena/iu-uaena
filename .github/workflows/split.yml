@@ -1,0 +1,33 @@
+name: split-site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import re,base64,os,hashlib
+          s=''.join(open(f'part{i}.txt',encoding='utf-8').read() for i in range(1,5))
+          os.makedirs('assets',exist_ok=True)
+          ext={'image/jpeg':'jpg','image/png':'png','image/gif':'gif','audio/mpeg':'mp3','application/octet-stream':'mp4'}
+          seen=set()
+          def repl(m):
+              mime,b64=m.group(1),m.group(2)
+              if mime not in ext: return m.group(0)
+              data=base64.b64decode(b64); h=hashlib.sha256(data).hexdigest()[:16]; name=f"{h}.{ext[mime]}"
+              if name not in seen:
+                  open(f'assets/{name}','wb').write(data); seen.add(name)
+              return f'assets/{name}'
+          s=re.sub(r'data:([^;,]+);base64,([A-Za-z0-9+/=]+)',repl,s)
+          open('index.html','w',encoding='utf-8').write(s)
+          for i in range(1,5): os.remove(f'part{i}.txt')
+          print(len(seen))
+          PY
+          git config user.name liming-uaena
+          git config user.email liming-uaena@users.noreply.github.com
+          git add -A
+          git commit -m 'IU complete site'
+          git push
