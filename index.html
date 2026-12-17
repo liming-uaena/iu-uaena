@@ -298,6 +298,58 @@ form.note ::placeholder{color:rgba(84,57,31,.85)}
 .wallnote{color:var(--mut);font-size:14px;margin:18px 4px 0}
 @media(max-width:820px){.wallgrid{grid-template-columns:1fr}.board{padding:26px 16px 28px}.notes{grid-template-columns:1fr 1fr;gap:22px 14px}.notes .note{font-size:18px;min-height:170px;padding:26px 16px 18px}}
 @media(max-width:460px){.notes{grid-template-columns:1fr}}
+/* 便利貼固定大小（置頂歡迎貼除外，保持原樣完整顯示）：點任一張跳小視窗看完整留言＋AI 回覆＋韓文語音 */
+.notes{display:flex;flex-wrap:wrap;justify-content:center}
+.notes .note.pinned{flex:1 1 100%}
+.notes .note:not(.pinned){flex:none;width:232px;height:264px;overflow:hidden;cursor:pointer}
+.notes .note:not(.pinned) .notetext{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.notes .note:not(.pinned):focus-visible{outline:3px solid #7a3a8a;outline-offset:3px}
+.notes .replyhint{margin-top:10px;padding:8px 12px;background:rgba(255,255,255,.66);border:1.5px dashed rgba(122,58,138,.5);border-radius:12px;font-family:"Noto Sans TC",sans-serif;font-size:14px;font-weight:700;color:#7a3a8a;line-height:1.5}
+.notes .noteopen{margin-top:8px;font-family:"Noto Sans TC",sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#8a5a2b;text-align:right}
+@media(max-width:820px){.notes{justify-content:flex-start}.notes .note:not(.pinned){width:calc(50% - 7px);height:240px}}
+@media(max-width:460px){.notes{gap:20px 12px}.notes .note:not(.pinned){width:calc(50% - 6px)}.notes .note:not(.pinned){height:228px;font-size:16px;padding:24px 14px 14px}.notes .stamp{font-size:11px}.notes .who{font-size:15px}}
+.notemodal{position:fixed;inset:0;z-index:120;background:rgba(18,12,28,.8);backdrop-filter:blur(6px);display:none;place-items:center;padding:18px 18px max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px),18px)}
+.notemodal.open{display:grid}
+.notemodal-card{position:relative;width:min(560px,94vw);max-height:88dvh;animation:notepop .32s cubic-bezier(.22,1,.36,1)}
+@keyframes notepop{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+.notemodal-notes{display:block;padding:0}
+.notemodal .notes .note{width:auto;height:auto;max-height:88dvh;overflow:auto;cursor:default;transform:none!important;font-size:20px;padding:38px 26px 24px}
+.notemodal .notes .note .notetext{display:block;overflow:visible}
+.notemodal-close{position:absolute;top:10px;right:10px;z-index:5;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:#7a3a8a;color:#fff;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 6px 16px rgba(0,0,0,.4);transition:transform .18s ease,background .18s ease}
+.notemodal-close:hover{background:#9350a8;transform:scale(1.08) rotate(90deg)}
+.notemodal-close:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.notemodal-card{animation:none}.notemodal-close{transition:none}.notemodal-close:hover{transform:none}}
+/* 便利貼配色改網站主題：深紫／丁香／金色，保留紙感（金色橫線、和紙膠帶、摺角）與底圖淺圖；舊色名對應新色，資料不用改 */
+.note.yellow{--n1:250,226,158;--n2:242,200,121;--note-ink:#43301f;--note-dim:#71501f;--note-accent:#7a3a8a;--note-panel:rgba(255,255,255,.45);--note-shadow:rgba(255,255,255,.55);--note-ok:#1e6b34;--note-err:#a12c2c}
+.note.pink{--n1:124,92,172;--n2:92,64,140;--note-ink:#f8f2ff;--note-dim:#e8dcff;--note-accent:#f2c879;--note-panel:rgba(255,255,255,.16);--note-shadow:rgba(36,26,48,.55);--note-ok:#a8ecc0;--note-err:#ffc4c4}
+.note.mint{--n1:66,47,98;--n2:44,30,70;--note-ink:#f5efe8;--note-dim:#cfc0e8;--note-accent:#f2c879;--note-panel:rgba(255,255,255,.12);--note-shadow:rgba(18,12,28,.6);--note-ok:#a8ecc0;--note-err:#ffc4c4}
+.note.lav{--n1:233,222,255;--n2:206,186,246;--note-ink:#3d2a5c;--note-dim:#5f4785;--note-accent:#7a3a8a;--note-panel:rgba(255,255,255,.5);--note-shadow:rgba(255,255,255,.55);--note-ok:#1e6b34;--note-err:#a12c2c}
+.note.sky{--n1:110,82,150;--n2:84,60,122;--note-ink:#f8f2ff;--note-dim:#e2d4ff;--note-accent:#f2c879;--note-panel:rgba(255,255,255,.15);--note-shadow:rgba(36,26,48,.55);--note-ok:#a8ecc0;--note-err:#ffc4c4}
+.board{background:radial-gradient(circle at 1px 1px,rgba(242,200,121,.16) 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(160deg,#382a4a,#241a30)}
+.note{color:var(--note-ink,#f5efe8);border-color:rgba(242,200,121,.45);background-color:rgb(var(--n2,68,51,90));background-image:radial-gradient(120% 90% at 25% 0%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),repeating-linear-gradient(0deg,transparent 0 30px,rgba(242,200,121,.14) 30px 31px),linear-gradient(175deg,rgba(255,255,255,.1),rgba(36,26,48,.1)),linear-gradient(175deg,rgba(var(--n1,90,64,138),.84),rgba(var(--n2,68,51,90),.9)),var(--photo,none);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -20px 30px rgba(36,26,48,.22),0 16px 30px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.4)}
+.notes .note,form.note{color:var(--note-ink);text-shadow:0 1px 2px var(--note-shadow),0 0 8px var(--note-shadow)}
+form.note{background-position:center,0 14px,center,center,50% 30%}
+.note::before{background:repeating-linear-gradient(45deg,rgba(255,255,255,.35) 0 6px,transparent 6px 12px),linear-gradient(90deg,rgba(242,200,121,.92),rgba(201,155,216,.88) 55%,rgba(139,107,184,.92))}
+.note::after{background:linear-gradient(315deg,rgba(36,26,48,.35),rgba(242,200,121,.75) 58%,rgba(255,255,255,.2))}
+.note .notefoot{color:var(--note-accent);opacity:.9}
+.notes .who,form.note p,.charcount{color:var(--note-dim)}
+.notes .stamp{color:var(--note-accent);background:var(--note-panel)}
+.notes .stamp.iu,.notes .stamp.wait,.notes .stamp.msg{color:var(--note-accent)}
+.notes .stamp.pin{background:linear-gradient(135deg,#f6d47c,#e9b84f 55%,#c9932b);color:#43301f;border-color:transparent;box-shadow:0 4px 10px rgba(201,147,43,.45)}
+.notes .replyblock,.notes .replyhint{background:var(--note-panel);border-color:rgba(242,200,121,.6)}
+.notes .replyblock .who,.notes .ainote,.notes .noteopen,.notes .replyhint{color:var(--note-accent)}
+.notes .voicebtn{background:var(--note-panel);color:var(--note-accent);border-color:var(--note-accent)}
+.notes .voicebtn:hover{background:rgba(255,255,255,.88);color:#7a3a8a}
+.notes .voicebtn:focus-visible{outline-color:var(--glow)}
+form.note input[type=text],form.note textarea{color:var(--note-ink);border-bottom-color:var(--note-dim)}
+form.note textarea{background:repeating-linear-gradient(transparent,transparent 31px,rgba(242,200,121,.35) 32px)}
+form.note input:focus,form.note textarea:focus{border-bottom-color:var(--glow)}
+form.note ::placeholder{color:var(--note-dim)}
+.swatches button{border-color:rgba(242,200,121,.85);box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.swatches button.on{border-color:#fff;box-shadow:0 0 0 2px #f2c879,0 3px 7px rgba(0,0,0,.35)}
+.pinbtn{background:linear-gradient(120deg,#8b6bb8,#a78bca 55%,#c9932b);border-color:rgba(242,200,121,.8);box-shadow:0 4px 10px rgba(36,26,48,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+.pinbtn:focus-visible{outline-color:var(--glow)}
+.formmsg.ok{color:var(--note-ok)}.formmsg.err{color:var(--note-err)}
 @media(prefers-reduced-motion:reduce){.swatches button.on{transform:none}}
 
 /* 演唱會照片底圖：固定在最底層，捲動時視差移動並依序淡入淡出 */
@@ -441,6 +493,21 @@ a.pbtn{text-decoration:none}
 .quizresult .title{font-size:22px;font-weight:900;margin:8px 0}
 .quizresult p{color:rgba(245,239,232,.92);line-height:1.75;margin:0 auto 18px;max-width:520px}
 @media(prefers-reduced-motion:reduce){.quizbar i,.quizopts button{transition:none}.quizopts button:hover:not(:disabled){transform:none}}
+.quizlevels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}
+.quizlevel{text-align:left;padding:14px 16px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.quizlevel b{display:block;font-family:"Noto Serif TC",serif;font-size:19px;line-height:1.35}
+.quizlevel span{display:block;color:var(--dim);font-size:13.5px;line-height:1.5;margin-top:3px}
+.quizlevel small{display:block;color:var(--glow);font-size:12.5px;font-weight:700;letter-spacing:.06em;margin-top:8px}
+.quizlevel:hover{border-color:var(--glow);transform:translateY(-2px)}
+.quizlevel:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.quizlevel.on{background:linear-gradient(135deg,#f6d47c,#e9b84f 55%,#c9932b);border-color:transparent;color:#2a1c00;box-shadow:0 8px 22px rgba(242,200,121,.4)}
+.quizlevel.on span{color:rgba(42,28,0,.78)}
+.quizlevel.on small{color:#5a3d00}
+.quizactions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pbtn.alt{background:rgba(255,255,255,.08);border:1px solid var(--border);box-shadow:none}
+.pbtn.alt:hover{border-color:var(--glow);color:var(--glow)}
+@media(max-width:560px){.quizlevels{grid-template-columns:1fr}.quizlevel{display:flex;align-items:center;gap:12px;padding:12px 16px}.quizlevel b{flex:none}.quizlevel span{flex:1;margin-top:0}.quizlevel small{flex:none;margin-top:0;text-align:right}}
+@media(prefers-reduced-motion:reduce){.quizlevel{transition:none}.quizlevel:hover{transform:none}}
 
 /* 最新消息：10 則詳細卡片＋來源／站內跳轉連結 */
 .newsjump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
@@ -632,6 +699,16 @@ html,body{overflow-x:clip}
 .page.active{display:block;animation:pagein .45s cubic-bezier(.22,1,.36,1)}
 @keyframes pagein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 nav a.on{background:var(--accent-strong);color:#fff}
+/* 上方目錄滑動感：一顆膠囊跟著滑鼠在分頁間平滑滑動，離開後滑回目前頁面；GIF hover 不受影響 */
+nav>.wrap:first-child{position:relative}
+nav b{position:relative;z-index:1}
+nav a{z-index:1;transition:background .15s,color .2s,transform .25s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover){nav a:hover{transform:translateY(-1px) scale(1.03);color:#fff}}
+.navslide{position:absolute;left:0;top:0;z-index:0;border-radius:999px;pointer-events:none;opacity:0;background:linear-gradient(120deg,var(--accent-strong),#b07cc6 55%,#c97bb8);box-shadow:0 6px 18px rgba(139,107,184,.55),0 0 0 1px rgba(242,200,121,.45),0 0 18px rgba(242,200,121,.28);transition:transform .5s cubic-bezier(.22,1.35,.36,1),width .5s cubic-bezier(.22,1.35,.36,1),height .5s cubic-bezier(.22,1.35,.36,1),opacity .3s ease;will-change:transform,width}
+.navslide.show{opacity:1}
+.navslide.noanim{transition:none}
+nav.nav-js a,nav.nav-js a.on,nav.nav-js a:hover{background:transparent}
+@media(prefers-reduced-motion:reduce){.navslide{transition:opacity .01s}nav a{transition:color .01s}nav a:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.page.active{animation:none}}
 
 /* 會滑動的照片牆：自動無限滑動，滑鼠移上去／觸控按住暫停，點照片放大 */
@@ -1098,7 +1175,7 @@ nav a.on{background:var(--accent-strong);color:#fff}
 
 <h3 class="cheersub" id="tour-wall">2027 海報與 MV 照片牆</h3>
 <p class="sub">巡迴海報、〈B-movie〉與〈stranger〉預告畫面、新專輯封面，還有高雄世運、台北大巨蛋、東京巨蛋三座場館。照片牆會自己滑動，滑鼠移上去暫停。</p>
-<div class="slidewall" aria-label="2027 巡演海報與 MV 照片自動滑動牆"><div class="slidetrack" style="animation-duration:38s"><figure class="slidecard"><img src="assets/e351032eb450da66.jpg" alt="2027 IU World Tour Concert「A Known Person」官方巡迴海報" loading="lazy"><figcaption>2027 巡演官方海報</figcaption></figure><figure class="slidecard"><img src="assets/d1528a74c099539d.jpg" alt="IU〈B-movie〉MV 預告畫面，白洋裝站在鮮花欄杆前" loading="lazy"><figcaption>〈B-movie〉MV 預告</figcaption></figure><figure class="slidecard"><img src="assets/74f093b0591c3d54.jpg" alt="IU〈B-movie〉MV Teaser 官方縮圖" loading="lazy"><figcaption>〈B-movie〉預告縮圖</figcaption></figure><figure class="slidecard"><img src="assets/60f54f9d9cc1d72a.jpg" alt="IU〈stranger〉專輯預告片畫面" loading="lazy"><figcaption>〈stranger〉預告片</figcaption></figure><figure class="slidecard"><img src="assets/7b1d6dd500bd66d5.jpg" alt="IU《Unknown Person》巡演海報概念照，正式封面尚未公布" loading="lazy"><figcaption>《Unknown Person》概念照（正式封面未公布）</figcaption></figure><figure class="slidecard"><img src="assets/3509bbbf72eb6811.jpg" alt="IU 先行單曲〈Unknown Planet〉封面" loading="lazy"><figcaption>先行單曲〈Unknown Planet〉</figcaption></figure><figure class="slidecard"><img src="assets/8e04f5756881c23d.jpg" alt="高雄國家體育場（世運主場館）外觀" loading="lazy"><figcaption>高雄國家體育場</figcaption></figure><figure class="slidecard"><img src="assets/bf2c30dd3b9bc473.jpg" alt="台北大巨蛋外觀" loading="lazy"><figcaption>台北大巨蛋</figcaption></figure><figure class="slidecard"><img src="assets/1eefdea6621521fd.jpg" alt="東京巨蛋外觀" loading="lazy"><figcaption>東京巨蛋</figcaption></figure><figure class="slidecard"><img src="assets/e351032eb450da66.jpg" alt="2027 IU World Tour Concert「A Known Person」官方巡迴海報" loading="lazy"><figcaption>2027 巡演官方海報</figcaption></figure><figure class="slidecard"><img src="assets/d1528a74c099539d.jpg" alt="IU〈B-movie〉MV 預告畫面，白洋裝站在鮮花欄杆前" loading="lazy"><figcaption>〈B-movie〉MV 預告</figcaption></figure><figure class="slidecard"><img src="assets/74f093b0591c3d54.jpg" alt="IU〈B-movie〉MV Teaser 官方縮圖" loading="lazy"><figcaption>〈B-movie〉預告縮圖</figcaption></figure><figure class="slidecard"><img src="assets/60f54f9d9cc1d72a.jpg" alt="IU〈stranger〉專輯預告片畫面" loading="lazy"><figcaption>〈stranger〉預告片</figcaption></figure><figure class="slidecard"><img src="assets/7b1d6dd500bd66d5.jpg" alt="IU《Unknown Person》巡演海報概念照，正式封面尚未公布" loading="lazy"><figcaption>《Unknown Person》概念照（正式封面未公布）</figcaption></figure><figure class="slidecard"><img src="assets/3509bbbf72eb6811.jpg" alt="IU 先行單曲〈Unknown Planet〉封面" loading="lazy"><figcaption>先行單曲〈Unknown Planet〉</figcaption></figure><figure class="slidecard"><img src="assets/8e04f5756881c23d.jpg" alt="高雄國家體育場（世運主場館）外觀" loading="lazy"><figcaption>高雄國家體育場</figcaption></figure><figure class="slidecard"><img src="assets/bf2c30dd3b9bc473.jpg" alt="台北大巨蛋外觀" loading="lazy"><figcaption>台北大巨蛋</figcaption></figure><figure class="slidecard"><img src="assets/1eefdea6621521fd.jpg" alt="東京巨蛋外觀" loading="lazy"><figcaption>東京巨蛋</figcaption></figure></div></div>
+<div class="slidewall" aria-label="2027 巡演海報與 MV 照片自動滑動牆"><div class="slidetrack" style="animation-duration:38s"><figure class="slidecard"><img src="assets/e351032eb450da66.jpg" alt="2027 IU World Tour Concert「A Known Person」官方巡迴海報" loading="lazy"><figcaption>2027 巡演官方海報</figcaption></figure><figure class="slidecard"><img src="assets/d1528a74c099539d.jpg" alt="IU〈B-movie〉MV 預告畫面，白洋裝站在鮮花欄杆前" loading="lazy"><figcaption>〈B-movie〉MV 預告</figcaption></figure><figure class="slidecard"><img src="https://i.ytimg.com/vi/cuX6_hAKaIc/hqdefault.jpg" alt="IU〈B-movie〉MV Teaser 官方縮圖" loading="lazy"><figcaption>〈B-movie〉預告縮圖</figcaption></figure><figure class="slidecard"><img src="assets/60f54f9d9cc1d72a.jpg" alt="IU〈stranger〉專輯預告片畫面" loading="lazy"><figcaption>〈stranger〉預告片</figcaption></figure><figure class="slidecard"><img src="assets/7b1d6dd500bd66d5.jpg" alt="IU《Unknown Person》巡演海報概念照，正式封面尚未公布" loading="lazy"><figcaption>《Unknown Person》概念照（正式封面未公布）</figcaption></figure><figure class="slidecard"><img src="assets/3509bbbf72eb6811.jpg" alt="IU 先行單曲〈Unknown Planet〉封面" loading="lazy"><figcaption>先行單曲〈Unknown Planet〉</figcaption></figure><figure class="slidecard"><img src="assets/8e04f5756881c23d.jpg" alt="高雄國家體育場（世運主場館）外觀" loading="lazy"><figcaption>高雄國家體育場</figcaption></figure><figure class="slidecard"><img src="assets/bf2c30dd3b9bc473.jpg" alt="台北大巨蛋外觀" loading="lazy"><figcaption>台北大巨蛋</figcaption></figure><figure class="slidecard"><img src="assets/1eefdea6621521fd.jpg" alt="東京巨蛋外觀" loading="lazy"><figcaption>東京巨蛋</figcaption></figure><figure class="slidecard"><img src="assets/e351032eb450da66.jpg" alt="2027 IU World Tour Concert「A Known Person」官方巡迴海報" loading="lazy"><figcaption>2027 巡演官方海報</figcaption></figure><figure class="slidecard"><img src="assets/d1528a74c099539d.jpg" alt="IU〈B-movie〉MV 預告畫面，白洋裝站在鮮花欄杆前" loading="lazy"><figcaption>〈B-movie〉MV 預告</figcaption></figure><figure class="slidecard"><img src="https://i.ytimg.com/vi/cuX6_hAKaIc/hqdefault.jpg" alt="IU〈B-movie〉MV Teaser 官方縮圖" loading="lazy"><figcaption>〈B-movie〉預告縮圖</figcaption></figure><figure class="slidecard"><img src="assets/60f54f9d9cc1d72a.jpg" alt="IU〈stranger〉專輯預告片畫面" loading="lazy"><figcaption>〈stranger〉預告片</figcaption></figure><figure class="slidecard"><img src="assets/7b1d6dd500bd66d5.jpg" alt="IU《Unknown Person》巡演海報概念照，正式封面尚未公布" loading="lazy"><figcaption>《Unknown Person》概念照（正式封面未公布）</figcaption></figure><figure class="slidecard"><img src="assets/3509bbbf72eb6811.jpg" alt="IU 先行單曲〈Unknown Planet〉封面" loading="lazy"><figcaption>先行單曲〈Unknown Planet〉</figcaption></figure><figure class="slidecard"><img src="assets/8e04f5756881c23d.jpg" alt="高雄國家體育場（世運主場館）外觀" loading="lazy"><figcaption>高雄國家體育場</figcaption></figure><figure class="slidecard"><img src="assets/bf2c30dd3b9bc473.jpg" alt="台北大巨蛋外觀" loading="lazy"><figcaption>台北大巨蛋</figcaption></figure><figure class="slidecard"><img src="assets/1eefdea6621521fd.jpg" alt="東京巨蛋外觀" loading="lazy"><figcaption>東京巨蛋</figcaption></figure></div></div>
 <h3 class="cheersub" id="past-tours">歷年演唱會全紀錄</h3>
 <p class="sub">從 2012 年第一場個人巡演，到 2024 年首度世界巡演、2027 年唱進巨蛋——每一輪巡演的城市、場館與故事都在這裡。資料來源：<a href="https://en.wikipedia.org/wiki/List_of_IU_concert_tours" target="_blank" rel="noopener">List of IU concert tours ↗</a></p>
 <div class="tourmaps">
@@ -1412,7 +1489,7 @@ nav a.on{background:var(--accent-strong);color:#fff}
 
 <section id="wall">
 <h2>寫給知恩：便利貼留言牆</h2>
-<p class="sub">在便利貼上寫下暱稱和想說的話，按「貼上」送出。AI 會定期讀留言，以 IU 知恩的風格把回覆寫回同一張便利貼的下半部，留言和回復貼在一起。本站便利貼的回覆都是 AI 生成內容，不是 IU 本人回覆。每張便利貼底下都墊著一張 IU 桌布照，人物置中透出來——底圖池蒐集了 50 張，每張便利貼隨機抽到不同張，重新整理也會換。</p>
+<p class="sub">在便利貼上寫下暱稱和想說的話，按「貼上」送出。AI 會定期讀留言，以 IU 知恩的風格把回覆寫回同一張便利貼的下半部，留言和回復貼在一起。本站便利貼的回覆都是 AI 生成內容，不是 IU 本人回覆。每張便利貼底下都墊著一張 IU 桌布照，人物置中透出來——底圖池蒐集了 50 張，每張便利貼隨機抽到不同張，重新整理也會換。牆上的便利貼都是固定大小，點任一張就能放大看完整留言、AI 回覆與韓文語音；置頂的歡迎便利貼直接完整顯示。</p>
 <div class="board">
 <div class="wallgrid">
 <form class="note yellow" id="noteform" novalidate>
@@ -1426,11 +1503,11 @@ nav a.on{background:var(--accent-strong);color:#fff}
 <div class="charcount"><span id="charcount">0</span> / 300</div>
 <div class="swatches" role="group" aria-label="便利貼顏色">
 <span>顏色</span>
-<button type="button" data-color="yellow" class="on" style="background:#ffe97a" aria-label="黃色便利貼"></button>
-<button type="button" data-color="pink" style="background:#ffc2da" aria-label="粉色便利貼"></button>
-<button type="button" data-color="mint" style="background:#b7e8c4" aria-label="綠色便利貼"></button>
-<button type="button" data-color="lav" style="background:#d3bfff" aria-label="紫色便利貼"></button>
-<button type="button" data-color="sky" style="background:#b3dcff" aria-label="藍色便利貼"></button>
+<button type="button" data-color="yellow" class="on" style="background:#f2c879" aria-label="金色便利貼"></button>
+<button type="button" data-color="pink" style="background:#7c5cac" aria-label="深丁香便利貼"></button>
+<button type="button" data-color="mint" style="background:#44335a" aria-label="深紫便利貼"></button>
+<button type="button" data-color="lav" style="background:#cdbaf6" aria-label="淺丁香便利貼"></button>
+<button type="button" data-color="sky" style="background:#6e5296" aria-label="紫羅蘭便利貼"></button>
 </div>
 <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <button type="submit" class="pinbtn" id="pinbtn">♪ 貼上留言牆</button>
@@ -1446,17 +1523,47 @@ nav a.on{background:var(--accent-strong);color:#fff}
 
 
 <section id="quiz">
-<h2>你多懂知恩？資深 Uaena 挑戰</h2>
-<p class="sub">12 題加難版：出道細節、創作轉捩點、榜單紀錄、體育場第一人，再加上本週社群事件。每題答完附解析，答對 10 題以上才是資深 Uaena。</p>
+<h2>你多懂知恩？</h2>
+<p class="sub" id="quizsub">先選你的等級：剛入坑輕鬆暖身、Uaena 進階挑戰、資深 Uaena 加難版。每種 10 題，每題答完附解析；隨時可以切換等級重新開始。</p>
 <div class="quizbox">
-<div class="quizmeta"><span id="quizstep">第 1 / 12 題</span><span id="quizscore">得分 0</span></div>
+<div class="quizlevels" role="group" aria-label="選擇測驗難度">
+<button type="button" class="quizlevel on" data-level="newbie" aria-pressed="true"><b>剛入坑</b><span>先認識知恩，輕鬆暖身</span><small>10 題 · 難度 ●○○</small></button>
+<button type="button" class="quizlevel" data-level="uaena" aria-pressed="false"><b>Uaena</b><span>作品與故事，進階挑戰</span><small>10 題 · 難度 ●●○</small></button>
+<button type="button" class="quizlevel" data-level="veteran" aria-pressed="false"><b>資深 Uaena</b><span>紀錄與細節，加難版</span><small>10 題 · 難度 ●●●</small></button>
+</div>
+<div class="quizmeta"><span id="quizstep">剛入坑 · 第 1 / 10 題</span><span id="quizscore">得分 0</span></div>
 <div class="quizbar" aria-hidden="true"><i id="quizbarfill"></i></div>
 <div id="quizmain"></div>
 </div>
 </section>
 <script>
 (function(){
-  var QS=[
+  var LEVELS={
+   newbie:{label:'剛入坑',next:'uaena',nextLabel:'挑戰 Uaena 版',qs:[
+   {q:'IU 的本名是？',o:['李知金（이지금）','李知恩（이지은）','李恩知','金知恩'],a:1,why:'解析：本名李知恩（이지은）。「이지금（知金）」是粉絲叫她的暱稱，後來變成她的社群帳號 dlwlrma 的由來。'},
+   {q:'知恩的生日是哪一天？',o:['1993 年 5 月 6 日','1994 年 5 月 16 日','1993 年 5 月 16 日','1993 年 6 月 16 日'],a:2,why:'解析：1993 年 5 月 16 日出生於首爾。每年 5 月 16 日，Uaena 都會一起慶生，她也常在生日做公益捐款。'},
+   {q:'粉絲名「Uaena」是什麼意思？',o:['You＋愛＋我','IU 的英文縮寫','韓文「宇宙」的意思','應援棒的名字'],a:0,why:'解析：Uaena（유애나）＝ You＋愛（애）＋我（나），意思是「你和我相愛」。從今天起，你也是 Uaena 的一員了。'},
+   {q:'「IU」這個名字的意思是？',o:['韓文「知恩」的拼音','I and You 透過音樂成為一體','出道專輯的名稱','經紀公司的縮寫'],a:1,why:'解析：IU＝「I and You 透過音樂成為一體」，她和聽歌的你，因為音樂連在一起。這也是她一直把粉絲放在心上的原因。'},
+   {q:'知恩幾歲出道？哪一年？',o:['2008 年，15 歲','2010 年，17 歲','2008 年，18 歲','2011 年，18 歲'],a:0,why:'解析：2008 年、15 歲就站上出道舞台。第一首歌反應冷淡，她卻沒有放棄，兩年後迎來大爆發。'},
+   {q:'2010 年讓知恩全國走紅、三段高音的那首歌是？',o:['〈夜信〉','〈BBIBBI〉','〈Celebrity〉','〈Good Day〉'],a:3,why:'解析：〈Good Day〉的三段高音引爆全國，連續五週冠軍，後來還被 Billboard 列為 2010 年代最偉大 K-pop 歌曲第一名。去應援專區跟著喊一次吧。'},
+   {q:'Uaena 的應援色是？',o:['粉紅色','霓虹／萊姆綠','天藍色','丁香紫'],a:1,why:'解析：應援色是霓虹／萊姆綠，演唱會現場一片綠色燈海，就是 Uaena 的標誌。丁香紫是她專輯《LILAC》的顏色喔。'},
+   {q:'知恩的帳號「dlwlrma」是怎麼來的？',o:['隨機打的字母','生日加英文名','韓文鍵盤打「이지금（知金）」打出來的','經紀人幫她取的'],a:2,why:'解析：在英文鍵盤上打韓文「이지금」，打出來的正是 dlwlrma；이지금 又雙關「此時此刻」。IG、YouTube 搜尋 dlwlrma 就能找到她。'},
+   {q:'知恩現在的經紀公司是？',o:['EDAM Entertainment','YG Entertainment','SM Entertainment','JYP Entertainment'],a:0,why:'解析：2020 年設立的 EDAM Entertainment，專門經營 IU，原團隊全員一起移籍。「EDAM」是 MADE 倒寫，意思是「為 IU 而作」。'},
+   {q:'《德魯納酒店》裡，知恩飾演的角色是？',o:['李至安','解樹','張滿月','Cindy'],a:2,why:'解析：2019 年《德魯納酒店》她飾演活了千年的酒店社長張滿月，造型百變又霸氣。李至安是《我的大叔》、Cindy 是《製作人》的角色。'}
+   ],titles:[[10,'入坑成功！','全對！你已經不是剛入坑了，準備好挑戰 Uaena 版了嗎？'],[8,'已經是 Uaena 了','知恩的基本功都掌握了，去應援專區學喊應援，再來挑戰 Uaena 版。'],[5,'正在入坑的 Uaena','很好的開始！每題解析都藏著知恩的故事，再去成長史逛一圈會更懂她。'],[0,'剛認識知恩','沒關係，每個資深 Uaena 都從這裡開始。先去聽〈Good Day〉和〈夜信〉，再回來測一次。']]},
+   uaena:{label:'Uaena',next:'veteran',nextLabel:'挑戰資深 Uaena 版',qs:[
+   {q:'知恩的出道曲是哪一首？',o:['〈Boo〉','〈迷兒（미아）〉','〈Marshmallow〉','〈Good Day〉'],a:1,why:'解析：2008-09-18 以〈迷兒〉首唱出道，當時台下還傳來噓聲、銷量慘淡。她後來反而感謝這次失敗，讓她學會不被一時的評價定義。'},
+   {q:'《CHAT-SHIRE》的主打歌是？這張專輯為什麼重要？',o:['〈二十三〉；她包辦全部歌詞並擔任執行製作人','〈夜信〉；第一次登上 Billboard','〈Palette〉；feat. G-Dragon','〈Celebrity〉；寫給格格不入的人'],a:0,why:'解析：2015 年《CHAT-SHIRE》主打〈二十三〉，她包辦全部歌詞並任執行製作人，奪回創作主導權，是從偶像歌手走向創作歌手的轉捩點。'},
+   {q:'〈夜信（밤편지）〉是寫給誰的歌？',o:['寫給媽媽的信','寫給失眠的人的搖籃曲','寫給粉絲的應援歌','寫給初戀的告別信'],a:1,why:'解析：2017 年《Palette》先行曲〈夜信〉，是她寫給失眠的人的搖籃曲——「今晚也祝你有個好夢」。睡不著的夜晚，Uaena 都靠這首。'},
+   {q:'十週年單曲〈BBIBBI〉在唱什麼？',o:['慶祝生日的派對歌','用「黃牌警告」回應惡評','寫給粉絲的情歌','翻唱韓國老歌'],a:1,why:'解析：2018 年十週年，〈BBIBBI〉用嗶嗶聲和「黃牌警告」帥氣回應惡評與越界的關心，24 小時 Melon 不重複聽眾 146 萬破紀錄。'},
+   {q:'〈eight〉是和誰合作？創下什麼紀錄？',o:['G-Dragon；Billboard 世界專輯榜冠軍','Suga；Billboard 世界數位歌曲榜冠軍','朴明秀；Gaon 五連冠','成始璄；Perfect All-Kill'],a:1,why:'解析：2020 年與 BTS 的 Suga 合作〈eight〉，登上 Billboard 世界數位歌曲榜冠軍。feat. G-Dragon 的是 2017 年的〈Palette〉。'},
+   {q:'〈Celebrity〉是哪張專輯的先行曲？寫給什麼樣的人？',o:['《Palette》；寫給失眠的人','《LILAC》；寫給覺得自己格格不入的人','《Modern Times》；寫給初戀','《CHAT-SHIRE》；寫給惡評者'],a:1,why:'解析：2021 年《LILAC》先行曲〈Celebrity〉，寫給覺得自己格格不入的人——「You are my celebrity」。該專輯在 Melon 同時拿下年度藝人與年度專輯兩座大賞。'},
+   {q:'《我的大叔》裡知恩飾演誰？這部戲帶來什麼緣分？',o:['張滿月；因此接演《德魯納酒店》','李至安；是枝裕和因此選她演《嬰兒轉運站》','Cindy；因此成為歌手','解樹；因此紅遍亞洲'],a:1,why:'解析：2018 年《我的大叔》飾演李至安口碑封神，導演是枝裕和正因這部戲，選她出演電影《嬰兒轉運站》。'},
+   {q:'2023 年《I+UN1VER5E》是什麼活動？',o:['世界巡演','出道以來第一場粉絲演唱會，慶祝 15 週年','十週年巡演','線上演唱會'],a:1,why:'解析：2023 年 9 月在首爾 KSPO Dome 舉辦出道以來第一場粉絲演唱會，慶祝 15 週年，名字把 IU、Uaena 與宇宙（Universe）疊在一起，她拿著標誌性的藍色麥克風登場。'},
+   {q:'知恩的冠軍單曲紀錄是？',o:['21 首','26 首','31 首，韓國史上最多','12 首'],a:2,why:'解析：Gaon／Circle 冠軍單曲 31 首，韓國史上最多；21 首是 Perfect All-Kill 的數量，12 是大賞座數。從〈Good Day〉一路冠軍到現在。'},
+   {q:'〈I stan U（成為觀眾）〉想表達什麼？',o:['希望粉絲更努力應援','她要反過來成為 Uaena 的觀眾，應援是雙向的','寫給演唱會工作人員','慶祝出道 15 週年'],a:1,why:'解析：2024 年她唱〈成為觀眾〉，說要反過來成為 Uaena 的觀眾——你們為我應援，我也為你們應援。這就是知恩和 Uaena 的關係。'}
+   ],titles:[[10,'Uaena 認證','全對！作品、戲劇、粉絲故事都難不倒你。敢不敢挑戰資深 Uaena 加難版？'],[8,'資深預備生','只差一點就全對了。把答錯那題的解析記下來，資深版在等你。'],[5,'進階中的 Uaena','基礎很穩，細節還差一點。去歷年故事和作品封面牆補課，再回來挑戰。'],[0,'回剛入坑暖身一下','這版有點硬，先回剛入坑版把基本功練好，再一步步升上來。']]},
+   veteran:{label:'資深 Uaena',next:null,nextLabel:'',qs:[
    {q:'【出道】IU 的出道舞台是哪一天、唱哪首歌？',o:['2008-09-18，〈迷兒（미아）〉','2008-04-23，〈Boo〉','2010-12-09，〈Good Day〉','2009-10-08，〈Marshmallow〉'],a:0,why:'解析：1993-05-16 出生的知恩，2008-09-18 以〈迷兒〉首唱出道，當時台下還傳來噓聲、銷量慘淡。她後來反而感謝這次失敗，讓她學會不被一時的評價定義。〈Boo〉是 2009 年首張正規專輯《Growing Up》的主打。'},
    {q:'【創作】哪張作品起，IU 包辦全部歌詞並擔任執行製作人，奪回創作主導權？',o:['《Modern Times》（2013）','《花書籤》（2014）','《CHAT-SHIRE》（2015）','《Palette》（2017）'],a:2,why:'解析：2015 年迷你專輯《CHAT-SHIRE》包辦全部歌詞並任執行製作人，主打〈二十三〉奪冠；〈Zezé〉爭議後她公開道歉，成為創作自主的轉捩點。同年她也在《製作人》飾演大明星 Cindy。'},
    {q:'【專輯】《Palette》下列敘述何者正確？',o:['先行曲是〈Celebrity〉，feat. Suga','先行曲〈夜信〉，主打 feat. G-Dragon，登 Billboard 世界專輯榜冠軍','全曲進 Gaon Top 30，年底拿兩座大賞','是翻唱韓國老歌的專輯'],a:1,why:'解析：2017 年第四張正規專輯《Palette》是二十五歲的自畫像，先行曲〈夜信（밤편지）〉寫給失眠的人，主打歌 feat. G-Dragon，全專登 Billboard 世界專輯榜冠軍。「全曲 Top 30＋兩座大賞」是 2021 年的《LILAC》。'},
@@ -1466,35 +1573,52 @@ nav a.on{background:var(--accent-strong);color:#fff}
    {q:'【巡演】2024 年 HEREH 安可場的雙重意義是？',o:['出道 15 週年＋第一場粉絲演唱會','生涯第 100 場個人演唱會＋首位登上首爾世界盃競技場的女歌手','日本出道＋東京巨蛋首唱','十週年＋聖誕節台北場'],a:1,why:'解析：HEREH 是她首度世界巡演（18 城 31 場、約 52 萬觀眾），2024 年 9 月安可登首爾世界盃競技場，是生涯第 100 場個人演唱會，也是首位登上該場館的女歌手。'},
    {q:'【榜單】IU 的 Perfect All-Kill 與冠軍單曲紀錄，正確組合是？',o:['PAK 10 首、冠軍單曲 20 首','PAK 21 首（加合作曲 22 首）、冠軍單曲 31 首史上最多','PAK 31 首、冠軍單曲 21 首','PAK 22 首、冠軍單曲 26 首'],a:1,why:'解析：Perfect All-Kill 是同時登上所有主要音源榜即時、每日、每週第一名，IU 有 21 首（加合作曲 22 首）；Gaon／Circle 冠軍單曲 31 首，韓國史上最多。26 是她在 Melon 音樂獎的獎座數。'},
    {q:'【慈善】捐款署名「IUaena」與她的慈善紀錄，何者正確？',o:['IU＋Uaena 合體署名；2019 年 Forbes「亞洲慈善英雄」最年輕入選者，累計捐款逾 70 億韓元','公司名稱；2024 年才開始捐款','粉絲俱樂部名稱；累計捐款 7 億韓元','專輯名稱；只在生日捐款'],a:0,why:'解析：她說捐款是粉絲給她的愛，所以署名把 Uaena 一起寫上。2019 年入選 Forbes「亞洲慈善英雄」且為最年輕入選者；截至 2025 年 6 月累計逾 70 億韓元，從 2010 年起幾乎年年不間斷。'},
-   {q:'【粉絲】2023 年《I+UN1VER5E》是什麼活動？名字怎麼來的？',o:['世界巡演；IU＋Universe','出道以來第一場粉絲演唱會，慶祝 15 週年；IU、Uaena 與宇宙（Universe）疊在一起','十週年巡演；I＋UN1VER5E 是應援口號','線上演唱會；1 代表第一名'],a:1,why:'解析：2023 年 9 月在首爾 KSPO Dome 舉辦出道以來第一場粉絲演唱會，慶祝出道 15 週年，名字把 IU、Uaena 與宇宙疊在一起。她拿著標誌性的藍色麥克風登場。'},
-   {q:'【本週】2026 年 12 月 IG 事件的正確順序是？',o:['沉默直播 → 清空 IG → 〈B-movie〉預告 → 〈stranger〉','清空 IG（12/11）→ 沉默直播（12/12）→ 〈stranger〉預告（12/14）→ Low Battery 照片（12/15）→ 〈B-movie〉預告（12/16）','Low Battery 照片 → 清空 IG → 沉默直播 → 〈stranger〉','〈stranger〉→ 清空 IG → 〈B-movie〉預告 → 沉默直播'],a:1,why:'解析：12/11 清空貼文與頭貼、簡介只留「Unknown Person」；12/12 沉默直播播新歌片段；12/14 〈stranger〉預告成為清空後第一則貼文；12/15 無文案 Low Battery 照片組；12/16 〈B-movie〉MV 預告。粉絲還從她 12/9 的訊息首字拼出「아카이빙하자（來歸檔吧）」。'},
    {q:'【本週】〈B-movie〉MV 預告的男主角與驚喜客串是誰？完整 MV 何時公開？',o:['邊佑錫＋G-Dragon，2027-01-04','許南俊＋影評人李東振，2027-01-13 凌晨','Suga＋朴明秀，2027-02-13','許南俊＋是枝裕和，2026-12-25'],a:1,why:'解析：預告中知恩化身古典電影女主角，與許南俊花欄擋雨、陽台擁吻，影評人李東振戴招牌紅框眼鏡驚喜入鏡。專輯《Unknown Person》2027-01-04 發行，完整 MV 2027-01-13 凌晨公開。邊佑錫是《21世紀大君夫人》的搭檔。'}
-  ];
+   ],titles:[[10,'知恩本恩認證','全對！你根本是 IU 本人吧。演唱會應援交給你領喊了。'],[8,'資深 Uaena','加難版還能答對 8 題以上，創作、紀錄、本週事件都難不倒你。搶票和應援交給你領喊了。'],[5,'進階 Uaena','基礎很穩，加難題還差一點。去歷年故事、獎項紀錄和每週更新逛一圈，解析都藏在裡面。'],[0,'先降一級練功','資深版真的很難，答對這些已經不簡單。先去 Uaena 版練功，再回來挑戰。']]}
+  };
   var main=document.getElementById('quizmain'),step=document.getElementById('quizstep'),
-      scoreEl=document.getElementById('quizscore'),fill=document.getElementById('quizbarfill');
-  var idx=0,score=0;
+      scoreEl=document.getElementById('quizscore'),fill=document.getElementById('quizbarfill'),
+      sub=document.getElementById('quizsub'),
+      levelBtns=document.querySelectorAll('.quizlevel');
+  var level='newbie',idx=0,score=0;
+  function QS(){return LEVELS[level].qs;}
+  function setLevel(key){
+    level=key;idx=0;score=0;
+    levelBtns.forEach(function(b){
+      var on=b.getAttribute('data-level')===key;
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    sub.textContent='現在是「'+LEVELS[key].label+'」版，共 10 題，每題答完附解析。想換等級，點上方按鈕就會重新開始。';
+    render();
+  }
+  levelBtns.forEach(function(b){
+    b.addEventListener('click',function(){setLevel(b.getAttribute('data-level'));});
+  });
   function render(){
-    if(idx>=QS.length)return result();
-    var item=QS[idx];
-    step.textContent='第 '+(idx+1)+' / '+QS.length+' 題';
+    var qs=QS();
+    if(idx>=qs.length)return result();
+    var item=qs[idx];
+    step.textContent=LEVELS[level].label+' · 第 '+(idx+1)+' / '+qs.length+' 題';
     scoreEl.textContent='得分 '+score;
-    fill.style.width=(idx/QS.length*100)+'%';
+    fill.style.width=(idx/qs.length*100)+'%';
     main.innerHTML='<p class="quizq"></p><div class="quizopts"></div><div class="quizfb" role="status" aria-live="polite"></div>';
     main.querySelector('.quizq').textContent=item.q;
     var opts=main.querySelector('.quizopts'),fb=main.querySelector('.quizfb');
-    item.o.forEach(function(text,i){
-      var b=document.createElement('button');b.type='button';b.textContent=text;
+    var shuffled=item.o.map(function(text,i){return{text:text,right:i===item.a};});
+    for(var k=shuffled.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=shuffled[k];shuffled[k]=shuffled[j];shuffled[j]=t;}
+    shuffled.forEach(function(opt){
+      var b=document.createElement('button');b.type='button';b.textContent=opt.text;
       b.addEventListener('click',function(){
         opts.querySelectorAll('button').forEach(function(x){x.disabled=true;});
-        opts.children[item.a].classList.add('right');
-        if(i===item.a){score++;fb.innerHTML='<b>答對了！</b> ';}
+        opts.querySelectorAll('button').forEach(function(x,i){if(shuffled[i].right)x.classList.add('right');});
+        if(opt.right){score++;fb.innerHTML='<b>答對了！</b> ';}
         else{b.classList.add('wrong');fb.innerHTML='<b>差一點。</b> ';}
         fb.appendChild(document.createTextNode(item.why));
         scoreEl.textContent='得分 '+score;
-        fill.style.width=((idx+1)/QS.length*100)+'%';
+        fill.style.width=((idx+1)/qs.length*100)+'%';
         var next=document.createElement('button');
         next.type='button';next.className='pbtn quiznext';
-        next.textContent=idx===QS.length-1?'看結果':'下一題';
+        next.textContent=idx===qs.length-1?'看結果':'下一題';
         next.addEventListener('click',function(){idx++;render();});
         fb.appendChild(document.createElement('br'));fb.appendChild(next);next.focus();
       });
@@ -1502,17 +1626,19 @@ nav a.on{background:var(--accent-strong);color:#fff}
     });
   }
   function result(){
-    step.textContent='測驗完成';scoreEl.textContent='得分 '+score;fill.style.width='100%';
-    var title,msg;
-    if(score===12){title='知恩本恩認證';msg='全對！你根本是 IU 本人吧。演唱會應援交給你領喊了。';}
-    else if(score>=10){title='資深 Uaena';msg='加難版還能答對 10 題以上，創作、紀錄、本週事件都難不倒你。搶票和應援交給你領喊了。';}
-    else if(score>=7){title='進階 Uaena';msg='基礎很穩，加難題還差一點。去歷年故事、獎項紀錄和每週更新逛一圈，解析都藏在裡面。';}
-    else if(score>=4){title='正在入坑的 Uaena';msg='這是資深版，答對這些已經不簡單。先看每題解析，再去應援專區和成長史補課。';}
-    else{title='新手 Uaena';msg='沒關係，每個資深 Uaena 都從這裡開始。先去聽〈Good Day〉和〈夜信〉，再回來挑戰。';}
-    main.innerHTML='<div class="quizresult"><div class="score">'+score+' / '+QS.length+'</div><div class="title"></div><p></p><button type="button" class="pbtn" id="quizagain">再測一次</button></div>';
+    var qs=QS(),lv=LEVELS[level];
+    step.textContent=lv.label+' · 測驗完成';scoreEl.textContent='得分 '+score;fill.style.width='100%';
+    var title='',msg='';
+    for(var i=0;i<lv.titles.length;i++){if(score>=lv.titles[i][0]){title=lv.titles[i][1];msg=lv.titles[i][2];break;}}
+    main.innerHTML='<div class="quizresult"><div class="score">'+score+' / '+qs.length+'</div><div class="title"></div><p></p><div class="quizactions"><button type="button" class="pbtn" id="quizagain">再測一次</button>'+(lv.next?'<button type="button" class="pbtn alt" id="quiznextlevel"></button>':'')+'</div></div>';
     main.querySelector('.title').textContent=title;
     main.querySelector('p').textContent=msg;
     document.getElementById('quizagain').addEventListener('click',function(){idx=0;score=0;render();});
+    if(lv.next){
+      var nb=document.getElementById('quiznextlevel');
+      nb.textContent=lv.nextLabel;
+      nb.addEventListener('click',function(){setLevel(lv.next);});
+    }
   }
   render();
 })();
@@ -1550,8 +1676,10 @@ var grid=document.getElementById('vgrid'),tabs=document.getElementById('vtabs');
 var activeVideo=null;
 function makeVideoCard(v){
     var card=document.createElement('div');card.className='vcard';
-    var thumbSrc=v.id==='Rh5ok0ljrzA'?'assets/5e882f4f47a08b52.jpg':'assets/yt-'+v.id+'.jpg';
-    var thumb='<img src="'+thumbSrc+'" alt="'+v.title+' 預覽圖" loading="lazy"><span class="play"><i>▶</i></span>';
+    /* 預覽圖用 YouTube 官方縮圖（i.ytimg.com），與影片 ID 一一對應，公開站也不會破圖 */
+    var thumbSrc=v.id==='Rh5ok0ljrzA'?'assets/5e882f4f47a08b52.jpg':'https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';
+    var thumbFallback='https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg';
+    var thumb='<img src="'+thumbSrc+'" alt="'+v.title+' 預覽圖" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\''+thumbFallback+'\'"><span class="play"><i>▶</i></span>';
     card.innerHTML='<div class="vthumb" role="button" tabindex="0" aria-label="播放 '+v.title+'">'+thumb+'</div><div class="vmeta"><b>'+v.title+'</b><p>'+v.note+'</p><a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a></div>';
     var btn=card.querySelector('.vthumb'),state='idle';
     var api={stop:function(){
@@ -1817,42 +1945,97 @@ var MICDOODLE='<svg class="doodle" viewBox="0 0 36 44" aria-hidden="true"><path 
 function voiceBtn(audio){
   return audio?'<button type="button" class="voicebtn" data-audio="'+esc(audio)+'" aria-pressed="false" aria-label="播放 AI 韓文語音回覆">▶ 聽 AI 韓文語音</button>':'';
 }
-function noteHTML(n){
+function noteHTML(n,full,idx){
   if(!n.photo)n.photo=drawPhoto();
+  var preview=!full&&!n.pinned;
   var stamp=n.pinned?'<span class="stamp pin">📌 置頂 · AI 回覆</span>':(n.iu?'<span class="stamp iu">AI 回覆</span>':(n.wait?'<span class="stamp wait">等待 AI 回覆</span>':(n.reply?'<span class="stamp msg">Uaena 留言</span>':'')));
-  var body=stamp+'<div>'+esc(n.text).replace(/\n/g,'<br>')+'</div>'+voiceBtn(n.audio)+'<div class="who">'+esc(n.who||'')+'</div>'+(n.iu?'<div class="ainote">※ 此便利貼為 AI 回覆內容，非 IU 本人</div>':'');
-  if(n.reply){
-    body+='<div class="replyblock"><span class="stamp iu">AI 回覆 💜</span><div>'+esc(n.reply.text).replace(/\n/g,'<br>')+'</div>'+voiceBtn(n.reply.audio)+'<div class="who">'+esc(n.reply.who||'— IU 知恩')+'</div><div class="ainote">※ 此回覆為 AI 生成內容，非 IU 本人</div></div>';
+  var body;
+  if(preview){
+    body=stamp+'<div class="notetext">'+esc(n.text).replace(/\n/g,'<br>')+'</div><div class="who">'+esc(n.who||'')+'</div>'
+      +(n.reply?'<div class="replyhint">💜 AI 已回覆，點開看完整回覆'+(n.reply.audio?'與韓文語音':'')+'</div>':'')
+      +'<div class="noteopen">點開看完整 →</div>';
+  }else{
+    body=stamp+'<div class="notetext">'+esc(n.text).replace(/\n/g,'<br>')+'</div>'+voiceBtn(n.audio)+'<div class="who">'+esc(n.who||'')+'</div>'+(n.iu?'<div class="ainote">※ 此便利貼為 AI 回覆內容，非 IU 本人</div>':'');
+    if(n.reply){
+      body+='<div class="replyblock"><span class="stamp iu">AI 回覆 💜</span><div>'+esc(n.reply.text).replace(/\n/g,'<br>')+'</div>'+voiceBtn(n.reply.audio)+'<div class="who">'+esc(n.reply.who||'— IU 知恩')+'</div><div class="ainote">※ 此回覆為 AI 生成內容，非 IU 本人</div></div>';
+    }
   }
-  return '<article class="note '+esc(n.color||'yellow')+(n.pinned?' pinned':'')+'" style="--photo:url(\''+esc(n.photo)+'\')">'+MICDOODLE+body+'<div class="notefoot">IU · 이지금 · DLWLRMA</div></article>';
+  var attrs=preview?' tabindex="0" role="button" aria-haspopup="dialog" data-idx="'+idx+'" aria-label="開啟便利貼，看完整留言'+(n.reply?'與 AI 回覆':'')+'"':'';
+  return '<article class="note '+esc(n.color||'yellow')+(n.pinned?' pinned':'')+'"'+attrs+' style="--photo:url(\''+esc(n.photo)+'\')">'+MICDOODLE+body+(preview?'':'<div class="notefoot">IU · 이지금 · DLWLRMA</div>')+'</article>';
 }
+var wallList=[];
 function renderWall(extra){
   var list=(extra?[extra]:[]).concat(WALL);
   list=list.slice().sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0);});
-  notesEl.innerHTML=list.map(noteHTML).join('');
+  wallList=list;
+  notesEl.innerHTML=list.map(function(n,i){return noteHTML(n,false,i);}).join('');
 }
 renderWall(null);
-/* 便利貼韓文語音：點按播放，再點暫停，播完按鈕自動回復 */
-var voiceAudio=null,voiceBtn=null;
+/* 便利貼韓文語音：點按播放，再點暫停，播完按鈕自動回復（牆上與小視窗共用） */
+var voiceAudio=null,voiceBtnEl=null;
 function resetVoiceBtn(){
-  if(!voiceBtn)return;
-  voiceBtn.textContent='▶ 聽 AI 韓文語音';
-  voiceBtn.classList.remove('playing');
-  voiceBtn.setAttribute('aria-pressed','false');
+  if(!voiceBtnEl)return;
+  voiceBtnEl.textContent='▶ 聽 AI 韓文語音';
+  voiceBtnEl.classList.remove('playing');
+  voiceBtnEl.setAttribute('aria-pressed','false');
 }
-notesEl.addEventListener('click',function(e){
-  var btn=e.target.closest?e.target.closest('.voicebtn'):null;
-  if(!btn)return;
-  if(voiceAudio&&voiceBtn===btn&&!voiceAudio.paused){voiceAudio.pause();resetVoiceBtn();return;}
+function handleVoice(btn){
+  if(voiceAudio&&voiceBtnEl===btn&&!voiceAudio.paused){voiceAudio.pause();resetVoiceBtn();return;}
   if(!voiceAudio){voiceAudio=new Audio();voiceAudio.addEventListener('ended',resetVoiceBtn);}
-  if(voiceBtn!==btn){resetVoiceBtn();voiceAudio.src=btn.getAttribute('data-audio');}
+  if(voiceBtnEl!==btn){resetVoiceBtn();voiceAudio.src=btn.getAttribute('data-audio');}
   else if(voiceAudio.ended){voiceAudio.currentTime=0;}
-  voiceBtn=btn;
+  voiceBtnEl=btn;
   voiceAudio.play().then(function(){
     btn.textContent='⏸ 暫停韓文語音';
     btn.classList.add('playing');
     btn.setAttribute('aria-pressed','true');
   }).catch(function(){resetVoiceBtn();});
+}
+/* 便利貼小視窗：點固定大小的便利貼開啟完整留言＋AI 回覆＋韓文語音，右上 ✕／點背景／Esc 關閉（置頂貼不跳視窗） */
+var noteModal=document.createElement('div');
+noteModal.className='notemodal';
+noteModal.innerHTML='<div class="notemodal-card" role="dialog" aria-modal="true" aria-label="便利貼完整內容"><button type="button" class="notemodal-close" aria-label="關閉視窗">✕</button><div class="notemodal-body"></div></div>';
+document.body.appendChild(noteModal);
+var noteModalBody=noteModal.querySelector('.notemodal-body'),
+    noteModalClose=noteModal.querySelector('.notemodal-close'),
+    noteReturnFocus=null;
+function openNoteModal(n,fromEl){
+  noteReturnFocus=fromEl||null;
+  noteModalBody.innerHTML='<div class="notes notemodal-notes">'+noteHTML(n,true)+'</div>';
+  noteModal.classList.add('open');
+  document.documentElement.style.overflow='hidden';
+  noteModalClose.focus();
+}
+function closeNoteModal(){
+  if(!noteModal.classList.contains('open'))return;
+  if(voiceAudio&&voiceBtnEl&&noteModal.contains(voiceBtnEl)&&!voiceAudio.paused){voiceAudio.pause();resetVoiceBtn();}
+  noteModal.classList.remove('open');
+  document.documentElement.style.overflow='';
+  if(noteReturnFocus&&noteReturnFocus.focus)noteReturnFocus.focus();
+}
+noteModalClose.addEventListener('click',closeNoteModal);
+noteModal.addEventListener('click',function(e){
+  if(e.target===noteModal){closeNoteModal();return;}
+  var btn=e.target.closest?e.target.closest('.voicebtn'):null;
+  if(btn)handleVoice(btn);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')closeNoteModal();
+});
+function openFromArticle(article){
+  if(!article||article.classList.contains('pinned'))return;
+  var n=wallList[Number(article.getAttribute('data-idx'))];
+  if(n)openNoteModal(n,article);
+}
+notesEl.addEventListener('click',function(e){
+  var btn=e.target.closest?e.target.closest('.voicebtn'):null;
+  if(btn){handleVoice(btn);return;}
+  openFromArticle(e.target.closest?e.target.closest('.note'):null);
+});
+notesEl.addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  var article=e.target.closest?e.target.closest('.note'):null;
+  if(article&&!article.classList.contains('pinned')){e.preventDefault();openFromArticle(article);}
 });
 /* 字卡：無 hover 的裝置點一下展開詳細資訊，再點收起（應援卡片是連結，點了直接跳教學影片） */
 /* 最新消息：點標題展開詳細，再點收起（滑鼠移過去不展開，比較好滑） */
@@ -2372,6 +2555,41 @@ document.addEventListener('keydown',function(e){
     if('requestIdleCallback' in window)requestIdleCallback(preload,{timeout:3000});
     else window.addEventListener('load',function(){setTimeout(preload,1500);});
   }
+})();
+/* 上方目錄滑動膠囊：跟著滑鼠／鍵盤焦點在分頁間滑動，離開目錄滑回目前頁面（保留 GIF hover） */
+(function(){
+  var nav=document.querySelector('nav'),wrap=nav&&nav.querySelector('.wrap');
+  var links=Array.prototype.slice.call(document.querySelectorAll('nav a[data-page]'));
+  if(!wrap||!links.length)return;
+  var pill=document.createElement('span');
+  pill.className='navslide';pill.setAttribute('aria-hidden','true');
+  wrap.appendChild(pill);
+  nav.classList.add('nav-js');
+  var hovered=null;
+  function moveTo(a,instant){
+    if(!a)return;
+    if(instant)pill.classList.add('noanim');
+    pill.style.width=a.offsetWidth+'px';
+    pill.style.height=a.offsetHeight+'px';
+    pill.style.transform='translate('+a.offsetLeft+'px,'+a.offsetTop+'px)';
+    pill.classList.add('show');
+    if(instant)requestAnimationFrame(function(){pill.classList.remove('noanim');});
+  }
+  function current(){return wrap.querySelector('a.on')||links[0];}
+  function settle(instant){moveTo(hovered||current(),instant);}
+  links.forEach(function(a){
+    a.addEventListener('mouseenter',function(){hovered=a;moveTo(a);});
+    a.addEventListener('focus',function(){hovered=a;moveTo(a);});
+    a.addEventListener('click',function(){hovered=a;moveTo(a);});
+  });
+  wrap.addEventListener('mouseleave',function(){hovered=null;settle();});
+  wrap.addEventListener('focusout',function(e){
+    if(!wrap.contains(e.relatedTarget)){hovered=null;settle();}
+  });
+  window.addEventListener('hashchange',function(){setTimeout(function(){settle();},0);});
+  window.addEventListener('resize',function(){settle(true);});
+  window.addEventListener('load',function(){settle(true);});
+  settle(true);
 })();
 /* 意見箱：建議寄到 muse-littleliming@muse.ai，每週定期查看 */
 (function(){
