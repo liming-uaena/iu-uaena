@@ -25,8 +25,8 @@ nav b{font-family:"Noto Serif TC",serif;font-weight:700;white-space:nowrap;margi
 nav a{flex:1 1 0;justify-content:center;color:var(--dim);background:rgba(68,51,90,.45);text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;font-size:14px;font-weight:500;min-height:40px;display:inline-flex;align-items:center;transition:background .15s,color .15s}
 nav a:hover{background:var(--surface-2);color:var(--text)}
 nav a{position:relative}
-.navgif{position:absolute;top:calc(100% + 12px);left:50%;width:180px;transform:translate(-50%,-6px) scale(.92);opacity:0;visibility:hidden;content-visibility:hidden;pointer-events:none;z-index:60;transition:opacity .18s ease,transform .18s ease,visibility .18s}
-.navgif img{width:180px;height:auto;border-radius:18px;border:2px solid rgba(242,200,121,.85);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 24px rgba(242,200,121,.25);background:var(--surface)}
+.navgif{position:absolute;top:calc(100% + 12px);left:50%;width:180px;height:160px;transform:translate(-50%,-6px) scale(.92);opacity:0;visibility:hidden;content-visibility:hidden;pointer-events:none;z-index:60;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.navgif img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%;border-radius:18px;border:2px solid rgba(242,200,121,.85);box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 24px rgba(242,200,121,.25);background:var(--surface)}
 nav a:first-of-type .navgif{left:0;transform:translate(0,-6px) scale(.92)}
 nav a:last-of-type .navgif{left:auto;right:0;transform:translate(0,-6px) scale(.92)}
 @media(hover:hover) and (min-width:761px){
@@ -34,6 +34,7 @@ nav a:hover .navgif,nav a:focus-visible .navgif{opacity:1;visibility:visible;con
 nav a:first-of-type:hover .navgif,nav a:first-of-type:focus-visible .navgif,nav a:last-of-type:hover .navgif,nav a:last-of-type:focus-visible .navgif{transform:translate(0,0) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){.navgif{transition:none}}
+@media(max-width:640px),(hover:none){.navgif{display:none}}
 nav .wrap+.wrap{padding-top:0}
 .lights{display:flex;flex:1 0 100%;justify-content:space-between;padding:2px 8px 10px;pointer-events:none}
 .lights i{width:8px;height:8px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px 3px rgba(242,200,121,.65);animation:twinkle 2.6s ease-in-out infinite}
@@ -41,12 +42,19 @@ nav .wrap+.wrap{padding-top:0}
 /* Hero：和私人空間一樣，照片滿版、文字疊在左下 */
 .hero{position:relative;margin:16px -16px 0;overflow:hidden}
 @media(min-width:640px){.hero{margin:16px 0 0;border-radius:32px}}
-.heroimg{margin:0}
-.heroimg img{width:100%;height:62dvh;max-height:560px;object-fit:cover;object-position:50% 18%;animation:kenburns 18s ease-in-out infinite}
-@media(min-width:640px){.heroimg img{height:520px}}
+.heroimg{margin:0;position:relative;height:min(62dvh,560px);overflow:hidden;background:#2a1e3d}
+.heroimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.heroimg iframe{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max(100%,calc(min(62dvh,560px)*16/9));aspect-ratio:16/9;border:0;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.heroimg iframe.on{opacity:1}
+@media(min-width:640px){.heroimg{height:520px}.heroimg iframe{width:max(100%,925px)}}
+.herovideo-btns{position:absolute;top:14px;right:14px;z-index:3;display:flex;gap:8px}
+.herovideo-btns button{background:rgba(18,10,28,.62);color:#fff;border:1px solid rgba(242,200,121,.65);border-radius:999px;padding:8px 16px;min-height:42px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);transition:background .15s,border-color .15s}
+.herovideo-btns button:hover{background:rgba(122,58,138,.75);border-color:#fff}
+.herovideo-btns button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.heroimg iframe,.herovideo-btns{display:none}}
 @keyframes kenburns{0%{transform:scale(1.02) translate(0,0)}50%{transform:scale(1.14) translate(-1.5%,1.5%)}100%{transform:scale(1.02) translate(0,0)}}
-.heroshade{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.15) 55%,transparent)}
-.herotext{position:absolute;left:0;right:0;bottom:0;padding:20px;color:#fff}
+.heroshade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.15) 55%,transparent)}
+.herotext{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:20px;color:#fff}
 @media(min-width:640px){.herotext{padding:32px}}
 .k{font-size:14px;font-weight:500;letter-spacing:.04em;color:rgba(255,255,255,.85)}
 .hero h1{font-family:"Noto Serif TC",serif;font-size:36px;font-weight:700;line-height:1.2;margin:4px 0 0;text-shadow:0 2px 12px rgba(0,0,0,.45)}
@@ -213,7 +221,7 @@ footer a{color:var(--accent)}
 #search:focus{border-color:var(--accent)}
 @media(max-width:760px){nav a{flex:1 1 17%;padding:8px 4px}}
 @media(max-width:640px){table{font-size:14px}th,td{padding:12px 14px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lights i,.heroimg img{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.lights i{animation:none}}
 
 /* 字卡反饋：滑鼠移上去放大、變色、浮起 */
 .chant,.card,.stat{position:relative;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,background .28s ease,box-shadow .28s ease}
@@ -825,27 +833,65 @@ nav.nav-js a,nav.nav-js a.on,nav.nav-js a:hover{background:transparent}
 .weekfilters button.on{background:var(--accent-strong);color:#fff;border-color:var(--accent-strong)}
 .weekfilters button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 /* 每週更新自動滑動輪播：橫向捲動軌道＋snap 對齊，JS 每隔幾秒滑到下一張，hover／觸摸／聚焦暫停 */
-.weekgrid{position:relative;display:flex;gap:20px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:8px 2px 16px;scrollbar-width:thin;scrollbar-color:#8b6bb8 transparent;-webkit-overflow-scrolling:touch}
+.weekgrid{position:relative;display:flex;gap:20px;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:8px 2px 16px;scrollbar-width:thin;scrollbar-color:#8b6bb8 transparent;-webkit-overflow-scrolling:touch}
 .weekgrid::-webkit-scrollbar{height:8px}
 .weekgrid::-webkit-scrollbar-track{background:transparent}
 .weekgrid::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#8b6bb8,#c9932b);border-radius:999px}
 .weekgrid:focus-visible{outline:2px solid var(--glow);outline-offset:2px;border-radius:16px}
-.weekcard{flex:0 0 min(440px,86%);scroll-snap-align:start;background:rgba(56,42,74,.92);border:1px solid var(--border);border-radius:28px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.18);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease}
+.weekcard{flex:0 0 min(440px,86%);height:584px;scroll-snap-align:start;background:rgba(56,42,74,.92);border:1px solid var(--border);border-radius:28px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.18);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease}
 @media(hover:hover){.weekcard:hover{transform:translateY(-5px);border-color:rgba(242,200,121,.75);box-shadow:0 16px 34px rgba(0,0,0,.38),0 0 24px rgba(242,200,121,.16)}}
 .weekcard[hidden]{display:none}
-.weekmedia{position:relative;background:linear-gradient(135deg,#2e213d,#4c3a63);aspect-ratio:16/9;overflow:hidden}
+.weekmedia{position:relative;flex:none;height:300px;background:linear-gradient(135deg,#2e213d,#4c3a63);overflow:hidden}
 .weekmedia img{width:100%;height:100%;object-fit:cover}
 .weekmedia iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.weekmedia.tall{aspect-ratio:auto;height:520px;background:#fff}
-@media(max-width:640px){.weekmedia.tall{height:460px}}
+.weekmedia.tall{height:300px;background:#fff}
+.weekmedia img{cursor:pointer}
+@media(max-width:640px){.weekmedia,.weekmedia.tall{height:238px}.weekcard{height:528px}}
 .weekplat{position:absolute;top:12px;left:12px;z-index:2;background:rgba(18,10,28,.78);color:var(--glow);font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;backdrop-filter:blur(4px)}
 .weekbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.weekbody h3{font-family:"Noto Serif TC",serif;font-size:18px;line-height:1.45;margin:0}
-.weekbody p{margin:0;color:rgba(245,239,232,.92);font-size:14.5px;line-height:1.75}
-.weeksrc{margin-top:auto;padding-top:10px;color:var(--dim);font-size:13px;line-height:1.7;border-top:1px solid var(--border)}
+.weekbody h3{font-family:"Noto Serif TC",serif;font-size:18px;line-height:1.45;margin:0;min-height:2.9em;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.weekbody>p:not(.weeksrc){margin:0;color:rgba(245,239,232,.92);font-size:14.5px;line-height:1.75;min-height:5.25em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.weeksrc{margin-top:auto;padding-top:10px;color:var(--dim);font-size:13px;line-height:1.7;border-top:1px solid var(--border);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .weeksrc a{color:var(--accent);font-weight:700;text-decoration:none}
 .weeksrc a:hover{color:var(--glow);text-decoration:underline;text-underline-offset:2px}
+.weekexpand{align-self:flex-start;margin-top:2px;background:linear-gradient(135deg,#f2c879,#e8a94e);color:#43301f;border:0;border-radius:999px;padding:9px 20px;min-height:42px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(232,169,78,.35);transition:transform .18s ease,box-shadow .18s ease}
+.weekexpand:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(232,169,78,.5)}
+.weekexpand:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 .weeknote{color:var(--dim);font-size:13px;margin-top:14px;line-height:1.8}
+/* 社群精選展開視窗：比照 Top 10 寬版小視窗，完整文字與出處 */
+.weekmodal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(18,12,28,.82);backdrop-filter:blur(7px);display:grid;place-items:center;padding:20px}
+.weekmodal-backdrop[hidden]{display:none!important}
+.weekmodal{position:relative;width:min(760px,100%);max-height:min(92dvh,960px);overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#43325c,#382a4a 42%);border:1px solid rgba(242,200,121,.5);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 34px rgba(242,200,121,.18);animation:newsModalIn .3s cubic-bezier(.22,1,.36,1);scrollbar-width:thin;scrollbar-color:rgba(242,200,121,.6) transparent}
+.weekmodal-media{position:relative;background:#2a1e3d;border-radius:25px 25px 0 0;overflow:hidden}
+.weekmodal-media img{display:block;width:100%;height:min(52dvh,460px);object-fit:cover}
+.weekmodal-media iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.weekmodal-media.tall{background:#fff}
+.weekmodal-media.tall iframe{aspect-ratio:auto;height:min(68dvh,660px)}
+.weekmodal-close{position:absolute;top:14px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(242,200,121,.75);background:rgba(24,15,38,.78);backdrop-filter:blur(6px);color:#fff;font-size:21px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.45);transition:background .15s,transform .15s,border-color .15s}
+.weekmodal-close:hover{background:var(--accent-strong);border-color:#fff;transform:rotate(90deg)}
+.weekmodal-close:focus-visible,.weekmodal-nav button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.weekmodal-body{padding:22px 32px 26px}
+.weekmodal-body h3{font-family:"Noto Serif TC",serif;font-size:26px;line-height:1.45;margin:0 0 14px}
+.weekmodal-body>p{margin:0;color:rgba(245,239,232,.95);font-size:16.5px;line-height:1.92}
+.weekmodal-src{margin-top:20px;padding:14px 16px;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:16px;color:var(--dim);font-size:14px;line-height:1.85}
+.weekmodal-src a{color:var(--accent);font-weight:700;text-decoration:none}
+.weekmodal-src a:hover{color:var(--glow);text-decoration:underline;text-underline-offset:2px}
+.weekmodal-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+.weekmodal-nav button{border:1px solid var(--border);background:rgba(255,255,255,.07);color:var(--text);font:inherit;font-size:14.5px;font-weight:700;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.weekmodal-nav button:hover{border-color:var(--glow);color:var(--glow);background:rgba(242,200,121,.1)}
+.weekmodal-count{color:var(--dim);font-size:14px;font-weight:700;white-space:nowrap}
+.weekmodal-count b{color:var(--glow)}
+@media(max-width:640px){
+.weekmodal-backdrop{padding:0;place-items:end center}
+.weekmodal{width:100%;max-height:94dvh;border-radius:24px 24px 0 0;border-bottom:0}
+.weekmodal-media{border-radius:23px 23px 0 0}
+.weekmodal-close{top:12px;right:12px;width:48px;height:48px}
+.weekmodal-body{padding:18px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.weekmodal-body h3{font-size:22px}
+.weekmodal-body>p{font-size:16px;line-height:1.88}
+.weekmodal-nav button{padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){.weekmodal{animation:none}.weekmodal-close,.weekexpand{transition:none}.weekmodal-close:hover,.weekexpand:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.weekcard{transition:none}.weekcard:hover{transform:none}}
 </style>
 </head>
@@ -861,7 +907,8 @@ nav.nav-js a,nav.nav-js a.on,nav.nav-js a:hover{background:transparent}
 <nav><div class="wrap"><b>IU 李知恩</b><a href="#home" data-page="home">知恩快訊<span class="navgif" aria-hidden="true"><img data-src="assets/ac7dc86bae8f346e.gif" alt="" width="180"></span></a><a href="#videos" data-page="videos">必看舞台<span class="navgif" aria-hidden="true"><img data-src="assets/85be6e16cfcf5de5.gif" alt="" width="180"></span></a><a href="#songs" data-page="songs">點歌來聽<span class="navgif" aria-hidden="true"><img data-src="assets/257b97a4d905f597.gif" alt="" width="180"></span></a><a href="#cheer" data-page="cheer">應援練起來<span class="navgif" aria-hidden="true"><img data-src="assets/61f1ccf3664e7d13.gif" alt="" width="180"></span></a><a href="#photos" data-page="photos">美照滑起來<span class="navgif" aria-hidden="true"><img data-src="assets/f9421fec81f19d90.gif" alt="" width="180"></span></a><a href="#story" data-page="story">知恩成長史<span class="navgif" aria-hidden="true"><img data-src="assets/ddd1cba0acc34e15.gif" alt="" width="180"></span></a><a href="#tour" data-page="tour">巡演搶票區<span class="navgif" aria-hidden="true"><img data-src="assets/379893de9cdf1ba2.gif" alt="" width="180"></span></a><a href="#quiz" data-page="quiz">你多懂知恩<span class="navgif" aria-hidden="true"><img data-src="assets/401472467fbb76bc.gif" alt="" width="180"></span></a><a href="#wall" data-page="wall">寫給知恩<span class="navgif" aria-hidden="true"><img data-src="assets/ef298ec64ffd5872.gif" alt="" width="180"></span></a></div><div class="wrap"><div class="lights" aria-hidden="true"><i style="transform:translateY(7.0px);animation-delay:0.0s"></i><i style="transform:translateY(10.7px);animation-delay:0.4s"></i><i style="transform:translateY(13.3px);animation-delay:0.8s"></i><i style="transform:translateY(14.0px);animation-delay:1.2s"></i><i style="transform:translateY(12.6px);animation-delay:1.6s"></i><i style="transform:translateY(9.5px);animation-delay:2.0s"></i><i style="transform:translateY(5.7px);animation-delay:0.0s"></i><i style="transform:translateY(2.3px);animation-delay:0.4s"></i><i style="transform:translateY(0.3px);animation-delay:0.8s"></i><i style="transform:translateY(0.3px);animation-delay:1.2s"></i><i style="transform:translateY(2.3px);animation-delay:1.6s"></i><i style="transform:translateY(5.7px);animation-delay:2.0s"></i><i style="transform:translateY(9.5px);animation-delay:0.0s"></i><i style="transform:translateY(12.6px);animation-delay:0.4s"></i><i style="transform:translateY(14.0px);animation-delay:0.8s"></i><i style="transform:translateY(13.3px);animation-delay:1.2s"></i><i style="transform:translateY(10.7px);animation-delay:1.6s"></i><i style="transform:translateY(7.0px);animation-delay:2.0s"></i></div></div></nav>
 <main class="wrap">
 <header class="hero">
-<figure class="heroimg"><img src="assets/c696b855c13d4db0.jpg" alt="IU 2022 年 Golden Hour 首爾奧林匹克競技場演唱會"></figure>
+<figure class="heroimg"><img src="assets/c696b855c13d4db0.jpg" alt="IU 2022 年 Golden Hour 首爾奧林匹克競技場演唱會"><iframe id="herovideo" title="IU〈eight〉Live Clip（2022 The Golden Hour 開場）" data-src="https://www.youtube-nocookie.com/embed/Cxzzg7L3Xgc?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=Cxzzg7L3Xgc&amp;controls=0&amp;disablekb=1&amp;fs=0&amp;iv_load_policy=3&amp;modestbranding=1&amp;playsinline=1&amp;rel=0&amp;start=6&amp;enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe></figure>
+<div class="herovideo-btns"><button type="button" id="herosound" aria-pressed="false">🔇 開啟聲音</button><button type="button" id="heroplay" aria-pressed="false" aria-label="暫停首頁影片">⏸ 暫停</button></div>
 <div class="heroshade"></div>
 <div class="herotext">
 <div class="k">이지은 · DLWLRMA · UAENA</div>
@@ -870,7 +917,7 @@ nav.nav-js a,nav.nav-js a.on,nav.nav-js a:hover{background:transparent}
 <div class="btns"><a class="btn" href="#videos">▶ 直接看影片</a><a class="btn ghost" href="#weekly">每週更新</a><a class="btn ghost" href="#tour">2027 高雄・台北場</a></div>
 </div>
 </header>
-<p class="cap">2022《The Golden Hour》首爾奧林匹克主競技場 — 首位在此開唱的韓國女藝人。照片：MCJOUN，CC BY 4.0（Wikimedia Commons）</p>
+<p class="cap">首頁影片：2022《The Golden Hour》〈eight〉開場 Live Clip，首爾奧林匹克主競技場 — 首位在此開唱的韓國女藝人。靜音自動播放，點右上角開啟聲音。出處：官方 YouTube 이지금 [IU Official] · <a href="https://youtu.be/Cxzzg7L3Xgc" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>；載入底圖照片：MCJOUN，CC BY 4.0</p>
 
 <section id="zhien" class="zhien-sec" aria-labelledby="zhien-title">
 <article class="note pink zhien-note" id="zhienNote">
@@ -1443,7 +1490,7 @@ nav.nav-js a,nav.nav-js a.on,nav.nav-js a:hover{background:transparent}
 
 <section id="weekly">
 <div class="weekhead"><h2>每週更新：社群精選</h2><span class="weekbadge">本週 12/11–12/17</span></div>
-<p class="sub">每週從 Threads、Instagram、Facebook 蒐集知恩的文章、圖片與影片，逐張標明出處與日期，點連結看原文。本期更新於 2026-12-17，下次每週一更新。官方帳號與粉絲帳號分開標示，追蹤前請認明。卡片會自動滑動，滑鼠移上或觸摸即可暫停慢慢看，也可左右滑。</p>
+<p class="sub">每週從 Threads、Instagram、Facebook 蒐集知恩的文章、圖片與影片，逐張標明出處與日期，點連結看原文。本期更新於 2026-12-17，下次每週一更新。官方帳號與粉絲帳號分開標示，追蹤前請認明。卡片等高排列並自動滑動，滑鼠移上或觸摸即可暫停，也可左右滑；點「展開看完整」跳出視窗看全文與出處。</p>
 <div class="weekfilters" role="group" aria-label="每週更新篩選">
 <button type="button" class="on" data-weekfilter="all" aria-pressed="true">全部</button>
 <button type="button" data-weekfilter="ig" aria-pressed="false">Instagram</button>
@@ -1505,6 +1552,22 @@ nav.nav-js a,nav.nav-js a.on,nav.nav-js a:hover{background:transparent}
 
 </div>
 <p class="weeknote">本區每週一更新：蒐集 Threads、Instagram、Facebook 上知恩的最新文章、圖片與影片並標註出處。官方消息以 @dlwlrma、@iu_edamofficial 與 EDAM 公告為準；粉絲帳號內容僅供同好交流。</p>
+<div class="weekmodal-backdrop" id="weekmodal" hidden>
+<div class="weekmodal" role="dialog" aria-modal="true" aria-labelledby="weekmodal-title">
+<button type="button" class="weekmodal-close" id="weekmodal-close" aria-label="關閉小視窗">✕</button>
+<div class="weekmodal-media" id="weekmodal-media"></div>
+<div class="weekmodal-body">
+<h3 id="weekmodal-title"></h3>
+<p id="weekmodal-text"></p>
+<div class="weekmodal-src" id="weekmodal-src"></div>
+<div class="weekmodal-nav">
+<button type="button" id="weekmodal-prev" aria-label="上一張社群精選">‹ 上一張</button>
+<span class="weekmodal-count" id="weekmodal-count"></span>
+<button type="button" id="weekmodal-next" aria-label="下一張社群精選">下一張 ›</button>
+</div>
+</div>
+</div>
+</div>
 </section>
 
 <section id="wall">
@@ -2751,7 +2814,7 @@ document.addEventListener('keydown',function(e){
   var cards=document.querySelectorAll('.weekcard');
   var track=document.querySelector('.weekgrid');
   if(!btns.length||!cards.length||!track)return;
-  var hoverPause=false,focusPause=false,inView=false,autoScrolling=false,lastInteract=0;
+  var hoverPause=false,focusPause=false,inView=false,autoScrolling=false,lastInteract=0,modalOpen=false;
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   btns.forEach(function(b){
     b.addEventListener('click',function(){
@@ -2769,7 +2832,7 @@ document.addEventListener('keydown',function(e){
     return Array.prototype.filter.call(cards,function(c){return !c.hidden;});
   }
   function advance(){
-    if(reduceMotion||hoverPause||focusPause||!inView||document.hidden)return;
+    if(reduceMotion||hoverPause||focusPause||modalOpen||!inView||document.hidden)return;
     if(Date.now()-lastInteract<4500)return;
     var vis=visibleCards();
     if(vis.length<2||track.scrollWidth<=track.clientWidth+4)return;
@@ -2786,7 +2849,7 @@ document.addEventListener('keydown',function(e){
     }
     autoScrolling=true;
     track.scrollTo({left:target,behavior:'smooth'});
-    setTimeout(function(){autoScrolling=false;},1000);
+    setTimeout(function(){autoScrolling=false;},1400);
   }
   setInterval(advance,3600);
   track.addEventListener('mouseenter',function(){hoverPause=true;});
@@ -2805,6 +2868,83 @@ document.addEventListener('keydown',function(e){
   track.addEventListener('scroll',function(){
     if(!autoScrolling)lastInteract=Date.now();
   },{passive:true});
+  /* 等高卡片只露摘要；點「展開看完整」（或標題、圖片）跳寬版視窗看全文，開啟時自動滑動暫停 */
+  var modal=document.getElementById('weekmodal');
+  var mMedia=document.getElementById('weekmodal-media');
+  var mTitle=document.getElementById('weekmodal-title');
+  var mText=document.getElementById('weekmodal-text');
+  var mSrc=document.getElementById('weekmodal-src');
+  var mCount=document.getElementById('weekmodal-count');
+  var mClose=document.getElementById('weekmodal-close');
+  var curCard=null,lastFocus=null;
+  cards.forEach(function(c){
+    var body=c.querySelector('.weekbody');
+    if(!body)return;
+    var b=document.createElement('button');
+    b.type='button';b.className='weekexpand';b.textContent='展開看完整 ▾';
+    b.setAttribute('aria-haspopup','dialog');
+    body.appendChild(b);
+  });
+  function fillModal(card){
+    curCard=card;
+    var media=card.querySelector('.weekmedia');
+    var plat=card.querySelector('.weekplat');
+    var title=card.querySelector('.weekbody h3');
+    var text=card.querySelector('.weekbody p:not(.weeksrc)');
+    var src=card.querySelector('.weeksrc');
+    mMedia.className='weekmodal-media'+(media&&media.classList.contains('tall')?' tall':'');
+    mMedia.innerHTML='';
+    if(plat){var tag=plat.cloneNode(true);mMedia.appendChild(tag);}
+    var node=media?media.querySelector('iframe,img'):null;
+    if(node)mMedia.appendChild(node.cloneNode(true));
+    mTitle.textContent=title?title.textContent:'';
+    mText.textContent=text?text.textContent:'';
+    mSrc.innerHTML=src?src.innerHTML:'';
+    var vis=visibleCards();
+    mCount.innerHTML='第 <b>'+(vis.indexOf(card)+1)+'</b> / '+vis.length+' 張';
+    modal.querySelector('.weekmodal').scrollTop=0;
+  }
+  function openModal(card,trigger){
+    if(!modal||!card)return;
+    lastFocus=trigger||document.activeElement;
+    fillModal(card);
+    modal.hidden=false;modalOpen=true;
+    document.body.style.overflow='hidden';
+    mClose.focus();
+  }
+  function closeModal(){
+    if(!modal||modal.hidden)return;
+    modal.hidden=true;modalOpen=false;
+    mMedia.innerHTML='';
+    document.body.style.overflow='';
+    lastInteract=Date.now()-2500;
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  function stepModal(dir){
+    var vis=visibleCards();
+    if(vis.length<2)return;
+    var i=vis.indexOf(curCard);
+    fillModal(vis[(i+dir+vis.length)%vis.length]);
+  }
+  track.addEventListener('click',function(e){
+    var btn=e.target.closest?e.target.closest('.weekexpand'):null;
+    var hit=btn||(e.target.closest?e.target.closest('.weekmedia img,.weekbody h3'):null);
+    if(!hit)return;
+    var card=hit.closest('.weekcard');
+    if(card)openModal(card,btn||hit);
+  });
+  if(modal){
+    mClose.addEventListener('click',closeModal);
+    document.getElementById('weekmodal-prev').addEventListener('click',function(){stepModal(-1);});
+    document.getElementById('weekmodal-next').addEventListener('click',function(){stepModal(1);});
+    modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+    document.addEventListener('keydown',function(e){
+      if(modal.hidden)return;
+      if(e.key==='Escape')closeModal();
+      else if(e.key==='ArrowLeft')stepModal(-1);
+      else if(e.key==='ArrowRight')stepModal(1);
+    });
+  }
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(entries){
       inView=entries[0].isIntersecting;
@@ -2812,6 +2952,46 @@ document.addEventListener('keydown',function(e){
   }else{
     inView=true;
   }
+})();
+</script>
+<script>
+/* 首頁 Hero 影片：Golden Hour〈eight〉開場，靜音自動播放循環；右上可開聲音／暫停，捲出畫面自動暫停 */
+(function(){
+  var frame=document.getElementById('herovideo');
+  var soundBtn=document.getElementById('herosound');
+  var playBtn=document.getElementById('heroplay');
+  if(!frame||!soundBtn||!playBtn)return;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced)return;
+  frame.addEventListener('load',function(){frame.classList.add('on');});
+  frame.src=frame.getAttribute('data-src');
+  var muted=true,userPaused=false,inView=true;
+  function cmd(func){
+    if(frame.contentWindow)frame.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:[]}),'*');
+  }
+  soundBtn.addEventListener('click',function(){
+    muted=!muted;
+    cmd(muted?'mute':'unMute');
+    if(!muted&&!userPaused)cmd('playVideo');
+    soundBtn.textContent=muted?'🔇 開啟聲音':'🔊 靜音';
+    soundBtn.setAttribute('aria-pressed',muted?'false':'true');
+  });
+  playBtn.addEventListener('click',function(){
+    userPaused=!userPaused;
+    cmd(userPaused?'pauseVideo':'playVideo');
+    playBtn.textContent=userPaused?'▶ 播放':'⏸ 暫停';
+    playBtn.setAttribute('aria-pressed',userPaused?'true':'false');
+    playBtn.setAttribute('aria-label',userPaused?'播放首頁影片':'暫停首頁影片');
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      inView=entries[0].isIntersecting;
+      if(!userPaused)cmd(inView?'playVideo':'pauseVideo');
+    },{threshold:.2}).observe(frame);
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(!userPaused)cmd(document.hidden||!inView?'pauseVideo':'playVideo');
+  });
 })();
 </script>
 </body>
