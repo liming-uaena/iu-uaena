@@ -351,6 +351,22 @@ form.note ::placeholder{color:var(--note-dim)}
 .pinbtn:focus-visible{outline-color:var(--glow)}
 .formmsg.ok{color:var(--note-ok)}.formmsg.err{color:var(--note-err)}
 @media(prefers-reduced-motion:reduce){.swatches button.on{transform:none}}
+/* 便利貼預覽排版修正：固定高度內先留好署名／AI 回覆提示／點開看完整的位置，留言區不被 flex 壓扁截斷；
+   子元素一律不縮小，留言太長依字數縮字（notemid／notelong 由 JS 加），再長就省略號，點開小視窗看全文 */
+#notes .note:not(.pinned){height:288px;padding:30px 20px 16px}
+#notes .note:not(.pinned)>*{flex-shrink:0}
+#notes .note:not(.pinned) .stamp{margin-bottom:8px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#notes .note:not(.pinned) .notetext{flex:none;font-size:19px;line-height:1.5;-webkit-line-clamp:3;text-overflow:ellipsis;overflow-wrap:anywhere;word-break:break-word}
+#notes .note.notemid .notetext{font-size:16.5px;-webkit-line-clamp:4}
+#notes .note.notelong .notetext{font-size:15px;-webkit-line-clamp:4}
+#notes .note:not(.pinned) .who{margin-top:auto;padding-top:8px;font-size:16px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#notes .note:not(.pinned) .replyhint{margin-top:8px;padding:7px 10px;font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:ellipsis;overflow-wrap:anywhere}
+#notes .note:not(.pinned) .noteopen{margin-top:6px;line-height:1.4;white-space:nowrap}
+@media(max-width:820px){#notes .note:not(.pinned){height:280px;padding:26px 16px 14px}#notes .note:not(.pinned) .notetext{font-size:17px}#notes .note.notemid .notetext{font-size:15.5px}#notes .note.notelong .notetext{font-size:14.5px}}
+@media(max-width:460px){#notes .note:not(.pinned){height:268px;padding:24px 14px 14px}#notes .note:not(.pinned) .notetext{font-size:16px}#notes .note.notemid .notetext{font-size:14.5px;line-height:1.45}#notes .note.notelong .notetext{font-size:14px;line-height:1.45}#notes .note:not(.pinned) .who{font-size:15px}#notes .note:not(.pinned) .replyhint{font-size:12.5px;padding:6px 9px}}
+/* 首頁「知恩在這裡陪你」便利貼改回粉紅色（不受留言牆主題配色影響），文字維持深色好讀 */
+.note.zhien-note{--n1:255,217,232;--n2:255,194,218;--note-ink:#4a2438;--note-dim:#7a4258;--note-accent:#a13d6e;--note-panel:rgba(255,255,255,.55);--note-shadow:rgba(255,255,255,.6);border-color:rgba(255,183,213,.75);background-image:radial-gradient(120% 90% at 25% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),repeating-linear-gradient(0deg,transparent 0 30px,rgba(161,61,110,.09) 30px 31px),linear-gradient(175deg,rgba(255,255,255,.24),rgba(255,255,255,.1)),linear-gradient(175deg,rgba(var(--n1),.92),rgba(var(--n2),.96))}
+.note.zhien-note::before{background:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 6px,transparent 6px 12px),linear-gradient(90deg,rgba(255,183,213,.9),rgba(240,168,200,.9) 55%,rgba(198,168,255,.85))}
 
 /* 演唱會照片底圖：固定在最底層，捲動時視差移動並依序淡入淡出 */
 .bgstage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
@@ -808,9 +824,13 @@ nav.nav-js a,nav.nav-js a.on,nav.nav-js a:hover{background:transparent}
 .weekfilters button:hover{color:var(--text);border-color:var(--accent)}
 .weekfilters button.on{background:var(--accent-strong);color:#fff;border-color:var(--accent-strong)}
 .weekfilters button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
-.weekgrid{display:grid;gap:16px}
-@media(min-width:760px){.weekgrid{grid-template-columns:repeat(2,1fr);gap:20px}}
-.weekcard{background:rgba(56,42,74,.92);border:1px solid var(--border);border-radius:28px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.18);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease}
+/* 每週更新自動滑動輪播：橫向捲動軌道＋snap 對齊，JS 每隔幾秒滑到下一張，hover／觸摸／聚焦暫停 */
+.weekgrid{position:relative;display:flex;gap:20px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:8px 2px 16px;scrollbar-width:thin;scrollbar-color:#8b6bb8 transparent;-webkit-overflow-scrolling:touch}
+.weekgrid::-webkit-scrollbar{height:8px}
+.weekgrid::-webkit-scrollbar-track{background:transparent}
+.weekgrid::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#8b6bb8,#c9932b);border-radius:999px}
+.weekgrid:focus-visible{outline:2px solid var(--glow);outline-offset:2px;border-radius:16px}
+.weekcard{flex:0 0 min(440px,86%);scroll-snap-align:start;background:rgba(56,42,74,.92);border:1px solid var(--border);border-radius:28px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.18);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease}
 @media(hover:hover){.weekcard:hover{transform:translateY(-5px);border-color:rgba(242,200,121,.75);box-shadow:0 16px 34px rgba(0,0,0,.38),0 0 24px rgba(242,200,121,.16)}}
 .weekcard[hidden]{display:none}
 .weekmedia{position:relative;background:linear-gradient(135deg,#2e213d,#4c3a63);aspect-ratio:16/9;overflow:hidden}
@@ -1423,7 +1443,7 @@ nav.nav-js a,nav.nav-js a.on,nav.nav-js a:hover{background:transparent}
 
 <section id="weekly">
 <div class="weekhead"><h2>每週更新：社群精選</h2><span class="weekbadge">本週 12/11–12/17</span></div>
-<p class="sub">每週從 Threads、Instagram、Facebook 蒐集知恩的文章、圖片與影片，逐張標明出處與日期，點連結看原文。本期更新於 2026-12-17，下次每週一更新。官方帳號與粉絲帳號分開標示，追蹤前請認明。</p>
+<p class="sub">每週從 Threads、Instagram、Facebook 蒐集知恩的文章、圖片與影片，逐張標明出處與日期，點連結看原文。本期更新於 2026-12-17，下次每週一更新。官方帳號與粉絲帳號分開標示，追蹤前請認明。卡片會自動滑動，滑鼠移上或觸摸即可暫停慢慢看，也可左右滑。</p>
 <div class="weekfilters" role="group" aria-label="每週更新篩選">
 <button type="button" class="on" data-weekfilter="all" aria-pressed="true">全部</button>
 <button type="button" data-weekfilter="ig" aria-pressed="false">Instagram</button>
@@ -1432,7 +1452,7 @@ nav.nav-js a,nav.nav-js a.on,nav.nav-js a:hover{background:transparent}
 <button type="button" data-weekfilter="video" aria-pressed="false">影片</button>
 <button type="button" data-weekfilter="article" aria-pressed="false">文章</button>
 </div>
-<div class="weekgrid">
+<div class="weekgrid" tabindex="0" aria-label="每週更新卡片，可左右滑動">
 
 <article class="weekcard" data-cat="ig video">
 <div class="weekmedia tall"><span class="weekplat">Instagram · 官方圖片／影片</span><iframe src="https://www.instagram.com/p/Dg7yC4SEs2p/embed/" title="IU Instagram Low Battery 貼文" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
@@ -1948,11 +1968,13 @@ function voiceBtn(audio){
 function noteHTML(n,full,idx){
   if(!n.photo)n.photo=drawPhoto();
   var preview=!full&&!n.pinned;
+  var textLen=String(n.text||'').replace(/\s/g,'').length;
+  var sizeCls=preview?(textLen>55?' notelong':(textLen>30?' notemid':'')):'';
   var stamp=n.pinned?'<span class="stamp pin">📌 置頂 · AI 回覆</span>':(n.iu?'<span class="stamp iu">AI 回覆</span>':(n.wait?'<span class="stamp wait">等待 AI 回覆</span>':(n.reply?'<span class="stamp msg">Uaena 留言</span>':'')));
   var body;
   if(preview){
     body=stamp+'<div class="notetext">'+esc(n.text).replace(/\n/g,'<br>')+'</div><div class="who">'+esc(n.who||'')+'</div>'
-      +(n.reply?'<div class="replyhint">💜 AI 已回覆，點開看完整回覆'+(n.reply.audio?'與韓文語音':'')+'</div>':'')
+      +(n.reply?'<div class="replyhint">💜 AI 已回覆'+(n.reply.audio?' · 韓文語音':'')+'</div>':'')
       +'<div class="noteopen">點開看完整 →</div>';
   }else{
     body=stamp+'<div class="notetext">'+esc(n.text).replace(/\n/g,'<br>')+'</div>'+voiceBtn(n.audio)+'<div class="who">'+esc(n.who||'')+'</div>'+(n.iu?'<div class="ainote">※ 此便利貼為 AI 回覆內容，非 IU 本人</div>':'');
@@ -1961,7 +1983,7 @@ function noteHTML(n,full,idx){
     }
   }
   var attrs=preview?' tabindex="0" role="button" aria-haspopup="dialog" data-idx="'+idx+'" aria-label="開啟便利貼，看完整留言'+(n.reply?'與 AI 回覆':'')+'"':'';
-  return '<article class="note '+esc(n.color||'yellow')+(n.pinned?' pinned':'')+'"'+attrs+' style="--photo:url(\''+esc(n.photo)+'\')">'+MICDOODLE+body+(preview?'':'<div class="notefoot">IU · 이지금 · DLWLRMA</div>')+'</article>';
+  return '<article class="note '+esc(n.color||'yellow')+(n.pinned?' pinned':'')+sizeCls+'"'+attrs+' style="--photo:url(\''+esc(n.photo)+'\')">'+MICDOODLE+body+(preview?'':'<div class="notefoot">IU · 이지금 · DLWLRMA</div>')+'</article>';
 }
 var wallList=[];
 function renderWall(extra){
@@ -2722,11 +2744,15 @@ document.addEventListener('keydown',function(e){
 </script>
 
 <script>
-/* 每週更新篩選：全部／IG／Threads／FB／影片／文章 */
+/* 每週更新篩選＋自動滑動輪播：每 3.6 秒滑到下一張（到底回到第一張）；
+   hover／觸摸／鍵盤聚焦／手動滑動時暫停，離開或停手幾秒後繼續；區塊不在畫面、頁面切到背景或減少動態時不自動滑 */
 (function(){
   var btns=document.querySelectorAll('[data-weekfilter]');
   var cards=document.querySelectorAll('.weekcard');
-  if(!btns.length||!cards.length)return;
+  var track=document.querySelector('.weekgrid');
+  if(!btns.length||!cards.length||!track)return;
+  var hoverPause=false,focusPause=false,inView=false,autoScrolling=false,lastInteract=0;
+  var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   btns.forEach(function(b){
     b.addEventListener('click',function(){
       var f=b.getAttribute('data-weekfilter');
@@ -2735,8 +2761,57 @@ document.addEventListener('keydown',function(e){
         var cats=(c.getAttribute('data-cat')||'').split(' ');
         c.hidden=!(f==='all'||cats.indexOf(f)>-1);
       });
+      lastInteract=Date.now();
+      track.scrollTo({left:0,behavior:reduceMotion?'auto':'smooth'});
     });
   });
+  function visibleCards(){
+    return Array.prototype.filter.call(cards,function(c){return !c.hidden;});
+  }
+  function advance(){
+    if(reduceMotion||hoverPause||focusPause||!inView||document.hidden)return;
+    if(Date.now()-lastInteract<4500)return;
+    var vis=visibleCards();
+    if(vis.length<2||track.scrollWidth<=track.clientWidth+4)return;
+    var maxLeft=track.scrollWidth-track.clientWidth;
+    var target;
+    if(track.scrollLeft>=maxLeft-4){
+      target=0;
+    }else{
+      var next=null;
+      for(var i=0;i<vis.length;i++){
+        if(vis[i].offsetLeft>track.scrollLeft+8){next=vis[i];break;}
+      }
+      target=next?Math.min(next.offsetLeft-2,maxLeft):0;
+    }
+    autoScrolling=true;
+    track.scrollTo({left:target,behavior:'smooth'});
+    setTimeout(function(){autoScrolling=false;},1000);
+  }
+  setInterval(advance,3600);
+  track.addEventListener('mouseenter',function(){hoverPause=true;});
+  track.addEventListener('mouseleave',function(){hoverPause=false;lastInteract=Date.now()-2500;});
+  track.addEventListener('focusin',function(){focusPause=true;});
+  track.addEventListener('focusout',function(){focusPause=false;lastInteract=Date.now()-2500;});
+  ['touchstart','pointerdown'].forEach(function(ev){
+    track.addEventListener(ev,function(){lastInteract=Date.now();},{passive:true});
+  });
+  ['touchend','pointerup','pointercancel'].forEach(function(ev){
+    track.addEventListener(ev,function(){lastInteract=Date.now();},{passive:true});
+  });
+  track.addEventListener('wheel',function(e){
+    if(Math.abs(e.deltaX)>Math.abs(e.deltaY))lastInteract=Date.now();
+  },{passive:true});
+  track.addEventListener('scroll',function(){
+    if(!autoScrolling)lastInteract=Date.now();
+  },{passive:true});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){
+      inView=entries[0].isIntersecting;
+    },{threshold:.25}).observe(track);
+  }else{
+    inView=true;
+  }
 })();
 </script>
 </body>
