@@ -682,6 +682,34 @@ nav a.on{background:var(--accent-strong);color:#fff}
 .zhien-ainote{margin-top:14px;font-family:"Noto Sans TC",sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:rgba(106,44,126,.85)}
 @media(max-width:820px){.zhien-grid{grid-template-columns:1fr;gap:26px}.zhien-photo{width:min(330px,88vw);justify-self:center}.zhien-note{padding:36px 20px 26px}.zhien-desc{font-size:18.5px}}
 @media(prefers-reduced-motion:reduce){.zhien-note,.zhien-quote,.zhien-zzz,.zhien-video-btn .zhien-idle{transition:none}.zhien-note:hover{transform:rotate(-1deg)}.zhien-zzz i,.zhien-hint,.zhien-note.awake .zhien-quote{animation:none}}
+
+/* 每週更新：Threads／IG／FB 文章、圖片、影片，逐張標出處 */
+.weekhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.weekbadge{background:linear-gradient(135deg,#f2c879,#e8a94e);color:#43301f;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;box-shadow:0 0 14px rgba(242,200,121,.45)}
+.weekfilters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 16px}
+.weekfilters button{background:var(--surface);color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:500;cursor:pointer;min-height:40px;transition:border-color .15s,color .15s}
+.weekfilters button:hover{color:var(--text);border-color:var(--accent)}
+.weekfilters button.on{background:var(--accent-strong);color:#fff;border-color:var(--accent-strong)}
+.weekfilters button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.weekgrid{display:grid;gap:16px}
+@media(min-width:760px){.weekgrid{grid-template-columns:repeat(2,1fr);gap:20px}}
+.weekcard{background:rgba(56,42,74,.92);border:1px solid var(--border);border-radius:28px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.18);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease}
+@media(hover:hover){.weekcard:hover{transform:translateY(-5px);border-color:rgba(242,200,121,.75);box-shadow:0 16px 34px rgba(0,0,0,.38),0 0 24px rgba(242,200,121,.16)}}
+.weekcard[hidden]{display:none}
+.weekmedia{position:relative;background:linear-gradient(135deg,#2e213d,#4c3a63);aspect-ratio:16/9;overflow:hidden}
+.weekmedia img{width:100%;height:100%;object-fit:cover}
+.weekmedia iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.weekmedia.tall{aspect-ratio:auto;height:520px;background:#fff}
+@media(max-width:640px){.weekmedia.tall{height:460px}}
+.weekplat{position:absolute;top:12px;left:12px;z-index:2;background:rgba(18,10,28,.78);color:var(--glow);font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+.weekbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.weekbody h3{font-family:"Noto Serif TC",serif;font-size:18px;line-height:1.45;margin:0}
+.weekbody p{margin:0;color:rgba(245,239,232,.92);font-size:14.5px;line-height:1.75}
+.weeksrc{margin-top:auto;padding-top:10px;color:var(--dim);font-size:13px;line-height:1.7;border-top:1px solid var(--border)}
+.weeksrc a{color:var(--accent);font-weight:700;text-decoration:none}
+.weeksrc a:hover{color:var(--glow);text-decoration:underline;text-underline-offset:2px}
+.weeknote{color:var(--dim);font-size:13px;margin-top:14px;line-height:1.8}
+@media(prefers-reduced-motion:reduce){.weekcard{transition:none}.weekcard:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -702,7 +730,7 @@ nav a.on{background:var(--accent-strong);color:#fff}
 <div class="k">이지은 · DLWLRMA · UAENA</div>
 <h1>IU 和 <span>Uaena</span> 的應援小站</h1>
 <p class="lede">1993 年生於首爾，2008 年 15 歲出道，2010 年以〈Good Day〉三段高音全國走紅。此後同時以創作歌手與演員身分，寫下韓國榜單史上最多的 31 首冠軍單曲。這裡的官方影片直接內嵌播放，點下去就在頁面裡看。</p>
-<div class="btns"><a class="btn" href="#videos">▶ 直接看影片</a><a class="btn ghost" href="#tour">2027 高雄・台北場</a></div>
+<div class="btns"><a class="btn" href="#videos">▶ 直接看影片</a><a class="btn ghost" href="#weekly">每週更新</a><a class="btn ghost" href="#tour">2027 高雄・台北場</a></div>
 </div>
 </header>
 <p class="cap">2022《The Golden Hour》首爾奧林匹克主競技場 — 首位在此開唱的韓國女藝人。照片：MCJOUN，CC BY 4.0（Wikimedia Commons）</p>
@@ -1258,6 +1286,72 @@ nav a.on{background:var(--accent-strong);color:#fff}
 </div>
 </section>
 
+<section id="weekly">
+<div class="weekhead"><h2>每週更新：社群精選</h2><span class="weekbadge">本週 12/11–12/17</span></div>
+<p class="sub">每週從 Threads、Instagram、Facebook 蒐集知恩的文章、圖片與影片，逐張標明出處與日期，點連結看原文。本期更新於 2026-12-17，下次每週一更新。官方帳號與粉絲帳號分開標示，追蹤前請認明。</p>
+<div class="weekfilters" role="group" aria-label="每週更新篩選">
+<button type="button" class="on" data-weekfilter="all" aria-pressed="true">全部</button>
+<button type="button" data-weekfilter="ig" aria-pressed="false">Instagram</button>
+<button type="button" data-weekfilter="threads" aria-pressed="false">Threads</button>
+<button type="button" data-weekfilter="fb" aria-pressed="false">Facebook</button>
+<button type="button" data-weekfilter="video" aria-pressed="false">影片</button>
+<button type="button" data-weekfilter="article" aria-pressed="false">文章</button>
+</div>
+<div class="weekgrid">
+
+<article class="weekcard" data-cat="ig video">
+<div class="weekmedia tall"><span class="weekplat">Instagram · 官方圖片／影片</span><iframe src="https://www.instagram.com/p/Dg7yC4SEs2p/embed/" title="IU Instagram Low Battery 貼文" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
+<div class="weekbody"><h3>「Low Battery」無文案照片組</h3>
+<p>清空版面後，知恩在個人 IG 發出無文案的照片組：舊手機螢幕寫著「Low Battery」、桌上咬了一口的蘋果與同名糖果紙，疲憊又安靜的氛圍引發歌迷熱議。內嵌框可直接滑看整組照片與短片。</p>
+<p class="weeksrc">出處：Instagram 官方個人帳號 <a href="https://www.instagram.com/dlwlrma" target="_blank" rel="noopener">@dlwlrma</a> · 2026-12-15 · <a href="https://www.instagram.com/p/Dg7yC4SEs2p/" target="_blank" rel="noopener">在 Instagram 看原貼文 ↗</a><br>報導：<a href="https://www.starnewskorea.com/en/star/2026/12/15/2026121500070174078" target="_blank" rel="noopener">Star News Korea</a></p></div>
+</article>
+
+<article class="weekcard" data-cat="video ig">
+<div class="weekmedia"><span class="weekplat">影片 · 官方預告</span><iframe src="https://www.youtube-nocookie.com/embed/cuX6_hAKaIc?rel=0" title="IU B-movie MV 預告" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="weekbody"><h3>〈B-movie〉MV 預告：與許南俊再續前緣</h3>
+<p>27 秒預告裡，知恩化身古典電影女主角，在花欄前替許南俊擋雨、陽台擁吻，影評人李東振戴著招牌紅框眼鏡驚喜入鏡。完整 MV 將於 2027-01-13 凌晨公開。</p>
+<p class="weeksrc">出處：EDAM 官方 SNS／YouTube 이지금 [IU Official] · 2026-12-16 凌晨公開 · <a href="https://www.youtube.com/watch?v=cuX6_hAKaIc" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a><br>報導：<a href="https://www.koreastardaily.com/tc/news/164932" target="_blank" rel="noopener">KSD 韓星網</a>、<a href="https://www.mirrormedia.mg/external/setn_1956584" target="_blank" rel="noopener">鏡週刊</a></p></div>
+</article>
+
+<article class="weekcard" data-cat="video ig">
+<div class="weekmedia"><span class="weekplat">影片 · 官方預告</span><iframe src="https://www.youtube-nocookie.com/embed/6aXfyTDQIno?rel=0" title="IU stranger 預告片" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="weekbody"><h3>〈stranger〉預告片：清空 IG 後的第一則貼文</h3>
+<p>知恩獨自坐在昏暗客廳沙發上看手機，投影播著她過去的舞台，歌詞唱著「陌生人，我有時不認識你」。這是她清空 IG 後的第一則貼文，同步公開於官方 YouTube。</p>
+<p class="weeksrc">出處：Instagram <a href="https://www.instagram.com/dlwlrma" target="_blank" rel="noopener">@dlwlrma</a> 與官方 YouTube 同步公開 · 2026-12-14 · <a href="https://www.youtube.com/watch?v=6aXfyTDQIno" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a><br>報導：<a href="https://iunow.live/en/news/iu-stranger-trailer-unknown-person-20261213.html" target="_blank" rel="noopener">IU NOW</a></p></div>
+</article>
+
+<article class="weekcard" data-cat="article ig">
+<div class="weekmedia"><span class="weekplat">文章 · Instagram 事件</span><img src="assets/eb2234913f3a8ba0.jpg" alt="IU Instagram 帳號清空後只剩 Unknown Person 簡介的截圖" loading="lazy"></div>
+<div class="weekbody"><h3>清空 3337 萬粉 IG，沉默直播揭曉新專輯</h3>
+<p>12/11 知恩無預警清空 IG 貼文與頭貼，簡介只留「Unknown Person」；12/12 晚間突襲直播全程不說話，只播新歌片段，揭曉第六張正規專輯《Unknown Person》將於 2027-01-04 發行。</p>
+<p class="weeksrc">出處：<a href="https://www.chinatimes.com/realtimenews/20261213002566-260404" target="_blank" rel="noopener">中時新聞網</a>（2026-12-13）、<a href="https://www.juksy.com/article/157930" target="_blank" rel="noopener">JUKSY 街星</a>（2026-12-14）<br>原始帳號：Instagram <a href="https://www.instagram.com/dlwlrma" target="_blank" rel="noopener">@dlwlrma</a></p></div>
+</article>
+
+<article class="weekcard" data-cat="article ig">
+<div class="weekmedia"><span class="weekplat">文章 · 巡演海報</span><img src="assets/e351032eb450da66.jpg" alt="2027 IU 世界巡演 A Known Person 官方海報" loading="lazy" style="object-position:50% 30%"></div>
+<div class="weekbody"><h3>巡演定名「A Known Person」，專輯時程公開</h3>
+<p>EDAM 於 12/14–15 接連公開兩張世界巡演海報與專輯行事曆：2027 世界巡演定名「A Known Person」，與專輯的「Unknown Person」互相呼應；曲目表預定 12/21 公開。</p>
+<p class="weeksrc">出處：<a href="https://www.allkpop.com/article/2026/12/iu-wipes-social-media-and-shares-cryptic-photos-ahead-of-stranger-comeback" target="_blank" rel="noopener">allkpop</a>、<a href="https://www.sportschosun.com/en/celebrity/2026-12-15/202612150100086400006675" target="_blank" rel="noopener">Sports Chosun</a>（2026-12-15）<br>海報：EDAM 官方公開</p></div>
+</article>
+
+<article class="weekcard" data-cat="threads article">
+<div class="weekmedia"><span class="weekplat">Threads · 粉絲討論</span><img src="assets/eb2234913f3a8ba0.jpg" alt="IU 近照與清空後的 Instagram 頁面" loading="lazy" style="object-position:18% 50%"></div>
+<div class="weekbody"><h3>Threads 上的 Uaena 熱議「Unknown Person」</h3>
+<p>知恩目前沒有經官方確認的 Threads 帳號，本週精選的是粉絲帳號的討論：香港粉絲站 OurUHK 在清空事件當晚發文驚呼「還以為被駭了」，留言區一起破解「아카이빙하자（來歸檔吧）」藏頭詩；也有粉絲在 Threads 轉貼知恩的 IG 照片組。</p>
+<p class="weeksrc">出處：Threads 粉絲帳號（非官方）<a href="https://www.threads.com/@ouruhk/post/DgxcUqhEioK" target="_blank" rel="noopener">@ouruhk 貼文 ↗</a>（2026-12-10）、<a href="https://www.threads.com/@istanu_hk/post/DhC1o5rFl9l" target="_blank" rel="noopener">@istanu_hk 轉貼 ↗</a>（2026-12-17）<br>提醒：Threads 上搜尋 @dlwlrma 時請認明藍勾認證，勿追蹤同名仿冒帳號。</p></div>
+</article>
+
+<article class="weekcard" data-cat="fb article">
+<div class="weekmedia"><span class="weekplat">Facebook · 台灣應援站</span><img src="assets/c2f4a844d4ec56fa.jpg" alt="IU 白色上衣肖像照" loading="lazy" style="object-position:50% 22%"></div>
+<div class="weekbody"><h3>Facebook 台灣應援首站：I&amp;U 愛나</h3>
+<p>「IU 李知恩 I&amp;U愛나 台灣應援首站」是台灣 Uaena 經營的粉絲專頁，彙整知恩消息與應援資訊，適合台灣歌迷追蹤本週回歸動態。注意：這是粉絲應援站，不是官方專頁；官方 Facebook 請認明 IU 官方粉絲專頁。</p>
+<p class="weeksrc">出處：Facebook 粉絲專頁（非官方）<a href="https://www.facebook.com/IU19930516/?locale=zh_TW" target="_blank" rel="noopener">IU 李知恩 I&amp;U愛나 台灣應援首站 ↗</a><br>官方專頁：<a href="https://www.facebook.com/iu.loen" target="_blank" rel="noopener">Facebook IU 官方粉絲專頁 ↗</a></p></div>
+</article>
+
+</div>
+<p class="weeknote">本區每週一更新：蒐集 Threads、Instagram、Facebook 上知恩的最新文章、圖片與影片並標註出處。官方消息以 @dlwlrma、@iu_edamofficial 與 EDAM 公告為準；粉絲帳號內容僅供同好交流。</p>
+</section>
+
 <section id="wall">
 <h2>寫給知恩：便利貼留言牆</h2>
 <p class="sub">在便利貼上寫下暱稱和想說的話，按「貼上」送出。AI 會定期讀留言，以 IU 知恩的風格把回覆寫回同一張便利貼的下半部，留言和回復貼在一起。本站便利貼的回覆都是 AI 生成內容，不是 IU 本人回覆。每張便利貼底下都墊著一張 IU 桌布照，人物置中透出來——底圖池蒐集了 50 張，每張便利貼隨機抽到不同張，重新整理也會換。</p>
@@ -1294,10 +1388,10 @@ nav a.on{background:var(--accent-strong);color:#fff}
 
 
 <section id="quiz">
-<h2>你多懂知恩？小測驗</h2>
-<p class="sub">10 題測測你有多了解 IU：從出道、應援到 2027 巡演。答完立刻看說明，最後給你一個 Uaena 稱號。</p>
+<h2>你多懂知恩？資深 Uaena 挑戰</h2>
+<p class="sub">12 題加難版：出道細節、創作轉捩點、榜單紀錄、體育場第一人，再加上本週社群事件。每題答完附解析，答對 10 題以上才是資深 Uaena。</p>
 <div class="quizbox">
-<div class="quizmeta"><span id="quizstep">第 1 / 10 題</span><span id="quizscore">得分 0</span></div>
+<div class="quizmeta"><span id="quizstep">第 1 / 12 題</span><span id="quizscore">得分 0</span></div>
 <div class="quizbar" aria-hidden="true"><i id="quizbarfill"></i></div>
 <div id="quizmain"></div>
 </div>
@@ -1305,16 +1399,18 @@ nav a.on{background:var(--accent-strong);color:#fff}
 <script>
 (function(){
   var QS=[
-   {q:'IU 的本名是？',o:['金知恩','李知恩','朴知恩','李知金'],a:1,why:'本名李知恩（이지은）。「知金（이지금）」是粉絲暱稱，意思是「此時此刻的知恩」。'},
-   {q:'IU 幾年出道？當時幾歲？',o:['2008 年，15 歲','2010 年，17 歲','2008 年，18 歲','2011 年，18 歲'],a:0,why:'1993 年生，2008 年 15 歲以〈迷兒〉出道，2010 年以〈Good Day〉三段高音全國走紅。'},
-   {q:'讓 IU 一戰成名的「三段高音」出自哪首歌？',o:['You & I','Palette','Good Day','BBIBBI'],a:2,why:'〈Good Day〉（좋은 날）的三段高音是韓國樂壇的經典時刻，Gaon 五連冠。'},
-   {q:'粉絲名 Uaena（유애나）是怎麼組成的？',o:['IU + 愛 + 你','You + 愛 + 我','音樂 + 愛 + 我','You + 愛 + IU'],a:1,why:'Uaena = You + 愛（애）+ 我（나），「你和我相愛」的意思。'},
-   {q:'IU 的帳號名 dlwlrma 是什麼意思？',o:['隨機亂打的','韓文鍵盤打「이지금（知金）」的結果','英文縮寫','經紀公司取的代號'],a:1,why:'用英文鍵盤打出韓文「이지금」就是 dlwlrma，也雙關「此時此刻」。'},
-   {q:'演唱會全場一起喊的「아이유 참 좋다」是哪首歌的應援？',o:['Celebrity','Blueming','You & I','LILAC'],a:2,why:'〈You & I〉中後段 IU 會把麥克風遞向觀眾，全場一起喊「IU 真的很棒」，是 Uaena 的暗號。'},
-   {q:'IU 第一次親自拍應援教學影片，是教哪首歌？',o:['Shopper','Blueming','Holssi','Palette'],a:1,why:'2019 年〈Blueming〉是 IU 出道以來首次親自錄製應援教學，影片就在本站應援專區。'},
-   {q:'IU 官方應援手燈的暱稱是？',o:['I-KE','UAENA棒','知金燈','LILAC棒'],a:0,why:'官方手燈叫 I-KE，目前是第三代 Ver.3。沒有手燈也可以進場喔。'},
-   {q:'IU 第六張正規專輯叫什麼？預定何時發行？',o:['《LILAC》，2026-12-25','《Unknown Person》，2027-01-04','《The Winning》，2027-02-13','《Palette》，2027-04-17'],a:1,why:'《Unknown Person》2027-01-04 18:00 KST 發行，距《LILAC》近六年。'},
-   {q:'2027 巡演台灣場在哪兩個場館？',o:['台北小巨蛋＋高雄巨蛋','高雄國家體育場＋台北大巨蛋','桃園棒球場＋台北大巨蛋','高雄國家體育場＋林口體育館'],a:1,why:'2027-02-13/14 高雄世運主場館、04-17/18 台北大巨蛋，雙城共 4 場。'}
+   {q:'【出道】IU 的出道舞台是哪一天、唱哪首歌？',o:['2008-09-18，〈迷兒（미아）〉','2008-04-23，〈Boo〉','2010-12-09，〈Good Day〉','2009-10-08，〈Marshmallow〉'],a:0,why:'解析：1993-05-16 出生的知恩，2008-09-18 以〈迷兒〉首唱出道，當時台下還傳來噓聲、銷量慘淡。她後來反而感謝這次失敗，讓她學會不被一時的評價定義。〈Boo〉是 2009 年首張正規專輯《Growing Up》的主打。'},
+   {q:'【創作】哪張作品起，IU 包辦全部歌詞並擔任執行製作人，奪回創作主導權？',o:['《Modern Times》（2013）','《花書籤》（2014）','《CHAT-SHIRE》（2015）','《Palette》（2017）'],a:2,why:'解析：2015 年迷你專輯《CHAT-SHIRE》包辦全部歌詞並任執行製作人，主打〈二十三〉奪冠；〈Zezé〉爭議後她公開道歉，成為創作自主的轉捩點。同年她也在《製作人》飾演大明星 Cindy。'},
+   {q:'【專輯】《Palette》下列敘述何者正確？',o:['先行曲是〈Celebrity〉，feat. Suga','先行曲〈夜信〉，主打 feat. G-Dragon，登 Billboard 世界專輯榜冠軍','全曲進 Gaon Top 30，年底拿兩座大賞','是翻唱韓國老歌的專輯'],a:1,why:'解析：2017 年第四張正規專輯《Palette》是二十五歲的自畫像，先行曲〈夜信（밤편지）〉寫給失眠的人，主打歌 feat. G-Dragon，全專登 Billboard 世界專輯榜冠軍。「全曲 Top 30＋兩座大賞」是 2021 年的《LILAC》。'},
+   {q:'【紀錄】2018 年十週年單曲〈BBIBBI〉創下的紀錄是？',o:['Gaon 五連冠','24 小時 Melon 不重複聽眾 146 萬，破當時紀錄','Billboard 世界數位歌曲榜冠軍','同時登上所有榜單第一名 21 首'],a:1,why:'解析：〈BBIBBI〉用「黃牌警告」回應惡評，24 小時 Melon 不重複聽眾達 146 萬破紀錄。Billboard 世界數位歌曲冠軍是 2020 年與 Suga 合作的〈eight〉。'},
+   {q:'【EDAM】「EDAM」這個名字是什麼意思？',o:['IU 英文名的縮寫','MADE 倒寫，韓文 이담 含「下一個」之意','經紀人名字的拼音','「知金」的韓文羅馬拼音'],a:1,why:'解析：EDAM Entertainment 於 2020-01-06 設立，專門經營 IU；「EDAM」是 MADE 倒寫——「為 IU 而作」，韓文 이담 又含「下一個（이 다음）」，陪她走向下一個階段。原團隊全員移籍，長期經理人裴鐘漢領軍。'},
+   {q:'【舞台】2022 年《The Golden Hour》為什麼是傳說級舞台？',o:['首位在 KSPO Dome 開唱的韓國女歌手','首位在首爾奧林匹克主競技場開唱的韓國女藝人，兩日約 8.8–9 萬人','生涯第 100 場個人演唱會','第一次唱進歐洲與北美'],a:1,why:'解析：2022 年 9 月知恩登上首爾奧林匹克主競技場，是首位在此開唱的韓國女藝人。KSPO Dome 第一人是 2018 年十週年巡演；第 100 場與歐美首唱則是 2024 年 HEREH。'},
+   {q:'【巡演】2024 年 HEREH 安可場的雙重意義是？',o:['出道 15 週年＋第一場粉絲演唱會','生涯第 100 場個人演唱會＋首位登上首爾世界盃競技場的女歌手','日本出道＋東京巨蛋首唱','十週年＋聖誕節台北場'],a:1,why:'解析：HEREH 是她首度世界巡演（18 城 31 場、約 52 萬觀眾），2024 年 9 月安可登首爾世界盃競技場，是生涯第 100 場個人演唱會，也是首位登上該場館的女歌手。'},
+   {q:'【榜單】IU 的 Perfect All-Kill 與冠軍單曲紀錄，正確組合是？',o:['PAK 10 首、冠軍單曲 20 首','PAK 21 首（加合作曲 22 首）、冠軍單曲 31 首史上最多','PAK 31 首、冠軍單曲 21 首','PAK 22 首、冠軍單曲 26 首'],a:1,why:'解析：Perfect All-Kill 是同時登上所有主要音源榜即時、每日、每週第一名，IU 有 21 首（加合作曲 22 首）；Gaon／Circle 冠軍單曲 31 首，韓國史上最多。26 是她在 Melon 音樂獎的獎座數。'},
+   {q:'【慈善】捐款署名「IUaena」與她的慈善紀錄，何者正確？',o:['IU＋Uaena 合體署名；2019 年 Forbes「亞洲慈善英雄」最年輕入選者，累計捐款逾 70 億韓元','公司名稱；2024 年才開始捐款','粉絲俱樂部名稱；累計捐款 7 億韓元','專輯名稱；只在生日捐款'],a:0,why:'解析：她說捐款是粉絲給她的愛，所以署名把 Uaena 一起寫上。2019 年入選 Forbes「亞洲慈善英雄」且為最年輕入選者；截至 2025 年 6 月累計逾 70 億韓元，從 2010 年起幾乎年年不間斷。'},
+   {q:'【粉絲】2023 年《I+UN1VER5E》是什麼活動？名字怎麼來的？',o:['世界巡演；IU＋Universe','出道以來第一場粉絲演唱會，慶祝 15 週年；IU、Uaena 與宇宙（Universe）疊在一起','十週年巡演；I＋UN1VER5E 是應援口號','線上演唱會；1 代表第一名'],a:1,why:'解析：2023 年 9 月在首爾 KSPO Dome 舉辦出道以來第一場粉絲演唱會，慶祝出道 15 週年，名字把 IU、Uaena 與宇宙疊在一起。她拿著標誌性的藍色麥克風登場。'},
+   {q:'【本週】2026 年 12 月 IG 事件的正確順序是？',o:['沉默直播 → 清空 IG → 〈B-movie〉預告 → 〈stranger〉','清空 IG（12/11）→ 沉默直播（12/12）→ 〈stranger〉預告（12/14）→ Low Battery 照片（12/15）→ 〈B-movie〉預告（12/16）','Low Battery 照片 → 清空 IG → 沉默直播 → 〈stranger〉','〈stranger〉→ 清空 IG → 〈B-movie〉預告 → 沉默直播'],a:1,why:'解析：12/11 清空貼文與頭貼、簡介只留「Unknown Person」；12/12 沉默直播播新歌片段；12/14 〈stranger〉預告成為清空後第一則貼文；12/15 無文案 Low Battery 照片組；12/16 〈B-movie〉MV 預告。粉絲還從她 12/9 的訊息首字拼出「아카이빙하자（來歸檔吧）」。'},
+   {q:'【本週】〈B-movie〉MV 預告的男主角與驚喜客串是誰？完整 MV 何時公開？',o:['邊佑錫＋G-Dragon，2027-01-04','許南俊＋影評人李東振，2027-01-13 凌晨','Suga＋朴明秀，2027-02-13','許南俊＋是枝裕和，2026-12-25'],a:1,why:'解析：預告中知恩化身古典電影女主角，與許南俊花欄擋雨、陽台擁吻，影評人李東振戴招牌紅框眼鏡驚喜入鏡。專輯《Unknown Person》2027-01-04 發行，完整 MV 2027-01-13 凌晨公開。邊佑錫是《21世紀大君夫人》的搭檔。'}
   ];
   var main=document.getElementById('quizmain'),step=document.getElementById('quizstep'),
       scoreEl=document.getElementById('quizscore'),fill=document.getElementById('quizbarfill');
@@ -1350,9 +1446,10 @@ nav a.on{background:var(--accent-strong);color:#fff}
   function result(){
     step.textContent='測驗完成';scoreEl.textContent='得分 '+score;fill.style.width='100%';
     var title,msg;
-    if(score===10){title='知恩本恩認證';msg='全對！你根本是 IU 本人吧。演唱會應援交給你領喊了。';}
-    else if(score>=8){title='資深 Uaena';msg='非常了解知恩，只差一點點滿分。搶票和應援都難不倒你。';}
-    else if(score>=5){title='正在入坑的 Uaena';msg='已經認識一半的知恩了。去應援專區和歷年故事逛一圈，下次就滿分。';}
+    if(score===12){title='知恩本恩認證';msg='全對！你根本是 IU 本人吧。演唱會應援交給你領喊了。';}
+    else if(score>=10){title='資深 Uaena';msg='加難版還能答對 10 題以上，創作、紀錄、本週事件都難不倒你。搶票和應援交給你領喊了。';}
+    else if(score>=7){title='進階 Uaena';msg='基礎很穩，加難題還差一點。去歷年故事、獎項紀錄和每週更新逛一圈，解析都藏在裡面。';}
+    else if(score>=4){title='正在入坑的 Uaena';msg='這是資深版，答對這些已經不簡單。先看每題解析，再去應援專區和成長史補課。';}
     else{title='新手 Uaena';msg='沒關係，每個資深 Uaena 都從這裡開始。先去聽〈Good Day〉和〈夜信〉，再回來挑戰。';}
     main.innerHTML='<div class="quizresult"><div class="score">'+score+' / '+QS.length+'</div><div class="title"></div><p></p><button type="button" class="pbtn" id="quizagain">再測一次</button></div>';
     main.querySelector('.title').textContent=title;
@@ -2069,7 +2166,7 @@ document.addEventListener('keydown',function(e){
   var countdown=null;
   main.querySelectorAll('section').forEach(function(sec){if(!sec.id)countdown=sec;});
   var PAGES={
-    home:{title:'知恩快訊',els:[q('header.hero'),q('p.cap'),q('#zhien'),q('.stats'),countdown,q('#news'),q('#official'),q('#suggest')]},
+    home:{title:'知恩快訊',els:[q('header.hero'),q('p.cap'),q('#zhien'),q('.stats'),countdown,q('#news'),q('#weekly'),q('#official'),q('#suggest')]},
     videos:{title:'必看舞台',els:[q('#videos')]},
     songs:{title:'點歌來聽',els:[q('#songs')]},
     cheer:{title:'應援練起來',els:[q('#cheer')]},
@@ -2079,7 +2176,7 @@ document.addEventListener('keydown',function(e){
     quiz:{title:'你多懂知恩',els:[q('#quiz')]},
     wall:{title:'寫給知恩',els:[q('#wall')]}
   };
-  var ALIAS={albums:'story',edam:'story',charity:'story',awards:'story','more-iu':'story',news:'home',official:'home',suggest:'home',zhien:'home'};
+  var ALIAS={albums:'story',edam:'story',charity:'story',awards:'story','more-iu':'story',news:'home',weekly:'home',official:'home',suggest:'home',zhien:'home'};
   Object.keys(PAGES).forEach(function(name){
     var div=document.createElement('div');
     div.className='page';div.id='page-'+name;div.setAttribute('data-page',name);
@@ -2285,6 +2382,25 @@ document.addEventListener('keydown',function(e){
     }
   });
   sleep();
+})();
+</script>
+
+<script>
+/* 每週更新篩選：全部／IG／Threads／FB／影片／文章 */
+(function(){
+  var btns=document.querySelectorAll('[data-weekfilter]');
+  var cards=document.querySelectorAll('.weekcard');
+  if(!btns.length||!cards.length)return;
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.getAttribute('data-weekfilter');
+      btns.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');});
+      cards.forEach(function(c){
+        var cats=(c.getAttribute('data-cat')||'').split(' ');
+        c.hidden=!(f==='all'||cats.indexOf(f)>-1);
+      });
+    });
+  });
 })();
 </script>
 </body>
