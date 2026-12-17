@@ -535,6 +535,46 @@ html,body{overflow-x:clip}
 .newsprogress{order:3;flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){.newstrack,.newsgrid{transition:none}.newsdot:hover{transform:none}}
+/* 知恩快訊小視窗：點卡片跳寬版視窗閱讀，不再在窄卡片裡延伸展開 */
+.newscard .newsdetail,.newscard.open .newsdetail{display:none}
+.newscard::after,.newscard.open::after{content:"開啟詳細 ↗";font-size:12.5px}
+.newsmodal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(18,12,28,.8);backdrop-filter:blur(7px);display:grid;place-items:center;padding:20px}
+.newsmodal-backdrop[hidden]{display:none!important}
+.newsmodal{position:relative;width:min(760px,100%);max-height:min(90dvh,920px);overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#43325c,#382a4a 42%);border:1px solid rgba(242,200,121,.5);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 34px rgba(242,200,121,.18);animation:newsModalIn .3s cubic-bezier(.22,1,.36,1);scrollbar-width:thin;scrollbar-color:rgba(242,200,121,.6) transparent}
+@keyframes newsModalIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.newsmodal-hero{position:relative;height:248px;overflow:hidden;border-radius:25px 25px 0 0;background:#2a1e3d}
+.newsmodal-hero img{width:100%;height:100%;object-fit:cover}
+.newsmodal-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(56,42,74,.96),rgba(56,42,74,.12) 52%,rgba(18,10,28,.28))}
+.newsmodal-rank{position:absolute;left:24px;bottom:8px;z-index:1;font-family:"Arial Black","Noto Sans TC",sans-serif;font-size:76px;font-weight:900;line-height:1;color:transparent;-webkit-text-stroke:3px var(--glow);text-shadow:0 0 24px rgba(242,200,121,.4);letter-spacing:-.04em}
+.newsmodal-close{position:absolute;top:14px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(242,200,121,.75);background:rgba(24,15,38,.78);backdrop-filter:blur(6px);color:#fff;font-size:21px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.45);transition:background .15s,transform .15s,border-color .15s}
+.newsmodal-close:hover{background:var(--accent-strong);border-color:#fff;transform:rotate(90deg)}
+.newsmodal-close:focus-visible,.newsmodal-nav button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.newsmodal-body{padding:20px 32px 26px}
+.newsmodal-body .newsmeta{margin-bottom:10px}
+.newsmodal-body .newsdate{font-size:14px}
+.newsmodal-body h3{font-family:"Noto Serif TC",serif;font-size:27px;line-height:1.45;margin:0 0 16px}
+.newsmodal-detail p{margin:0 0 15px;color:rgba(245,239,232,.95);font-size:16.5px;line-height:1.92;letter-spacing:.01em}
+.newsmodal-detail .key{color:var(--glow);font-weight:700}
+.newsmodal-detail .newslinks{margin-top:20px;gap:10px}
+.newsmodal-detail .newslinks a{font-size:14.5px;padding:9px 17px;min-height:42px}
+.newsmodal-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--border)}
+.newsmodal-nav button{border:1px solid var(--border);background:rgba(255,255,255,.07);color:var(--text);font:inherit;font-size:14.5px;font-weight:700;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.newsmodal-nav button:hover{border-color:var(--glow);color:var(--glow);background:rgba(242,200,121,.1)}
+.newsmodal-count{color:var(--dim);font-size:14px;font-weight:700;white-space:nowrap}
+.newsmodal-count b{color:var(--glow)}
+@media(max-width:640px){
+.newsmodal-backdrop{padding:0;place-items:end center}
+.newsmodal{width:100%;max-height:94dvh;border-radius:24px 24px 0 0;border-bottom:0}
+.newsmodal-hero{height:196px;border-radius:23px 23px 0 0}
+.newsmodal-rank{left:18px;font-size:62px}
+.newsmodal-close{top:12px;right:12px;width:48px;height:48px}
+.newsmodal-body{padding:18px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.newsmodal-body h3{font-size:23px}
+.newsmodal-detail p{font-size:16px;line-height:1.88}
+.newsmodal-nav button{padding:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){.newsmodal{animation:none}.newsmodal-close{transition:none}.newsmodal-close:hover{transform:none}}
+
 /* 應援字卡分頁：跟最新消息一樣，每頁 3 張、5 秒自動翻頁 */
 .cheerrail{overflow:hidden;padding:14px 2px 12px}
 .cheertrack{display:flex;align-items:stretch;transition:transform .65s cubic-bezier(.22,1,.36,1)}
@@ -1176,16 +1216,16 @@ nav a.on{background:var(--accent-strong);color:#fff}
 </section>
 
 <section id="news">
-<h2>知恩快訊 Top 10</h2><p class="sub">共 10 則，截至 2026-12-17。每頁 3 則、每 5 秒自動翻到下一頁，第 10 名單獨一頁；也可以點左右箭頭或下方頁碼手動翻頁，點開詳細時會先暫停。點卡片展開詳細內容，再點一次收起；每則附上新聞來源連結，點下去直接跳轉閱讀原文；標「站內」的是跳到本站對應專區。售票資訊變動快，購票前請再核對官方公告。</p>
+<h2>知恩快訊 Top 10</h2><p class="sub">共 10 則，截至 2026-12-17。每頁 3 則、每 5 秒自動翻到下一頁，第 10 名單獨一頁；也可以點左右箭頭或下方頁碼手動翻頁。點任一則會跳出寬版小視窗慢慢看（右上角 ✕ 關閉），看的時候自動翻頁會先暫停；每則附上新聞來源連結，點下去直接跳轉閱讀原文；標「站內」的是跳到本站對應專區。售票資訊變動快，購票前請再核對官方公告。</p>
 <div class="newsjump" aria-label="最新消息快速跳轉">
 <a href="#news-1">1 〈B-movie〉預告</a><a href="#news-2">2 第六張專輯</a><a href="#news-3">3 巡演名稱</a><a href="#news-4">4 Melon 年終數據</a><a href="#news-5">5 IG 清空直播</a><a href="#news-6">6 高雄售票</a><a href="#news-7">7 台北大巨蛋</a><a href="#news-8">8 東京巨蛋紀錄</a><a href="#news-9">9 先行雙主打</a><a href="#news-10">10 《大君夫人》近況</a>
 </div>
-<div class="newshead"><span class="top10badge">TOP 10</span><span class="newshint">每 5 秒自動翻頁 · 每頁 3 則 · 第 10 名單獨一頁 · 點卡片展開詳細</span><span class="newsarrows"><button type="button" class="newsarrow" data-dir="-1" aria-label="最新消息上一頁">‹</button><button type="button" class="newsarrow" data-dir="1" aria-label="最新消息下一頁">›</button></span></div>
+<div class="newshead"><span class="top10badge">TOP 10</span><span class="newshint">每 5 秒自動翻頁 · 每頁 3 則 · 第 10 名單獨一頁 · 點卡片開小視窗看詳細</span><span class="newsarrows"><button type="button" class="newsarrow" data-dir="-1" aria-label="最新消息上一頁">‹</button><button type="button" class="newsarrow" data-dir="1" aria-label="最新消息下一頁">›</button></span></div>
 <div class="newsgrid" id="newsrail" aria-label="最新消息 Top 10，每頁 3 則、每 5 秒自動翻頁，第 10 名單獨一頁">
 <div class="newstrack" id="newstrack">
 <div class="newspage" role="group" aria-label="第 1 到 3 名">
 
-<article class="newscard featured" id="news-1" tabindex="0" aria-label="最新消息，點一下展開詳細內容，再點收起" style="--poster:url('assets/d1528a74c099539d.jpg');--pos:58% 28%"><span class="newsnum">1</span>
+<article class="newscard featured" id="news-1" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/d1528a74c099539d.jpg');--pos:58% 28%"><span class="newsnum">1</span>
 <div class="newsmeta"><span class="newsdate">2026-12-16</span><span class="newstag gold">新歌預告</span></div>
 <h3>〈B-movie〉MV 預告公開：與許南俊陽台吻戲，影評人李東振驚喜客串</h3>
 <div class="newsdetail"><p>EDAM 於 12 月 16 日凌晨公開第六張專輯收錄曲〈B-movie〉約 <span class="key">27 秒的 MV 預告</span>，這是回歸日程表中五支「Unknown Video」的第一支。IU 化身古典老電影女主角，身穿白洋裝站在鮮花欄杆前，伸手替許南俊遮雨——致敬兩人去年合作的〈Never Ending Story〉MV 擋雨場景；接著兩人在陽台相擁接吻，鏡頭切到戴著招牌紅框眼鏡的影評人李東振露出驚訝表情，成為最大彩蛋。</p>
@@ -1193,7 +1233,7 @@ nav a.on{background:var(--accent-strong);color:#fff}
 <div class="newslinks"><a class="src" href="https://star.ettoday.net/news/3289467" target="_blank" rel="noopener">閱讀報導 ↗</a><a class="src" href="https://www.youtube.com/watch?v=cuX6_hAKaIc" target="_blank" rel="noopener">YouTube 看預告 ↗</a><a class="in" href="#videos">站內：影片區直接播放 →</a></div></div>
 </article>
 
-<article class="newscard" id="news-2" tabindex="0" aria-label="最新消息，點一下展開詳細內容，再點收起" style="--poster:url('assets/60f54f9d9cc1d72a.jpg');--pos:50% 35%"><span class="newsnum">2</span>
+<article class="newscard" id="news-2" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/60f54f9d9cc1d72a.jpg');--pos:50% 35%"><span class="newsnum">2</span>
 <div class="newsmeta"><span class="newsdate">2026-12-14／15</span><span class="newstag">新專輯</span></div>
 <h3>第六張正規專輯《Unknown Person》定檔 2027-01-04，睽違近六年</h3>
 <div class="newsdetail"><p>EDAM 於 12 月 14 日晚間釋出預告片〈stranger〉，午夜再公開專輯日程：第六張正規專輯將於 <span class="key">2027-01-04 18:00 KST</span>（台灣時間 17:00）發行，距 2021 年《LILAC》近六年。日程做成可加入手機的共享行事曆，12 月 16 日起陸續公開五支影片，<span class="key">12 月 21 日公布曲目表</span>，另有內容未明的「Unknown Feed」與「Unknown Event」。</p>
@@ -1201,7 +1241,7 @@ nav a.on{background:var(--accent-strong);color:#fff}
 <div class="newslinks"><a class="src" href="https://www.mk.co.kr/en/musics/12234300" target="_blank" rel="noopener">閱讀報導 ↗</a><a class="src" href="https://cn.yna.co.kr/view/ACK20261215000800881" target="_blank" rel="noopener">韓聯社報導 ↗</a><a class="in" href="#songs">站內：歌曲區先聽先行曲 →</a></div></div>
 </article>
 
-<article class="newscard" id="news-3" tabindex="0" aria-label="最新消息，點一下展開詳細內容，再點收起" style="--poster:url('assets/e351032eb450da66.jpg');--pos:50% 12%"><span class="newsnum">3</span>
+<article class="newscard" id="news-3" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/e351032eb450da66.jpg');--pos:50% 12%"><span class="newsnum">3</span>
 <div class="newsmeta"><span class="newsdate">2026-12-14／15</span><span class="newstag">世界巡演</span></div>
 <h3>巡演定名「A Known Person」，與專輯《Unknown Person》概念對照</h3>
 <div class="newsdetail"><p>EDAM 同步公開兩張巡演海報，正式定名「<span class="key">2027 IU WORLD TOUR CONCERT ‘A Known Person’</span>」：個人 IG 的「Unknown Person（未知的人）」對上官方帳號的「A Known Person（已知的人）」，〈stranger〉預告中「有時不想認識你、也不想認識自己」的歌詞正是這個概念的註腳。</p>
@@ -1211,7 +1251,7 @@ nav a.on{background:var(--accent-strong);color:#fff}
 
 </div>
 <div class="newspage" role="group" aria-label="第 4 到 6 名">
-<article class="newscard" id="news-4" tabindex="0" aria-label="最新消息，點一下展開詳細內容，再點收起" style="--poster:url('assets/5518a89feb62ae76.jpg');--pos:50% 30%"><span class="newsnum">4</span>
+<article class="newscard" id="news-4" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/5518a89feb62ae76.jpg');--pos:50% 30%"><span class="newsnum">4</span>
 <div class="newsmeta"><span class="newsdate">2026-12-14</span><span class="newstag">音源成績</span></div>
 <h3>Melon 年終結算：2026 年播放逾 2.3 億次，〈Love wins all〉仍是年度最愛</h3>
 <div class="newsdetail"><p>Melon「2026 年終結算」由 IU 打頭陣：今年她在 Melon 累計播放 <span class="key">逾 2 億 3038 萬次</span>，聽眾逾 319 萬人。最常被播放的不是新歌，而是 2024 年的〈Love wins all〉，逾 180 萬人播放逾 2558 萬次；〈Never Ending Story〉逾 1924 萬次、〈Through the Night〉逾 902 萬次、〈Blueming〉逾 634 萬次，新舊歌曲一起長紅。</p>
@@ -1219,7 +1259,7 @@ nav a.on{background:var(--accent-strong);color:#fff}
 <div class="newslinks"><a class="src" href="https://www.starnewskorea.com/zh/music/2026/12/14/2026121408362231497" target="_blank" rel="noopener">閱讀報導 ↗</a><a class="in" href="#songs">站內：歌曲區播放 →</a></div></div>
 </article>
 
-<article class="newscard" id="news-5" tabindex="0" aria-label="最新消息，點一下展開詳細內容，再點收起" style="--poster:url('assets/eb2234913f3a8ba0.jpg');--pos:88% 18%"><span class="newsnum">5</span>
+<article class="newscard" id="news-5" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/eb2234913f3a8ba0.jpg');--pos:88% 18%"><span class="newsnum">5</span>
 <div class="newsmeta"><span class="newsdate">2026-12-11／12</span><span class="newstag">回歸造勢</span></div>
 <h3>清空 3336 萬追蹤的 IG、無預警沉默直播，簡介只剩「Unknown Person」</h3>
 <div class="newsdetail"><p>12 月 11 日，IU 突然刪光個人 Instagram（@dlwlrma，約 <span class="key">3,336 萬追蹤</span>）所有貼文與頭像，簡介改成「Unknown Person」，引發粉絲猜測。隔日她無預警開了約 8 分鐘直播，幾乎不說話、只播放音樂片段，結束後簡介新增「2027.01.04 6PM (KST)」，率先揭曉發行日期。</p>
@@ -1227,7 +1267,7 @@ nav a.on{background:var(--accent-strong);color:#fff}
 <div class="newslinks"><a class="src" href="https://www.sportschosun.com/en/celebrity/2026-12-15/202612150100086170006661" target="_blank" rel="noopener">閱讀報導 ↗</a><a class="src" href="https://www.instagram.com/dlwlrma" target="_blank" rel="noopener">IU 的 Instagram ↗</a></div></div>
 </article>
 
-<article class="newscard" id="news-6" tabindex="0" aria-label="最新消息，點一下展開詳細內容，再點收起" style="--poster:url('assets/8e04f5756881c23d.jpg');--pos:68% 32%"><span class="newsnum">6</span>
+<article class="newscard" id="news-6" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/8e04f5756881c23d.jpg');--pos:68% 32%"><span class="newsnum">6</span>
 <div class="newsmeta"><span class="newsdate">2026-12-11 公布</span><span class="newstag gold">台灣售票</span></div>
 <h3>高雄場售票時程出爐：會員預售 12-25、一般售票 12-26 拓元開賣</h3>
 <div class="newsdetail"><p>高雄場 <span class="key">2027-02-13／14 18:30</span> 在高雄國家體育場（世運主場館）連唱兩天，售票平台為拓元 tixCraft。UAENA 9 期會員預售登記已於 12 月 16 日 23:00（台灣時間）截止；完成登記者可於 <span class="key">12-25 12:00 至 12-26 08:00</span> 優先購票，購票時輸入「12 碼會員編號＋Berriz 登記手機末 4 碼」組成的 16 碼驗證碼。</p>
@@ -1237,7 +1277,7 @@ nav a.on{background:var(--accent-strong);color:#fff}
 
 </div>
 <div class="newspage" role="group" aria-label="第 7 到 9 名">
-<article class="newscard" id="news-7" tabindex="0" aria-label="最新消息，點一下展開詳細內容，再點收起" style="--poster:url('assets/bf2c30dd3b9bc473.jpg');--pos:50% 32%"><span class="newsnum">7</span>
+<article class="newscard" id="news-7" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/bf2c30dd3b9bc473.jpg');--pos:50% 32%"><span class="newsnum">7</span>
 <div class="newsmeta"><span class="newsdate">2027-04-17／18</span><span class="newstag gold">台灣場次</span></div>
 <h3>台北大巨蛋連唱兩天，台灣雙城共 4 場；台北售票尚未公布</h3>
 <div class="newsdetail"><p>這次巡演台灣一口氣安排兩座城市：2 月先唱高雄世運，<span class="key">4 月 17、18 日再登台北大巨蛋</span>，是 IU 繼 2024 年台北小巨蛋後睽違近三年來台，也是她首度攻上這兩座大型場館。台北場排在東京巨蛋（04-07／08）之後、香港啟德（04-24／25）之前。</p>
@@ -1245,7 +1285,7 @@ nav a.on{background:var(--accent-strong);color:#fff}
 <div class="newslinks"><a class="src" href="https://news.tvbs.com.tw/entertainment/jk-pop/4055274" target="_blank" rel="noopener">閱讀報導 ↗</a><a class="in" href="#tour">站內：演唱會專區 →</a></div></div>
 </article>
 
-<article class="newscard" id="news-8" tabindex="0" aria-label="最新消息，點一下展開詳細內容，再點收起" style="--poster:url('assets/1eefdea6621521fd.jpg');--pos:55% 22%"><span class="newsnum">8</span>
+<article class="newscard" id="news-8" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/1eefdea6621521fd.jpg');--pos:55% 22%"><span class="newsnum">8</span>
 <div class="newsmeta"><span class="newsdate">2026-11-23 公布</span><span class="newstag">歷史紀錄</span></div>
 <h3>東京巨蛋兩場：韓國女歌手首位個人專場，約 5.5 萬人場館</h3>
 <div class="newsdetail"><p>EDAM 11 月 23 日公布首波巡演行程時，東京站最受矚目：<span class="key">2027-04-07／08 東京巨蛋</span>連唱兩天，IU 將成為首位在此舉辦個人專場的韓國女歌手。東京巨蛋演唱會容量約 5.5 萬人，過去登上此舞台的韓國藝人多為團體。</p>
@@ -1253,7 +1293,7 @@ nav a.on{background:var(--accent-strong);color:#fff}
 <div class="newslinks"><a class="src" href="https://www.koreaherald.com/article/print/10968737" target="_blank" rel="noopener">Korea Herald 報導 ↗</a><a class="src" href="https://www.koreatimes.co.kr/entertainment/k-pop/20261124/iu-to-become-1st-korean-female-soloist-to-headline-tokyo-dome" target="_blank" rel="noopener">Korea Times 報導 ↗</a><a class="in" href="#tour">站內：完整巡演表 →</a></div></div>
 </article>
 
-<article class="newscard" id="news-9" tabindex="0" aria-label="最新消息，點一下展開詳細內容，再點收起" style="--poster:url('assets/3509bbbf72eb6811.jpg');--pos:50% 28%"><span class="newsnum">9</span>
+<article class="newscard" id="news-9" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/3509bbbf72eb6811.jpg');--pos:50% 28%"><span class="newsnum">9</span>
 <div class="newsmeta"><span class="newsdate">2026-09-10／16</span><span class="newstag">先行單曲</span></div>
 <h3>先行雙主打〈Unknown Planet〉〈Dear my crazy soulmate〉，後者獻給劉寅娜</h3>
 <div class="newsdetail"><p>專輯延期期間，IU 於 9 月 10 日先發行數位單曲，收錄雙主打〈Unknown Planet（이 별로부터）〉與〈Dear my crazy soulmate〉，兩首皆由她親自作詞，之後將收進第六張專輯。〈Dear my crazy soulmate〉的歌曲介紹只有一句「<span class="key">獻給劉寅娜</span>」，MV 請來金英玉、羅文姬飾演相伴多年的老友，IU 與沈達琪演鄰里警察，囚犯編號「2288」還藏了兩人的專屬數字。</p>
@@ -1263,7 +1303,7 @@ nav a.on{background:var(--accent-strong);color:#fff}
 
 </div>
 <div class="newspage solo" role="group" aria-label="第 10 名，單獨一頁">
-<article class="newscard" id="news-10" tabindex="0" aria-label="最新消息，點一下展開詳細內容，再點收起" style="--poster:url('assets/7d75ef9411389b7e.jpg');--pos:50% 10%"><span class="newsnum">10</span>
+<article class="newscard" id="news-10" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/7d75ef9411389b7e.jpg');--pos:50% 10%"><span class="newsnum">10</span>
 <div class="newsmeta"><span class="newsdate">2026-12-30 頒獎</span><span class="newstag">演員近況</span></div>
 <h3>《21世紀大君夫人》MBC 年度收視冠軍，年底演技大獎大賞熱門</h3>
 <div class="newsdetail"><p>IU 與邊佑錫主演的《21世紀大君夫人》以最高 <span class="key">13.8%</span> 的全國收視成為今年 MBC 電視劇收視第一；大結局首都圈 14.1%、瞬間最高 16.1%。劇情設定在 21 世紀君主立憲制的大韓民國，IU 飾演財閥千金成熙周，與邊佑錫的理安大君先婚後愛，兩人十年前曾在《月之戀人－步步驚心：麗》短暫對戲。</p>
@@ -1283,6 +1323,23 @@ nav a.on{background:var(--accent-strong);color:#fff}
 <span class="newspagelabel" id="newspagelabel">第 <b>1</b> / 4 頁 · 1–3 名</span>
 <div class="newsprogress" aria-hidden="true"><i id="newsprogress"></i></div>
 <button type="button" class="newspause" id="newspause" aria-pressed="false">⏸ 暫停自動翻頁</button>
+</div>
+
+<div class="newsmodal-backdrop" id="newsmodal" hidden>
+<div class="newsmodal" id="newsmodalbox" role="dialog" aria-modal="true" aria-labelledby="newsmodal-title">
+<button type="button" class="newsmodal-close" id="newsmodal-close" aria-label="關閉小視窗">✕</button>
+<div class="newsmodal-hero"><img id="newsmodal-img" src="assets/d1528a74c099539d.jpg" alt=""><span class="newsmodal-rank" id="newsmodal-rank" aria-hidden="true">1</span></div>
+<div class="newsmodal-body">
+<div class="newsmeta" id="newsmodal-meta"></div>
+<h3 id="newsmodal-title"></h3>
+<div class="newsmodal-detail" id="newsmodal-detail"></div>
+<div class="newsmodal-nav">
+<button type="button" id="newsmodal-prev" aria-label="上一則快訊">‹ 上一則</button>
+<span class="newsmodal-count" id="newsmodal-count"></span>
+<button type="button" id="newsmodal-next" aria-label="下一則快訊">下一則 ›</button>
+</div>
+</div>
+</div>
 </div>
 </section>
 
@@ -1857,7 +1914,7 @@ window.scrollNewsCard=scrollNewsCard;
 window.newsAutoReset=function(){newsElapsed=0;if(newsBar)newsBar.style.width='0%';requestAnimationFrame(syncNewsHeight);};
 function newsAutoplayAllowed(){
   if(newsReduce()||newsManualPause||newsHover||newsFocus||document.hidden||!newsInView)return false;
-  if(document.querySelector('.newscard.open'))return false;
+  if(window.__newsModalOpen)return false;
   if(!newsRail||newsRail.offsetParent===null)return false;
   return true;
 }
@@ -1901,36 +1958,96 @@ if(newsRail&&newsPages.length){
   window.addEventListener('resize',syncNewsHeight);
   window.addEventListener('load',syncNewsHeight);
 }
-function toggleNews(el){
-  var was=el.classList.contains('open');
-  closeOpenNews();
-  if(!was){el.classList.add('open');el.setAttribute('aria-expanded','true');scrollNewsCard(el);}
-  if(window.newsAutoReset)window.newsAutoReset();
+/* 知恩快訊小視窗：點卡片／快速跳轉跳出寬版視窗，右上角 ✕、點背景或 Esc 關閉 */
+var newsCards=Array.prototype.slice.call(document.querySelectorAll('.newscard'));
+var newsModal=document.getElementById('newsmodal'),newsModalBox=document.getElementById('newsmodalbox'),
+    newsModalImg=document.getElementById('newsmodal-img'),newsModalRank=document.getElementById('newsmodal-rank'),
+    newsModalMeta=document.getElementById('newsmodal-meta'),newsModalTitle=document.getElementById('newsmodal-title'),
+    newsModalDetail=document.getElementById('newsmodal-detail'),newsModalCount=document.getElementById('newsmodal-count'),
+    newsModalClose=document.getElementById('newsmodal-close');
+var newsModalIndex=0,newsModalReturnFocus=null;
+function fillNewsModal(i){
+  newsModalIndex=((i%newsCards.length)+newsCards.length)%newsCards.length;
+  var card=newsCards[newsModalIndex];
+  var num=card.querySelector('.newsnum'),meta=card.querySelector('.newsmeta'),
+      title=card.querySelector('h3'),detail=card.querySelector('.newsdetail');
+  newsModalRank.textContent=num?num.textContent:String(newsModalIndex+1);
+  newsModalMeta.innerHTML=meta?meta.innerHTML:'';
+  newsModalTitle.textContent=title?title.textContent:'';
+  newsModalDetail.innerHTML=detail?detail.innerHTML:'';
+  var poster=card.style.getPropertyValue('--poster')||'';
+  var m=poster.match(/url\(['"]?([^'")]+)['"]?\)/);
+  if(m)newsModalImg.src=m[1];
+  newsModalImg.alt=title?title.textContent:'';
+  newsModalImg.style.objectPosition=card.style.getPropertyValue('--pos')||'50% 25%';
+  newsModalCount.innerHTML='第 <b>'+(newsModalIndex+1)+'</b> / '+newsCards.length+' 則';
+  if(newsModalBox)newsModalBox.scrollTop=0;
+  scrollNewsCard(card);
 }
-document.querySelectorAll('.newscard').forEach(function(el){
-  el.setAttribute('aria-expanded','false');
+function openNewsModal(el){
+  var i=(typeof el==='number')?el:newsCards.indexOf(el);
+  if(i<0||!newsModal)return;
+  closeOpenNews();
+  newsModalReturnFocus=(typeof el==='number')?newsCards[i]:el;
+  fillNewsModal(i);
+  newsModal.hidden=false;
+  window.__newsModalOpen=true;
+  document.body.style.overflow='hidden';
+  if(window.newsAutoReset)window.newsAutoReset();
+  if(newsModalClose)newsModalClose.focus();
+}
+function closeNewsModal(){
+  if(!newsModal||newsModal.hidden)return;
+  newsModal.hidden=true;
+  window.__newsModalOpen=false;
+  document.body.style.overflow='';
+  if(window.newsAutoReset)window.newsAutoReset();
+  if(newsModalReturnFocus&&newsModalReturnFocus.focus)newsModalReturnFocus.focus();
+}
+window.openNewsModal=openNewsModal;
+window.closeNewsModal=closeNewsModal;
+newsCards.forEach(function(el){
+  el.removeAttribute('aria-expanded');
+  el.setAttribute('aria-haspopup','dialog');
   el.addEventListener('click',function(e){
     if(e.target.closest&&e.target.closest('a'))return;
-    toggleNews(el);
+    openNewsModal(el);
   });
   el.addEventListener('keydown',function(e){
-    if((e.key==='Enter'||e.key===' ')&&e.target===el){e.preventDefault();toggleNews(el);}
+    if((e.key==='Enter'||e.key===' ')&&e.target===el){e.preventDefault();openNewsModal(el);}
   });
 });
 document.querySelectorAll('.newsjump a').forEach(function(a){
-  a.addEventListener('click',function(){
+  a.addEventListener('click',function(e){
     var t=document.querySelector(a.getAttribute('href'));
     if(!t)return;
-    document.querySelectorAll('.newscard.open').forEach(function(x){x.classList.remove('open');x.setAttribute('aria-expanded','false');});
-    t.classList.add('open');t.setAttribute('aria-expanded','true');
-    /* 展開後立刻下滑到這一則，並短暫亮起金框讓人知道到了 */
-    t.classList.add('flash');
-    clearTimeout(t._flashTimer);
-    t._flashTimer=setTimeout(function(){t.classList.remove('flash');},1800);
-    scrollNewsCard(t);
-    scrollToEl(document.getElementById('news'));
+    e.preventDefault();e.stopImmediatePropagation();
+    openNewsModal(t);
   });
 });
+if(newsModal){
+  newsModalClose.addEventListener('click',closeNewsModal);
+  newsModal.addEventListener('click',function(e){if(e.target===newsModal)closeNewsModal();});
+  document.getElementById('newsmodal-prev').addEventListener('click',function(){fillNewsModal(newsModalIndex-1);});
+  document.getElementById('newsmodal-next').addEventListener('click',function(){fillNewsModal(newsModalIndex+1);});
+  newsModalDetail.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a.in'):null;
+    if(a)closeNewsModal();
+  });
+  document.addEventListener('keydown',function(e){
+    if(newsModal.hidden)return;
+    if(e.key==='Escape')closeNewsModal();
+    else if(e.key==='ArrowLeft')fillNewsModal(newsModalIndex-1);
+    else if(e.key==='ArrowRight')fillNewsModal(newsModalIndex+1);
+    else if(e.key==='Tab'){
+      var f=Array.prototype.slice.call(newsModal.querySelectorAll('button,a[href]')).filter(function(x){return x.offsetParent!==null;});
+      if(!f.length)return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+}
 if(window.matchMedia('(hover:none)').matches)document.querySelectorAll('.fx:not(.chant)').forEach(function(el){
   el.addEventListener('click',function(){
     var was=el.classList.contains('open');
@@ -2202,8 +2319,8 @@ document.addEventListener('keydown',function(e){
       if(t){
         if(t.classList&&t.classList.contains('newscard')){
           document.querySelectorAll('.newscard.open').forEach(function(x){x.classList.remove('open');});
-          t.classList.add('open');
-          if(window.scrollNewsCard)window.scrollNewsCard(t);
+          if(window.openNewsModal)window.openNewsModal(t);
+          else if(window.scrollNewsCard)window.scrollNewsCard(t);
         }
         if(window.scrollToEl)window.scrollToEl(t);
         else t.scrollIntoView({behavior:'smooth',block:'start'});
