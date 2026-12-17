@@ -67,6 +67,24 @@ nav .wrap+.wrap{padding-top:0}
 .btn.ghost{background:rgba(0,0,0,.4);color:#fff;backdrop-filter:blur(6px);border:0}
 .btn.ghost:hover{background:rgba(0,0,0,.55)}
 .cap{font-size:12px;color:var(--dim);margin:8px 0 0}
+/* 手機版 Hero：文字只佔下方一小塊，上半留給影片；標題縮小、簡介只留第一句、按鈕縮小靠右上，不再擋字 */
+@media(max-width:639px){
+.heroshade{background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,.3) 40%,transparent 64%)}
+.herotext{padding:16px 16px 18px}
+.k{font-size:12px}
+.hero h1{font-size:clamp(24px,7.2vw,30px);line-height:1.25;margin-top:2px}
+.lede{font-size:14px;line-height:1.55;margin-top:6px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.lede-more{display:none}
+.btns{gap:6px;margin-top:12px}
+.btn{padding:8px 13px;min-height:40px;font-size:13.5px}
+.btn-extra{display:none}
+.herovideo-btns{top:12px;right:12px;gap:6px}
+.herovideo-btns button{padding:7px 12px;min-height:40px;font-size:13px}
+}
+@media(max-width:639px) and (max-height:520px){
+.hero h1{font-size:24px}
+.lede{display:none}
+}
 /* 數字卡與倒數：rounded-3xl、gap-3 */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:24px}
 @media(min-width:1024px){.stats{grid-template-columns:repeat(4,1fr)}}
@@ -958,8 +976,8 @@ form.note.shake{animation:noteshake .5s ease}
 <div class="herotext">
 <div class="k">이지은 · DLWLRMA · UAENA</div>
 <h1>IU 和 <span>Uaena</span> 的應援小站</h1>
-<p class="lede">1993 年生於首爾，2008 年 15 歲出道，2010 年以〈Good Day〉三段高音全國走紅。此後同時以創作歌手與演員身分，寫下韓國榜單史上最多的 31 首冠軍單曲。這裡的官方影片直接內嵌播放，點下去就在頁面裡看。</p>
-<div class="btns"><a class="btn" href="#videos">▶ 直接看影片</a><a class="btn ghost" href="#weekly">每週更新</a><a class="btn ghost" href="#tour">2027 高雄・台北場</a></div>
+<p class="lede">1993 年生於首爾，2008 年 15 歲出道，2010 年以〈Good Day〉三段高音全國走紅。<span class="lede-more">此後同時以創作歌手與演員身分，寫下韓國榜單史上最多的 31 首冠軍單曲。這裡的官方影片直接內嵌播放，點下去就在頁面裡看。</span></p>
+<div class="btns"><a class="btn" href="#videos">▶ 直接看影片</a><a class="btn ghost" href="#weekly">每週更新</a><a class="btn ghost" href="#tour">2027 高雄・台北<span class="btn-extra">場</span></a></div>
 </div>
 </header>
 <p class="cap">首頁影片：2022《The Golden Hour》〈eight〉開場 Live Clip，首爾奧林匹克主競技場 — 首位在此開唱的韓國女藝人。靜音自動播放，點右上角開啟聲音。出處：官方 YouTube 이지금 [IU Official] · <a href="https://youtu.be/Cxzzg7L3Xgc" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>；載入底圖照片：MCJOUN，CC BY 4.0。頁面背景輪播照片出處：HEREH 奧克蘭 David Lee，CC BY 2.0（據轉載標示）；Golden Hour MCJOUN，CC BY 4.0；Love Poem、粉絲演唱會 월아조운，CC BY 4.0；麗水世博 livingocean，CC BY 2.0 KR（皆經 Wikimedia Commons）。選單動圖為粉絲蒐集之 GIF，原始畫面版權歸 EDAM Entertainment 及原作者。</p>
