@@ -375,7 +375,8 @@ footer a{color:var(--accent)}
 
 /* 便利貼留言牆 */
 .board{background:radial-gradient(circle at 1px 1px,#ffffff14 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(160deg,#382a4a,#2e213d);border:1px solid var(--line);border-radius:32px;padding:30px 26px 34px;box-shadow:inset 0 0 60px #0006}
-.wallgrid{display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:start}
+.wallgrid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:34px;align-items:start}
+.wallgrid>*{min-width:0}
 .note{position:relative;color:#3d2a1a;border:1px solid rgba(255,255,255,.4);border-radius:5px 5px 16px 5px;padding:32px 22px 20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -20px 30px rgba(122,58,138,.12),0 16px 30px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.4);font-family:"LXGW WenKai TC","Noto Serif TC","PingFang TC","Microsoft JhengHei",serif;letter-spacing:.01em;background-color:rgb(var(--n2,255,233,122));background-image:radial-gradient(120% 90% at 25% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),repeating-linear-gradient(0deg,transparent 0 30px,rgba(122,58,138,.06) 30px 31px),linear-gradient(175deg,rgba(255,255,255,.22),rgba(255,255,255,.12)),linear-gradient(175deg,rgba(var(--n1,255,243,166),.74),rgba(var(--n2,255,233,122),.82)),var(--photo,none);background-size:cover,auto,cover,cover,cover;background-position:center,0 14px,center,center,50% 32%;background-repeat:no-repeat,repeat,no-repeat,no-repeat,no-repeat}
 /* 丁香紫×粉×薄荷和紙膠帶（LILAC／Palette 配色），撕邊 */
 .note::before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-2deg);width:112px;height:28px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.4) 0 6px,transparent 6px 12px),linear-gradient(90deg,rgba(198,168,255,.8),rgba(255,183,213,.8) 55%,rgba(168,230,193,.75));clip-path:polygon(2% 8%,6% 0,94% 4%,100% 18%,97% 88%,92% 100%,5% 96%,0 82%);box-shadow:0 2px 5px rgba(0,0,0,.25);opacity:.92;z-index:2}
@@ -414,9 +415,9 @@ form.note ::placeholder{color:rgba(84,57,31,.85)}
 .charcount{text-align:right;font-size:15px;color:#54391f}
 .notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:26px 22px;padding-top:14px}
 .notes .note{font-size:20px;line-height:1.55;min-height:190px;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
-.notes .note:nth-child(odd){transform:rotate(1.4deg)}
-.notes .note:nth-child(even){transform:rotate(-1.2deg)}
-.notes .note:nth-child(3n){transform:rotate(.6deg)}
+.notes .note:nth-child(odd){transform:rotate(1.6deg)}
+.notes .note:nth-child(even){transform:rotate(-1.4deg)}
+.notes .note:nth-child(3n){transform:rotate(.9deg)}
 @media(hover:hover){.notes .note:hover{transform:rotate(0deg) translateY(-6px) scale(1.025);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -20px 30px rgba(122,58,138,.12),0 26px 44px rgba(0,0,0,.55),0 6px 14px rgba(0,0,0,.4);z-index:3}}
 .notes .who{margin-top:auto;padding-top:12px;font-size:17px;color:#54391f;text-align:right}
 .notes .stamp{align-self:flex-start;font-family:"Noto Sans TC",sans-serif;font-size:12px;font-weight:700;letter-spacing:.08em;border:1.5px solid currentColor;border-radius:6px;padding:2px 8px;margin-bottom:10px;transform:rotate(-3deg);background:rgba(255,255,255,.6)}
@@ -436,7 +437,7 @@ form.note ::placeholder{color:rgba(84,57,31,.85)}
 .notes .voicebtn.playing{background:linear-gradient(120deg,#8b6bb8,#c97bb8);border-style:solid;border-color:rgba(255,255,255,.7);color:#fff;box-shadow:0 5px 12px rgba(122,58,138,.4)}
 @media(prefers-reduced-motion:reduce){.notes .voicebtn,.pinbtn,.swatches button{transition:none}.notes .voicebtn:hover,.pinbtn:hover:not(:disabled){transform:none}}
 .wallnote{color:var(--mut);font-size:14px;margin:18px 4px 0}
-@media(max-width:820px){.wallgrid{grid-template-columns:1fr}.board{padding:26px 16px 28px}.notes{grid-template-columns:1fr 1fr;gap:22px 14px}.notes .note{font-size:18px;min-height:170px;padding:26px 16px 18px}}
+@media(max-width:820px){.wallgrid{grid-template-columns:minmax(0,1fr)}.board{padding:26px 16px 28px}.notes{grid-template-columns:1fr 1fr;gap:22px 14px}.notes .note{font-size:18px;min-height:170px;padding:26px 16px 18px}}
 @media(max-width:460px){.notes{grid-template-columns:1fr}}
 /* 便利貼固定大小（置頂歡迎貼除外，保持原樣完整顯示）：點任一張跳小視窗看完整留言＋AI 回覆＋韓文語音 */
 .notes{display:flex;flex-wrap:wrap;justify-content:center}
@@ -504,7 +505,7 @@ form.note ::placeholder{color:var(--note-dim)}
 #notes .note:not(.pinned) .noteopen{margin-top:6px;line-height:1.4;white-space:nowrap}
 @media(max-width:820px){#notes .note:not(.pinned){height:280px;padding:26px 16px 14px}#notes .note:not(.pinned) .notetext{font-size:17px}#notes .note.notemid .notetext{font-size:15.5px}#notes .note.notelong .notetext{font-size:14.5px}}
 @media(max-width:460px){#notes .note:not(.pinned){height:268px;padding:24px 14px 14px}#notes .note:not(.pinned) .notetext{font-size:16px}#notes .note.notemid .notetext{font-size:14.5px;line-height:1.45}#notes .note.notelong .notetext{font-size:14px;line-height:1.45}#notes .note:not(.pinned) .who{font-size:15px}#notes .note:not(.pinned) .replyhint{font-size:12.5px;padding:6px 9px}}
-/* 便利貼牆重排：搜尋／篩選／分頁工具列＋瀑布流＋拖曳排序，表單黏在左邊 */
+/* 便利貼牆重排：搜尋／篩選／分頁工具列＋軟木板橫滑列（等高、自動捲）＋拖曳排序，表單黏在左邊 */
 @media(min-width:821px){.wallgrid>form.note{position:sticky;top:132px}}
 .walltools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2px 0 4px}
 .wallsearch{flex:1 1 220px;display:flex;align-items:center;gap:8px;background:rgba(24,17,36,.55);border:1px solid rgba(242,200,121,.45);border-radius:999px;padding:0 16px;min-height:44px;transition:border-color .2s ease,box-shadow .2s ease}
@@ -518,10 +519,19 @@ form.note ::placeholder{color:var(--note-dim)}
 .wallfilters button.on{background:linear-gradient(135deg,#f6d47c,#e9b84f 55%,#c9932b);color:#2a1c00;border-color:transparent;box-shadow:0 6px 18px rgba(242,200,121,.35)}
 .wallfilters button:focus-visible,.wallpager button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 .wallcount{color:rgba(245,239,232,.75);font-size:13px;font-weight:700;white-space:nowrap}
-#notes{display:block;columns:3;column-gap:20px;padding-top:16px}
-#notes .note{break-inside:avoid;margin:0 0 24px;width:auto}
-#notes .note.pinned{column-span:all}
-#notes .note:not(.pinned){height:auto;min-height:212px;cursor:grab}
+.board{background:radial-gradient(circle at 18% 22%,rgba(255,214,160,.16),transparent 42%),radial-gradient(rgba(59,36,18,.5) 1.1px,transparent 1.7px),radial-gradient(rgba(255,220,170,.28) 1px,transparent 1.6px),radial-gradient(rgba(90,54,26,.45) 1.4px,transparent 2.1px),linear-gradient(160deg,#8a5c34,#6e4626 55%,#5b3a20);background-size:auto,13px 13px,17px 17px,23px 23px,auto;background-position:0 0,0 0,6px 9px,11px 4px,0 0;border:9px solid #3f2812;border-radius:20px;box-shadow:inset 0 0 0 2px rgba(255,220,170,.18),inset 0 18px 42px rgba(43,24,10,.55),inset 0 -18px 42px rgba(43,24,10,.45),0 22px 44px rgba(0,0,0,.45)}
+#wall .srccredit,#wall .wallnote{color:rgba(255,240,214,.94);text-shadow:0 1px 3px rgba(43,24,10,.75)}
+#pinnednote{display:block;padding:18px 4px 2px}
+#pinnednote:empty{display:none}
+#pinnednote .note{transform:rotate(-.6deg)}
+#notes{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:22px;align-items:stretch;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:8px;padding:24px 8px 30px;scrollbar-width:thin;scrollbar-color:rgba(242,200,121,.65) rgba(43,24,10,.4);-webkit-overflow-scrolling:touch}
+#notes .note{flex:0 0 234px;width:234px;height:296px;margin:0;scroll-snap-align:start}
+#notes .note:not(.pinned){cursor:grab}
+#notes .note:focus-visible{transform:rotate(0deg) translateY(-6px)}
+#notes .note::before,#pinnednote .note::before,form.note::before,.notemodal .note::before{top:9px;width:23px;height:23px;border-radius:50%;clip-path:none;transform:translateX(-50%);background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95),rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 46%,#ffe9a8,#f2c879 52%,#c9932b 78%,#8a5a1d);box-shadow:0 4px 7px rgba(36,20,8,.5),inset 0 -3px 5px rgba(90,50,10,.45);opacity:1}
+#notes .note:nth-child(4n+2)::before{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95),rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 46%,#ffd7e8,#f0a8c8 52%,#c96b9b 78%,#8a3d66)}
+#notes .note:nth-child(4n+3)::before{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95),rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 46%,#d8f5df,#9fd8ae 52%,#5da873 78%,#356b47)}
+#notes .note:nth-child(4n)::before{background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.95),rgba(255,255,255,0) 42%),radial-gradient(circle at 50% 46%,#e6dbff,#c9b3f2 52%,#9678c9 78%,#5f4785)}
 #notes .note:not(.pinned):active{cursor:grabbing}
 #notes .note:not(.pinned) .notetext{-webkit-line-clamp:5}
 #notes .note.notemid .notetext{-webkit-line-clamp:6}
@@ -543,9 +553,8 @@ form.note ::placeholder{color:var(--note-dim)}
 .notemodal-nav:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
 .notemodal-count{position:absolute;left:50%;bottom:-42px;transform:translateX(-50%);background:rgba(24,17,36,.72);border:1px solid rgba(242,200,121,.55);color:var(--glow);font-size:13px;font-weight:800;border-radius:999px;padding:4px 14px;white-space:nowrap}
 @media(max-width:760px){.notemodal-nav.prev{left:2px}.notemodal-nav.next{right:2px}}
-@media(max-width:1100px){#notes{columns:2}}
-@media(max-width:820px){#notes{columns:2;column-gap:14px}#notes .note{margin-bottom:20px}#notes .note:not(.pinned){height:auto;min-height:198px}}
-@media(max-width:460px){#notes{column-gap:12px}#notes .note:not(.pinned){height:auto;min-height:186px}}
+@media(max-width:820px){.board{border-width:6px}#notes{gap:18px;padding:22px 6px 28px}#notes .note{flex-basis:216px;width:216px;height:284px}}
+@media(max-width:460px){#notes{gap:16px}#notes .note{flex-basis:200px;width:200px;height:272px}}
 @media(prefers-reduced-motion:reduce){.wallfilters button,.wallpager button,.notemodal-nav{transition:none}.wallfilters button:hover,.wallpager button:hover:not(:disabled){transform:none}.notemodal-nav:hover{transform:translateY(-50%)}}
 /* 首頁「知恩在這裡陪你」便利貼改回粉紅色（不受留言牆主題配色影響），文字維持深色好讀 */
 .note.zhien-note{--n1:255,217,232;--n2:255,194,218;--note-ink:#4a2438;--note-dim:#7a4258;--note-accent:#a13d6e;--note-panel:rgba(255,255,255,.55);--note-shadow:rgba(255,255,255,.6);border-color:rgba(255,183,213,.75);background-image:radial-gradient(120% 90% at 25% 0%,rgba(255,255,255,.55),rgba(255,255,255,0) 55%),repeating-linear-gradient(0deg,transparent 0 30px,rgba(161,61,110,.09) 30px 31px),linear-gradient(175deg,rgba(255,255,255,.24),rgba(255,255,255,.1)),linear-gradient(175deg,rgba(var(--n1),.92),rgba(var(--n2),.96))}
@@ -686,11 +695,12 @@ a.pbtn{text-decoration:none}
 
 
 /* 知恩小測驗 */
-.quizbox{background:rgba(56,42,74,.92);border:1px solid rgba(242,200,121,.45);border-radius:28px;padding:26px 24px;box-shadow:0 16px 34px rgba(0,0,0,.32);max-width:760px}
+#quiz>h2,#quiz>.sub{max-width:760px;margin-left:auto;margin-right:auto;text-align:center}
+.quizbox{background:rgba(56,42,74,.92);border:1px solid rgba(242,200,121,.45);border-radius:28px;padding:26px 24px;box-shadow:0 16px 34px rgba(0,0,0,.32);max-width:760px;margin-left:auto;margin-right:auto}
 .quizmeta{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:14px;font-weight:700}
 .quizbar{height:10px;border-radius:999px;background:rgba(255,255,255,.12);margin:12px 0 20px;overflow:hidden}
 .quizbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#a78bca,#f0a8c8,#f2c879);transition:width .4s ease}
-.quizq{font-family:"Noto Serif TC",serif;font-size:23px;line-height:1.5;margin:0 0 18px}
+.quizq{font-family:"Noto Serif TC",serif;font-size:23px;line-height:1.5;margin:0 0 18px;text-align:center}
 .quizopts{display:grid;gap:10px}
 .quizopts button{text-align:left;min-height:52px;padding:12px 18px;border-radius:18px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);font:inherit;font-size:16px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
 .quizopts button:hover:not(:disabled){border-color:var(--glow);transform:translateY(-2px)}
@@ -706,7 +716,7 @@ a.pbtn{text-decoration:none}
 .quizresult p{color:rgba(245,239,232,.92);line-height:1.75;margin:0 auto 18px;max-width:520px}
 @media(prefers-reduced-motion:reduce){.quizbar i,.quizopts button{transition:none}.quizopts button:hover:not(:disabled){transform:none}}
 .quizlevels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 20px}
-.quizlevel{text-align:left;padding:14px 16px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
+.quizlevel{text-align:center;padding:14px 16px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text);font:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .15s,box-shadow .15s}
 .quizlevel b{display:block;font-family:"Noto Serif TC",serif;font-size:19px;line-height:1.35}
 .quizlevel span{display:block;color:var(--dim);font-size:13.5px;line-height:1.5;margin-top:3px}
 .quizlevel small{display:block;color:var(--glow);font-size:12.5px;font-weight:700;letter-spacing:.06em;margin-top:8px}
@@ -718,7 +728,7 @@ a.pbtn{text-decoration:none}
 .quizactions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .pbtn.alt{background:rgba(255,255,255,.08);border:1px solid var(--border);box-shadow:none}
 .pbtn.alt:hover{border-color:var(--glow);color:var(--glow)}
-@media(max-width:560px){.quizlevels{grid-template-columns:1fr}.quizlevel{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;padding:12px 16px}.quizlevel span{grid-column:1/-1;margin-top:2px}.quizlevel small{margin-top:0;text-align:right;white-space:nowrap}}
+@media(max-width:560px){.quizlevels{grid-template-columns:1fr}.quizlevel{padding:12px 16px}.quizlevel small{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.quizlevel{transition:none}.quizlevel:hover{transform:none}}
 
 /* 最新消息：10 則詳細卡片＋來源／站內跳轉連結 */
@@ -2355,7 +2365,8 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 </div>
 <span class="wallcount" id="wallcount" role="status" aria-live="polite"></span>
 </div>
-<div class="notes" id="notes"></div>
+<div class="notes" id="pinnednote"></div>
+<div class="notes" id="notes" aria-label="便利貼橫滑列，點一張看完整留言與 AI 回覆"></div>
 <p class="wallempty" id="wallempty" hidden>找不到符合的便利貼，換個關鍵字或篩選試試。</p>
 <div class="wallpager" id="wallpager">
 <button type="button" id="wallprev" aria-label="上一頁便利貼"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
@@ -2371,12 +2382,12 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 
 <section id="quiz">
 <h2>你多懂知恩？</h2>
-<p class="sub" id="quizsub">先選你的等級：剛入坑輕鬆暖身、Uaena 進階挑戰、資深 Uaena 加難版。每個難度題庫 30 題以上，每次隨機抽 10 題不重複，答完附解析；隨時切換等級重新開始。</p>
+<p class="sub" id="quizsub">選一個等級開始，答完附解析。</p>
 <div class="quizbox">
 <div class="quizlevels" role="group" aria-label="選擇測驗難度">
-<button type="button" class="quizlevel on" data-level="newbie" aria-pressed="true"><b>剛入坑</b><span>先認識知恩，輕鬆暖身</span><small>題庫 32 抽 10 · 難度 ●○○</small></button>
-<button type="button" class="quizlevel" data-level="uaena" aria-pressed="false"><b>Uaena</b><span>作品與故事，進階挑戰</span><small>題庫 31 抽 10 · 難度 ●●○</small></button>
-<button type="button" class="quizlevel" data-level="veteran" aria-pressed="false"><b>資深 Uaena</b><span>紀錄與細節，加難版</span><small>題庫 31 抽 10 · 難度 ●●●</small></button>
+<button type="button" class="quizlevel on" data-level="newbie" aria-pressed="true"><b>剛入坑</b><span>先認識知恩，輕鬆暖身</span><small>難度 ●○○</small></button>
+<button type="button" class="quizlevel" data-level="uaena" aria-pressed="false"><b>Uaena</b><span>作品與故事，進階挑戰</span><small>難度 ●●○</small></button>
+<button type="button" class="quizlevel" data-level="veteran" aria-pressed="false"><b>資深 Uaena</b><span>紀錄與細節，加難版</span><small>難度 ●●●</small></button>
 </div>
 <div class="quizmeta"><span id="quizstep">剛入坑 · 第 1 / 10 題</span><span id="quizscore">得分 0</span></div>
 <div class="quizbar" aria-hidden="true"><i id="quizbarfill"></i></div>
@@ -2505,7 +2516,7 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
       var on=b.getAttribute('data-level')===key;
       b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
     });
-    sub.textContent='現在是「'+LEVELS[key].label+'」版，題庫 '+LEVELS[key].qs.length+' 題隨機抽 10 題不重複，每題答完附解析。想換等級，點上方按鈕就會重新開始。';
+    sub.textContent='「'+LEVELS[key].label+'」版，答完附解析。';
     render();
   }
   levelBtns.forEach(function(b){
@@ -3404,7 +3415,10 @@ function applyWall(){
   var pageItems=list.slice(start,start+wallState.per);
   wallList=pageItems;
   var showPinned=pinned&&wallState.page===1&&wallState.filter==='all'&&!wallState.q;
-  notesEl.innerHTML=(showPinned?noteHTML(pinned,false,-1):'')+pageItems.map(function(n,i){return noteHTML(n,false,i);}).join('');
+  var pinnedEl=document.getElementById('pinnednote');
+  if(pinnedEl)pinnedEl.innerHTML=showPinned?noteHTML(pinned,false,-1):'';
+  notesEl.innerHTML=pageItems.map(function(n,i){return noteHTML(n,false,i);}).join('');
+  notesEl.scrollLeft=0;
   var empty=document.getElementById('wallempty');
   if(empty)empty.hidden=list.length>0;
   var replied=wallAll.filter(function(n){return !n.pinned&&n.reply;}).length;
@@ -5953,7 +5967,7 @@ document.querySelectorAll(sel).forEach(function(rail){
 (function(){
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(reduce)return;
-var sel='.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.grid,.vrail,#spalbums';
+var sel='.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.grid,.vrail,#spalbums,#notes';
 var states=[];
 document.querySelectorAll(sel).forEach(function(rail,idx){
   var wrap=rail.closest('.railwrap')||rail;
@@ -5976,6 +5990,7 @@ function advance(st){
   var rail=st.rail,max=rail.scrollWidth-rail.clientWidth;
   if(max<=4)return;
   if(rail.querySelector('iframe,.playing,.previewing'))return;
+  if(document.querySelector('.notemodal.open'))return;
   if(st.dir>0&&rail.scrollLeft>=max-4)st.dir=-1;
   if(st.dir<0&&rail.scrollLeft<=4)st.dir=1;
   var pad=parseFloat(window.getComputedStyle(rail).paddingLeft)||0;
