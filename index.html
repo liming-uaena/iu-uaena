@@ -1175,7 +1175,11 @@ form.note.shake{animation:noteshake .5s ease}
 .syncline.now.chant{background:linear-gradient(120deg,rgba(201,147,43,.65),rgba(242,200,121,.4))}
 .syncline.now .ko{font-size:20px}
 .syncline.now .zh{color:rgba(245,239,232,.92)}
-.synclyrics.hide-ko .ko,.synclyrics.hide-ear .ear,.synclyrics.hide-zh .zh{display:none}
+.synclyrics .ko,.synclyrics .ear,.synclyrics .zh{display:block}
+.synclyrics.hide-ko .ko,.synclyrics.hide-ear .ear,.synclyrics.hide-zh .zh{display:none!important}
+.synctoggle{pointer-events:auto;touch-action:manipulation;position:relative;z-index:2}
+.synctoggle[aria-pressed="false"]{opacity:.55}
+.songlyricbar,.chsp-stage .synccontrols{position:relative;z-index:2}
 @media(max-width:899px){.synclyrics{height:52dvh;padding-bottom:calc(52dvh - 68px)}.syncbox{padding:16px 14px}.syncline .ko{font-size:17px}.syncline.now .ko{font-size:19px}}
 /* 點歌區兩段式（不擠）：先全寬選歌（搜尋＋專輯分組歌單），點歌切全寬舞台——
    桌面左 YT 右同步歌詞同框，手機影片正下方緊貼歌詞同視線；附「返回選歌」。
@@ -1708,7 +1712,7 @@ h2{font-size:22px}
 #cheerfsblock .fshead{margin-top:38px}
 .fshead .cheersub{margin:0}
 /* 應援標題說明圖卡框：與下方清單＋舞台同寬（1240px 突破版心）、同款深色卡片 */
-.chsp-headcard{width:min(1240px,calc(100vw - 32px));margin:38px 0 14px;margin-left:calc((100% - min(1240px,calc(100vw - 32px)))/2);background:rgba(24,17,36,.94);border:1px solid var(--border);border-radius:20px;padding:18px 22px 4px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.chsp-headcard{width:min(1240px,calc(100vw - 32px));margin:38px 0 14px;margin-left:calc((100% - min(1240px,calc(100vw - 32px)))/2);background:linear-gradient(180deg,rgba(36,26,52,.97),rgba(24,17,36,.97));border:1.5px solid rgba(242,200,121,.5);border-radius:20px;padding:18px 22px 4px;box-shadow:0 14px 36px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.25),inset 0 1px 0 rgba(245,239,232,.08)}
 .chsp-headcard .fshead{margin-top:0}
 .chsp-headcard>.sub{max-width:none;margin:10px 0 14px}
 @media(max-width:640px){.chsp-headcard{margin-top:30px;padding:16px 16px 2px}}
@@ -3630,13 +3634,14 @@ function renderSongLyrics(s){
   if(songLyricSrc)songLyricSrc.textContent=songLyricPlain
     ?'歌詞：公開同步歌詞資料庫（LRCLIB）等來源，這首暫無逐句時間軸，先顯示完整歌詞；空耳為連音近似唸法、中文為 AI 翻譯，僅供跟唱理解，歌詞版權歸原作者與權利人。'
     :'歌詞：公開同步歌詞資料庫（LRCLIB）逐句時間軸，MV 前奏偏移已校準；空耳為連音近似唸法、中文為 AI 翻譯，僅供跟唱理解，歌詞版權歸原作者與權利人。';
+  if(typeof applySongLyricToggles==='function')applySongLyricToggles(false);
   updateSongLyrics(true);
 }
 function songNowSec(){
   if(songYtTime>=0)return songYtTime+(songPlaying?(performance.now()-songYtStamp)/1000:0);
   return lastPlayTime||0;
 }
-function updateSongLyrics(force){
+function updateSongLyrics(force,instant){
   if(!songLyricsEl||songLyricPlain||!songLyricLines.length)return;
   var lt=songNowSec()-songLyricOffset-songLyricUserOffset,idx=-1,i;
   for(i=0;i<songLyricLines.length;i++){if(lt>=songLyricLines[i][0])idx=i;else break;}
@@ -3646,18 +3651,37 @@ function updateSongLyrics(force){
     if(idx>=0&&songLyricEls[idx]){
       var el=songLyricEls[idx];
       var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      songLyricsEl.scrollTo({top:Math.max(0,el.offsetTop-18),behavior:reduceMotion?'auto':'smooth'});
+      songLyricsEl.scrollTo({top:Math.max(0,el.offsetTop-18),behavior:(instant||reduceMotion)?'auto':'smooth'});
     }
   }
 }
 (function songLyricLoop(){updateSongLyrics(false);requestAnimationFrame(songLyricLoop);})();
+/* 韓文／空耳／中文開關：按鈕 aria-pressed 是唯一狀態來源，每次點擊與換歌都
+   重新把三個狀態同步到歌詞框（不盲切 class，避免按鈕亮著歌詞卻沒回來），
+   並立刻把目前句拉回框頂——暫停中關→開也看得到歌詞回來。 */
+function applySongLyricToggles(recenter){
+  if(!songLyricsEl)return;
+  document.querySelectorAll('.songtoggle[data-show]').forEach(function(b){
+    var on=b.getAttribute('aria-pressed')==='true';
+    songLyricsEl.classList.toggle('hide-'+b.getAttribute('data-show'),!on);
+  });
+  if(recenter){
+    if(songLyricPlain){/* 純歌詞不捲動 */}
+    else if(songLyricIdx>=0){updateSongLyrics(true,true);}
+    else{songLyricsEl.scrollTop=0;updateSongLyrics(true,true);}
+  }
+}
 document.querySelectorAll('.songtoggle[data-show]').forEach(function(b){
+  if(b.dataset.lyricToggleBound)return;
+  b.dataset.lyricToggleBound='1';
   b.addEventListener('click',function(){
     var on=b.getAttribute('aria-pressed')!=='true';
     b.setAttribute('aria-pressed',on?'true':'false');
-    if(songLyricsEl)songLyricsEl.classList.toggle('hide-'+b.getAttribute('data-show'),!on);
+    applySongLyricToggles(true);
+    requestAnimationFrame(function(){applySongLyricToggles(true);});
   });
 });
+applySongLyricToggles(false);
 function setSongLyricOffset(d){
   songLyricUserOffset=Math.round((songLyricUserOffset+d)*10)/10;
   var el=document.getElementById('songoffset');
@@ -6265,6 +6289,7 @@ function loadSong(song,autoplay,startAt){
     return it;
   });
   lyricsEl.scrollTop=0;
+  if(typeof applyChantLyricToggles==='function')applyChantLyricToggles(false);
   if(autoplay){setLocal(startAt);playing=true;setPlayUI(true);}
   nextEl.innerHTML=autoplay?'正在播放 <b>'+esc(song.title)+'</b>'+(mode==='guide'?'（應援影片模式）':'')+'，歌詞同步中':'已選 <b>'+esc(song.title)+'</b>'+(mode==='guide'?'（應援影片模式）':'')+'，點影片或按播放開始';
   update(startAt,true);
@@ -6296,13 +6321,26 @@ document.querySelectorAll('#syncspeed button').forEach(function(b){
     cmd('setPlaybackRate',[rate]);
   });
 });
+/* 應援韓文／空耳／中文開關：同點歌區，aria-pressed 為唯一狀態來源，
+   點擊與換歌都重新同步並把目前句拉回框頂，關→開歌詞立刻回來。 */
+function applyChantLyricToggles(recenter){
+  document.querySelectorAll('#chspstage .synctoggle[data-show]').forEach(function(b){
+    var on=b.getAttribute('aria-pressed')==='true';
+    lyricsEl.classList.toggle('hide-'+b.getAttribute('data-show'),!on);
+  });
+  if(recenter)update(nowSec(),true,true);
+}
 document.querySelectorAll('#chspstage .synctoggle[data-show]').forEach(function(b){
+  if(b.dataset.lyricToggleBound)return;
+  b.dataset.lyricToggleBound='1';
   b.addEventListener('click',function(){
     var on=b.getAttribute('aria-pressed')!=='true';
     b.setAttribute('aria-pressed',on?'true':'false');
-    lyricsEl.classList.toggle('hide-'+b.getAttribute('data-show'),!on);
+    applyChantLyricToggles(true);
+    requestAnimationFrame(function(){applyChantLyricToggles(true);});
   });
 });
+applyChantLyricToggles(false);
 function setOffset(d){
   offset=Math.round((offset+d)*10)/10;
   offsetEl.textContent=(offset>0?'+':'')+offset.toFixed(1)+' 秒';
@@ -6395,7 +6433,7 @@ window.addEventListener('message',function(e){
     if(data.info.playerState===0){stepSong(1);}
   }
 });
-function update(t,force){
+function update(t,force,instant){
   var lt=t+offset,idx=-1,i;
   for(i=0;i<cur.lines.length;i++){if(lt>=cur.lines[i][0])idx=i;else break;}
   var cidx=-1;
@@ -6417,7 +6455,7 @@ function update(t,force){
     }
     if(targetEl){
       var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      lyricsEl.scrollTo({top:Math.max(0,targetEl.offsetTop-18),behavior:reduceMotion?'auto':'smooth'});
+      lyricsEl.scrollTo({top:Math.max(0,targetEl.offsetTop-18),behavior:(instant||reduceMotion)?'auto':'smooth'});
     }
   }
   /* 拍點閃爍：以 BPM 推算四拍循環，第一拍粉色重拍 */
