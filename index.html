@@ -1247,6 +1247,40 @@ form.note.shake{animation:noteshake .5s ease}
 .chsp-barleft img{width:46px;height:46px}
 .chsp-stagebtn{padding:9px 12px;font-size:12.5px}
 }
+
+/* ===== 整體細修（2026-12-20）：留白、字級、按鈕一致、截斷、手機版 ===== */
+section{margin-top:56px}
+main.wrap{padding-bottom:84px}
+h2{font-size:26px;letter-spacing:.01em}
+.cheersub{font-size:20px;margin:38px 0 8px}
+.sub{font-size:14.5px;line-height:1.75;max-width:70ch;margin:8px 0 20px}
+.cap{line-height:1.7;max-width:92ch;opacity:.88}
+.grid{gap:20px}
+/* 膠囊按鈕統一高度與字級（圖示圓鈕不動） */
+.btn,.herovideo-btns button,.syncseg button,.synctoggle,.weekfilters button,.chsp-stagebtn{min-height:42px;font-size:14px}
+.syncseg button{padding:9px 18px}
+.chsp-barstatus:empty{display:none}
+/* 縮圖載入中用主題色底，不再黑圖 */
+.chsp-track img,.chsp-barleft img,.sp-track img,.sp-barleft img{background:var(--surface-2)}
+.chsp-track img{width:46px;height:46px}
+/* 歌名/應援句不再單行截斷成 …，最多兩行完整顯示 */
+.chsp-track .chsp-tname,.chsp-track .chsp-tsub,.sp-track .sp-tname,.sp-track .sp-tsub{white-space:normal;overflow:hidden;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.chsp-track{align-items:center;padding:8px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+@media(max-width:640px){
+section{margin-top:42px}
+h2{font-size:22px}
+.cheersub{font-size:18px;margin-top:30px}
+.sub{font-size:13.5px;line-height:1.7;margin-bottom:16px}
+.wrap{padding:0 18px}
+.hero{margin-left:-18px;margin-right:-18px}
+.btn,.herovideo-btns button,.syncseg button,.synctoggle,.weekfilters button{min-height:44px}
+.chsp-track img{width:44px;height:44px}
+}
+.srcrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.srcmore{background:rgba(36,26,48,.65);color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:7px 16px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:38px;transition:border-color .15s,color .15s}
+.srcmore:hover{color:var(--text);border-color:var(--accent)}
+.disclaimer .srclist[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -1271,7 +1305,7 @@ form.note.shake{animation:noteshake .5s ease}
 <div class="btns"><a class="btn" href="#videos"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg>直接看影片</a><a class="btn ghost" href="#weekly">每週更新</a><a class="btn ghost" href="#tour">2027 高雄・台北<span class="btn-extra">場</span></a></div>
 </div>
 </header>
-<p class="cap">首頁影片：2022《The Golden Hour》〈eight〉開場 Live Clip，首爾奧林匹克主競技場 — 首位在此開唱的韓國女藝人。靜音自動播放，點右上角開啟聲音。出處：官方 YouTube 이지금 [IU Official] · <a href="https://youtu.be/Cxzzg7L3Xgc" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>；載入底圖照片：MCJOUN，CC BY 4.0。頁面背景輪播照片出處：HEREH 奧克蘭 David Lee，CC BY 2.0（據轉載標示）；Golden Hour MCJOUN，CC BY 4.0；Love Poem、粉絲演唱會 월아조운，CC BY 4.0；麗水世博 livingocean，CC BY 2.0 KR（皆經 Wikimedia Commons）。選單動圖為粉絲蒐集之 GIF，原始畫面版權歸 EDAM Entertainment 及原作者。</p>
+<p class="cap">首頁影片：2022《The Golden Hour》〈eight〉開場 Live Clip，首爾奧林匹克主競技場 — 首位在此開唱的韓國女藝人。出處：官方 YouTube 이지금 [IU Official] · <a href="https://youtu.be/Cxzzg7L3Xgc" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a>；載入底圖照片：MCJOUN，CC BY 4.0。頁面背景輪播照片出處：HEREH 奧克蘭 David Lee，CC BY 2.0（據轉載標示）；Golden Hour MCJOUN，CC BY 4.0；Love Poem、粉絲演唱會 월아조운，CC BY 4.0；麗水世博 livingocean，CC BY 2.0 KR（皆經 Wikimedia Commons）。選單動圖為粉絲蒐集之 GIF，原始畫面版權歸 EDAM Entertainment 及原作者。</p>
 
 <section id="zhien" class="zhien-sec" aria-labelledby="zhien-title">
 <article class="note pink zhien-note" id="zhienNote">
@@ -1317,7 +1351,7 @@ form.note.shake{animation:noteshake .5s ease}
 
 <section id="videos">
 <h2>必看舞台，點開就播</h2>
-<p class="sub">先看最新預告：〈B-movie〉MV Teaser（2026-12-16，許南俊共演、影評人李東振客串；完整 MV 2027-01-13 發布）。下方卡片滑鼠移上去靜音預覽，滑鼠移開也會繼續播，點右上角 ✕ 才關閉；點卡片開啟聲音，全部在這個頁面裡。</p>
+<p class="sub">先看最新預告：〈B-movie〉MV Teaser（2026-12-16；完整 MV 2027-01-13 發布）。點卡片開啟聲音，就在這個頁面裡看。</p>
 <div class="player"><iframe src="https://www.youtube-nocookie.com/embed/cuX6_hAKaIc?rel=0" title="IU B-movie MV Teaser" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <p class="sub" style="margin-top:10px">〈B-movie〉MV Teaser · 出處：官方 YouTube 이지금 [IU Official] · <a href="https://www.youtube.com/watch?v=cuX6_hAKaIc" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></p>
 <p class="srccredit">出處：下方 65 支影片皆以 YouTube 官方內嵌方式播放（多為官方頻道 이지금 [IU Official]，1theK 等頻道會在卡片註明），預覽縮圖為 YouTube 官方縮圖；每張卡片都附原始影片連結，版權歸各上傳頻道與權利人。</p><div class="tabs" id="vtabs"></div><div class="grid" id="vgrid"></div>
@@ -1325,27 +1359,27 @@ form.note.shake{animation:noteshake .5s ease}
 
 <section id="cheer">
 <div class="cheerhead"><h2>應援練起來</h2><span class="cheerbadge">아이유 참 좋다</span></div>
-<p class="sub">2027 巡演前先練起來：IU 官方親自拍的應援教學，加上經典歌曲的粉絲應援練習影片。滑鼠移上去預覽，點下去開啟聲音，滑鼠移開也會繼續播，點 ✕ 才關閉。上方是應援 TOP 10 精選卡片，跟最新消息一樣每頁 3 首、每 5 秒自動翻頁（第 10 名單獨一頁），每張卡片背景就是該首歌的影片縮圖，滑鼠移上去顯示詳細說明並暫停翻頁，點卡片直接跳到下方同步應援練習器對應歌曲並自動播放。TOP 10 下面是 Spotify 模式的應援歌清單＋同步應援練習器：左邊清單補齊全部 19 首（官方應援法 17 首，나무위키「아이유/응원법」與 IU Fanchants 清單，加 2 首副歌跟唱），點歌直接播放、不用點開也能聽，點底部播放列的歌名就進練習舞台看影片＋同步歌詞，韓文、空耳、中文三行對照，應援段落金色標示，還能調倍速慢慢練。</p>
-<div class="cheerhead2"><span class="top10badge">應援 TOP 10 精選</span><span class="newshint cheerhint">每 5 秒自動翻頁 · 每頁 3 首 · 滑鼠移上去看詳細並暫停 · 點卡片同步練習</span><span class="cheerarrows"><button type="button" class="cheerarrow" data-dir="-1" aria-label="應援字卡上一頁"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5.5-6 6.5 6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="cheerarrow" data-dir="1" aria-label="應援字卡下一頁"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5.5 6 6.5-6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
+<p class="sub">2027 巡演前先練起來：上方是應援 TOP 10 精選，點卡片直接進同步練習；下方 19 首清單＋練習器，官方教學與粉絲練習影片都在這一頁。</p>
+<div class="cheerhead2"><span class="top10badge">應援 TOP 10 精選</span><span class="cheerarrows"><button type="button" class="cheerarrow" data-dir="-1" aria-label="應援字卡上一頁"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5.5-6 6.5 6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="cheerarrow" data-dir="1" aria-label="應援字卡下一頁"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5.5 6 6.5-6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
 <div class="cheerrail" id="cheerrail" aria-label="應援字卡，每頁 3 首、每 5 秒自動翻頁">
 <div class="cheertrack" id="cheertrack">
 <div class="cheerpage" role="group" aria-label="應援 TOP 10 第 1 到 3 名">
-<a class="chant fx fx5" href="#sync-trainer" data-sync-song="youandi" style="--poster:url('assets/22d61d142cd16f35.jpg');--pos:68% 32%" aria-label="同步練習〈YOU &amp; I〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">1</span><b>YOU&amp;I · 必練第一名</b><div class="line">아이유 참 좋다</div><p>「IU 真的很棒」——只學一句就學這句，中後段全場一起喊。</p><span class="more">2011 年《Last Fantasy》主打，演唱會固定橋段：IU 唱到中後段會把麥克風遞向觀眾，全場一起喊「아이유 참 좋다」，是 Uaena 之間的暗號。</span><span class="chantcredit">背景圖出處：YouTube 影片縮圖，點卡片到下方同步練習</span></a>
-<a class="chant fx fx6" href="#sync-trainer" data-sync-song="holssi" style="--poster:url('assets/a18bb235dd20ba3b.jpg');--pos:50% 40%" aria-label="同步練習〈Holssi〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">2</span><b>Holssi</b><div class="line">걔는 홀씨가 됐다구 · You say ‘hoo’</div><p>進副歌前那一句是關鍵，副歌跟著喊 hoo 就對了。</p><span class="more">2024 年《The Winning》主打之一，歌名是蒲公英種子的意思。點這張卡片到下方同步練習器，跟著歌詞練 hoo 的時機。</span><span class="chantcredit">背景圖出處：YouTube 影片縮圖，點卡片到下方同步練習</span></a>
-<a class="chant fx fx8" href="#sync-trainer" data-sync-song="bbibbi" style="--poster:url('assets/dfd8750cc33d6a19.jpg');--pos:80% 38%" aria-label="同步練習〈BBIBBI〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">3</span><b>BBIBBI</b><div class="line">Beep beep · 아이유 삐삐</div><p>跟著節奏喊 beep beep，間奏再喊「IU BBIBBI」。</p><span class="more">2018 年出道十週年單曲，用「黃牌警告」回應惡評。24 小時 Melon 不重複聽眾 146 萬破紀錄；下方同步練習器可以跟著練。</span><span class="chantcredit">背景圖出處：YouTube 影片縮圖，點卡片到下方同步練習</span></a>
+<a class="chant fx fx5" href="#sync-trainer" data-sync-song="youandi" style="--poster:url('assets/22d61d142cd16f35.jpg');--pos:68% 32%" aria-label="同步練習〈YOU &amp; I〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">1</span><b>YOU&amp;I · 必練第一名</b><div class="line">아이유 참 좋다</div><p>「IU 真的很棒」——只學一句就學這句，中後段全場一起喊。</p><span class="more">2011 年《Last Fantasy》主打，演唱會固定橋段：IU 唱到中後段會把麥克風遞向觀眾，全場一起喊「아이유 참 좋다」，是 Uaena 之間的暗號。</span></a>
+<a class="chant fx fx6" href="#sync-trainer" data-sync-song="holssi" style="--poster:url('assets/a18bb235dd20ba3b.jpg');--pos:50% 40%" aria-label="同步練習〈Holssi〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">2</span><b>Holssi</b><div class="line">걔는 홀씨가 됐다구 · You say ‘hoo’</div><p>進副歌前那一句是關鍵，副歌跟著喊 hoo 就對了。</p><span class="more">2024 年《The Winning》主打之一，歌名是蒲公英種子的意思。點這張卡片到下方同步練習器，跟著歌詞練 hoo 的時機。</span></a>
+<a class="chant fx fx8" href="#sync-trainer" data-sync-song="bbibbi" style="--poster:url('assets/dfd8750cc33d6a19.jpg');--pos:80% 38%" aria-label="同步練習〈BBIBBI〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">3</span><b>BBIBBI</b><div class="line">Beep beep · 아이유 삐삐</div><p>跟著節奏喊 beep beep，間奏再喊「IU BBIBBI」。</p><span class="more">2018 年出道十週年單曲，用「黃牌警告」回應惡評。24 小時 Melon 不重複聽眾 146 萬破紀錄；下方同步練習器可以跟著練。</span></a>
 </div>
 <div class="cheerpage" role="group" aria-label="應援 TOP 10 第 4 到 6 名">
-<a class="chant fx fx9" href="#sync-trainer" data-sync-song="twentythree" style="--poster:url('assets/97224923a4ed2584.jpg');--pos:50% 32%" aria-label="同步練習〈二十三〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">4</span><b>二十三</b><div class="line">아이유 스물셋</div><p>間奏喊「IU 的二十三歲」，是這首的關鍵點。</p><span class="more">2015 年《CHAT-SHIRE》主打，IU 包辦全部歌詞並任執行製作人，是她奪回創作主導權的代表作。間奏那句喊得越大聲越好。</span><span class="chantcredit">背景圖出處：YouTube 影片縮圖，點卡片到下方同步練習</span></a>
-<a class="chant fx fx10" href="#sync-trainer" data-sync-song="palette" style="--poster:url('assets/5060a558652c50ed.jpg');--pos:78% 30%" aria-label="同步練習〈Palette〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">5</span><b>Palette</b><div class="line">스물다섯 아이유의 팔레트</div><p>「二十五歲 IU 的 Palette」，副歌後全場一起喊。</p><span class="more">2017 年同名專輯主打，feat. G-Dragon，登上 Billboard 世界專輯榜冠軍。從〈二十三〉到〈Palette〉，應援詞也跟著她一起長大。</span><span class="chantcredit">背景圖出處：YouTube 影片縮圖，點卡片到下方同步練習</span></a>
-<a class="chant fx fx11" href="#sync-trainer" data-sync-song="goodday" style="--poster:url('assets/70e7c97a63fd84a3.jpg');--pos:72% 22%" aria-label="同步練習〈Good Day〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">6</span><b>Good Day</b><div class="line">아이유의 좋은 날 · 미소천사 아이유</div><p>開頭就喊「IU 的好日子」，三段高音前全場屏息。</p><span class="more">2010 年《Real》主打，Gaon 五連冠，被 Billboard 列為 2010 年代最偉大 K-pop 歌曲第一名。應援句還有「Real 대박 아이유」，是老 Uaena 的必修課。</span><span class="chantcredit">背景圖出處：YouTube 影片縮圖，點卡片到下方同步練習</span></a>
+<a class="chant fx fx9" href="#sync-trainer" data-sync-song="twentythree" style="--poster:url('assets/97224923a4ed2584.jpg');--pos:50% 32%" aria-label="同步練習〈二十三〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">4</span><b>二十三</b><div class="line">아이유 스물셋</div><p>間奏喊「IU 的二十三歲」，是這首的關鍵點。</p><span class="more">2015 年《CHAT-SHIRE》主打，IU 包辦全部歌詞並任執行製作人，是她奪回創作主導權的代表作。間奏那句喊得越大聲越好。</span></a>
+<a class="chant fx fx10" href="#sync-trainer" data-sync-song="palette" style="--poster:url('assets/5060a558652c50ed.jpg');--pos:78% 30%" aria-label="同步練習〈Palette〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">5</span><b>Palette</b><div class="line">스물다섯 아이유의 팔레트</div><p>「二十五歲 IU 的 Palette」，副歌後全場一起喊。</p><span class="more">2017 年同名專輯主打，feat. G-Dragon，登上 Billboard 世界專輯榜冠軍。從〈二十三〉到〈Palette〉，應援詞也跟著她一起長大。</span></a>
+<a class="chant fx fx11" href="#sync-trainer" data-sync-song="goodday" style="--poster:url('assets/70e7c97a63fd84a3.jpg');--pos:72% 22%" aria-label="同步練習〈Good Day〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">6</span><b>Good Day</b><div class="line">아이유의 좋은 날 · 미소천사 아이유</div><p>開頭就喊「IU 的好日子」，三段高音前全場屏息。</p><span class="more">2010 年《Real》主打，Gaon 五連冠，被 Billboard 列為 2010 年代最偉大 K-pop 歌曲第一名。應援句還有「Real 대박 아이유」，是老 Uaena 的必修課。</span></a>
 </div>
 <div class="cheerpage" role="group" aria-label="應援 TOP 10 第 7 到 9 名">
-<a class="chant fx fx12" href="#sync-trainer" data-sync-song="blueming" style="--poster:url('assets/82e180830a475b14.jpg');--pos:50% 38%" aria-label="同步練習〈Blueming〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">7</span><b>Blueming</b><div class="line">지은이 아이유의 블루밍</div><p>一開頭就喊「知恩啊，IU 的 Blueming」，副歌跟著 bloom。</p><span class="more">2019 年《Love Poem》主打，IU 首次親自拍應援教學就是這首（下方官方教學區）。關鍵字還有 insomnia nia nia、엄지손가락으로 장미꽃을 피워。</span><span class="chantcredit">背景圖出處：YouTube 影片縮圖，點卡片到下方同步練習</span></a>
-<a class="chant fx fx13" href="#sync-trainer" data-sync-song="lilac" style="--poster:url('assets/2db33d912c03cbb5.jpg');--pos:62% 32%" aria-label="同步練習〈LILAC〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">8</span><b>LILAC</b><div class="line">안녕 라일락 우리예 라일락 · 아.이.유</div><p>開頭喊「再見了紫丁香，我們的紫丁香」，間奏喊 아.이.유。</p><span class="more">2021 年向二十代告別的主打。官方應援教學在下方；喊到「소중해（珍貴）」「라일락」的地方最催淚。</span><span class="chantcredit">背景圖出處：YouTube 影片縮圖，點卡片到下方同步練習</span></a>
-<a class="chant fx fx14" href="#sync-trainer" data-sync-song="shopper" style="--poster:url('assets/19727ad09032c844.jpg');--pos:28% 36%" aria-label="同步練習〈Shopper〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">9</span><b>Shopper</b><div class="line">아직도 난 · 아이유 쇼퍼</div><p>黃色部分跟著旋律唱，藍色部分只喊應援詞。</p><span class="more">2024 年《The Winning》收錄曲，唐唯驚喜出演 MV。官方 Fanchants Guide 把跟唱和喊詞用顏色分好，照著練最快。</span><span class="chantcredit">背景圖出處：YouTube 影片縮圖，點卡片到下方同步練習</span></a>
+<a class="chant fx fx12" href="#sync-trainer" data-sync-song="blueming" style="--poster:url('assets/82e180830a475b14.jpg');--pos:50% 38%" aria-label="同步練習〈Blueming〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">7</span><b>Blueming</b><div class="line">지은이 아이유의 블루밍</div><p>一開頭就喊「知恩啊，IU 的 Blueming」，副歌跟著 bloom。</p><span class="more">2019 年《Love Poem》主打，IU 首次親自拍應援教學就是這首（下方官方教學區）。關鍵字還有 insomnia nia nia、엄지손가락으로 장미꽃을 피워。</span></a>
+<a class="chant fx fx13" href="#sync-trainer" data-sync-song="lilac" style="--poster:url('assets/2db33d912c03cbb5.jpg');--pos:62% 32%" aria-label="同步練習〈LILAC〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">8</span><b>LILAC</b><div class="line">안녕 라일락 우리예 라일락 · 아.이.유</div><p>開頭喊「再見了紫丁香，我們的紫丁香」，間奏喊 아.이.유。</p><span class="more">2021 年向二十代告別的主打。官方應援教學在下方；喊到「소중해（珍貴）」「라일락」的地方最催淚。</span></a>
+<a class="chant fx fx14" href="#sync-trainer" data-sync-song="shopper" style="--poster:url('assets/19727ad09032c844.jpg');--pos:28% 36%" aria-label="同步練習〈Shopper〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">9</span><b>Shopper</b><div class="line">아직도 난 · 아이유 쇼퍼</div><p>黃色部分跟著旋律唱，藍色部分只喊應援詞。</p><span class="more">2024 年《The Winning》收錄曲，唐唯驚喜出演 MV。官方 Fanchants Guide 把跟唱和喊詞用顏色分好，照著練最快。</span></a>
 </div>
 <div class="cheerpage solo" role="group" aria-label="應援 TOP 10 第 10 名">
-<a class="chant fx fx15" href="#sync-trainer" data-sync-song="istanu" style="--poster:url('assets/aa78dc12e3bc1426.jpg');--pos:50% 36%" aria-label="同步練習〈I stan U 成為觀眾〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">10</span><b>I stan U 成為觀眾</b><div class="line">아! 이! 유!</div><p>寫給 Uaena 的歌，結尾全場一起喊 아! 이! 유!。</p><span class="more">2024 年 HEREH 首爾場的感動曲，IU 說要成為 Uaena 的觀眾。官方教學和練習預覽都在下方，一共兩支。</span><span class="chantcredit">背景圖出處：YouTube 影片縮圖，點卡片到下方同步練習</span></a>
+<a class="chant fx fx15" href="#sync-trainer" data-sync-song="istanu" style="--poster:url('assets/aa78dc12e3bc1426.jpg');--pos:50% 36%" aria-label="同步練習〈I stan U 成為觀眾〉，跳到下方同步應援練習器並自動播放"><span class="cheernum" aria-hidden="true">10</span><b>I stan U 成為觀眾</b><div class="line">아! 이! 유!</div><p>寫給 Uaena 的歌，結尾全場一起喊 아! 이! 유!。</p><span class="more">2024 年 HEREH 首爾場的感動曲，IU 說要成為 Uaena 的觀眾。官方教學和練習預覽都在下方，一共兩支。</span></a>
 </div>
 </div>
 </div>
@@ -1361,12 +1395,12 @@ form.note.shake{animation:noteshake .5s ease}
 <button type="button" class="cheerpause" id="cheerpause" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.4" y="5" width="3.9" height="14" rx="1.3"/><rect x="13.7" y="5" width="3.9" height="14" rx="1.3"/></svg>暫停自動翻頁</button>
 </div>
 <h3 class="cheersub" id="sync-trainer">應援歌清單＋同步應援練習器 · 19 首全部同步</h3>
-<p class="sub">Spotify 模式：左邊是應援歌清單（封面＋歌名＋應援句，官方應援法 17 首加 Celebrity、Love Poem 兩首副歌跟唱），點任一首直接播放，底部播放列隨時可播放／暫停、上一首／下一首、拉進度；點底部歌名（或「練習舞台」）進主區舞台——左影片、右同步歌詞，逐句高亮、目前句永遠滾到歌詞框最上方，韓文、空耳、中文三行可分別開關，點任一句可跳到該位置。<b style="color:var(--glow)">金色「喊」</b>是獨立應援事件（不綁歌詞行，時間可與歌詞重疊），插在歌詞之間、到時置頂高亮，要大聲喊出來；金色「跟唱」是跟著旋律唱的段落。19 首應援段落已逐首對照官方 Fanchants Guide／官方粉絲咖啡應援法整理核對，出處標在舞台下方。有官方應援教學影片的 4 首（Blueming、LILAC、Shopper、I stan U）舞台上方有「原本模式／應援影片模式」切換，應援影片模式播官方 Fanchants Guide 教學影片、同步歌詞與金色應援照常對齊（切換時保留目前進度，教學開頭講解跳過至歌曲開始處）；沒有官方教學的歌不顯示切換、標示「無官方應援教學影片」。節拍點會跟著拍子閃爍，下一句應援快到時會倒數 3、2、1 提醒；速度太快就切 0.5／0.75 倍速慢慢練，歌詞同步會跟著倍速走，時間差一點點可用 ±0.5 秒微調。空耳以連音唸法盡量貼近韓文發音，僅供跟喊參考。</p>
+<p class="sub">點任一首直接播放，點底部歌名進練習舞台（左影片、右同步歌詞，韓文／空耳／中文三行對照）。<b style="color:var(--glow)">金色「喊」</b>到時大聲喊出來，「跟唱」跟著旋律唱。有官方教學的 4 首（Blueming、LILAC、Shopper、I stan U）可切換「MV 模式／應援影片模式」；速度太快就切 0.5／0.75 倍速慢慢練。應援段落依官方 Fanchants Guide 與粉絲咖啡應援法核對，出處標在舞台下方。</p>
 <div class="chsp-app" id="chspapp" data-view="list">
 <div class="chsp-body">
 <aside class="chsp-side" aria-label="應援歌清單">
 <div class="chsp-sidehead"><h4><span class="sp-libico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span>應援歌清單</h4>
-<p>19 首 · 官方應援法 17 首＋副歌跟唱 2 首<br>點歌直接播放，點底部歌名進練習舞台</p></div>
+<p>官方應援法 17 首＋副歌跟唱 2 首</p></div>
 <div class="chsp-list" id="syncsongs" role="group" aria-label="選擇應援練習歌曲，點歌直接播放"></div>
 </aside>
 <div class="chsp-stage" id="chspstage" aria-label="同步應援練習舞台">
@@ -1377,8 +1411,8 @@ form.note.shake{animation:noteshake .5s ease}
 </div>
 <div class="chsp-mode" id="chspmode">
 <span class="syncseglabel">影片模式</span>
-<span class="syncseg" id="chspmodeseg" role="group" aria-label="影片模式切換：原本模式或應援影片模式">
-<button type="button" data-mode="orig" class="on" aria-pressed="true">原本模式</button><button type="button" data-mode="guide" aria-pressed="false">應援影片模式</button>
+<span class="syncseg" id="chspmodeseg" role="group" aria-label="影片模式切換：MV 模式或應援影片模式">
+<button type="button" data-mode="orig" class="on" aria-pressed="true">MV 模式</button><button type="button" data-mode="guide" aria-pressed="false">應援影片模式</button>
 </span>
 <span class="chsp-modenote" id="chspmodenote">官方 Fanchants Guide 教學影片，同步歌詞照常</span>
 </div>
@@ -1414,7 +1448,7 @@ form.note.shake{animation:noteshake .5s ease}
 </div>
 </div>
 <div class="chsp-bar" id="chspbar" aria-label="應援練習播放列">
-<button type="button" class="chsp-barleft" id="chspbarleft" aria-label="點歌名進練習舞台，看影片與同步歌詞"><img id="chspbarcover" src="assets/0ee8cb44fad59b47.jpg" alt=""><span style="min-width:0"><span class="chsp-bartitle" id="chspbartitle">I stan U 成為觀眾</span><span class="chsp-barmeta" id="chspbarmeta">IU · 官方應援法 · 點歌名進舞台</span></span></button>
+<button type="button" class="chsp-barleft" id="chspbarleft" aria-label="點歌名進練習舞台，看影片與同步歌詞"><img id="chspbarcover" src="https://i.ytimg.com/vi/O-1FpjPP6_c/hqdefault.jpg" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/O-1FpjPP6_c/mqdefault.jpg'"><span style="min-width:0"><span class="chsp-bartitle" id="chspbartitle">I stan U 成為觀眾</span><span class="chsp-barmeta" id="chspbarmeta">IU · 官方應援法 · 點歌名進舞台</span></span></button>
 <div class="chsp-barcenter">
 <div class="chsp-barbtns">
 <button type="button" id="chspprev" aria-label="上一首應援歌"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM20 6.9v10.2c0 .83-.9 1.34-1.6.91L9.6 12.9a1.06 1.06 0 0 1 0-1.8l8.8-5.11c.7-.43 1.6.08 1.6.91Z"/></svg></button>
@@ -1423,7 +1457,7 @@ form.note.shake{animation:noteshake .5s ease}
 </div>
 <div class="chsp-progress"><span id="chspcur">0:00</span><input type="range" id="chspseek" min="0" max="210" step="1" value="0" aria-label="應援練習播放進度"><span id="chspdur">3:30</span></div>
 </div>
-<div class="chsp-barright"><span class="chsp-barstatus" id="chspbarstatus">19 首應援歌，播完自動接下一首</span><button type="button" class="chsp-stagebtn" id="chspstagebtn">練習舞台</button></div>
+<div class="chsp-barright"><span class="chsp-barstatus" id="chspbarstatus"></span><button type="button" class="chsp-stagebtn" id="chspstagebtn">練習舞台</button></div>
 </div>
 </div>
 <h3 class="cheersub">IU 官方應援教學</h3>
@@ -1435,7 +1469,7 @@ form.note.shake{animation:noteshake .5s ease}
 <p class="sub" style="margin-top:16px">想練更多：<a href="http://www.youtube.com/playlist?list=PLXn6HNEn0xis" target="_blank" rel="noopener">粉絲整理的 IU 應援影片清單 ↗</a> · <a href="https://fanchants.iutsc.com/" target="_blank" rel="noopener">IU Fanchants 應援詞網站（逐句時間軸）↗</a></p>
 </section>
 
-<section id="songs"><h2>點歌來聽，每首直接播放</h2><p class="sub">128 首已照專輯出版日期由舊到新歸類排好（單曲、OST、合作曲也照發行日插進時間軸），歌名統一英文並附韓文原名（沒有正式英文名的顯示韓文），呈現方式像 Spotify：左邊是專輯／歌單欄，右邊主區是歌曲列表（封面、歌名、專輯、時長），點左邊專輯就換該專輯的歌，點歌就切到播放舞台（左影片右同步歌詞，按「返回選歌」回歌單、音樂不中斷）；底部播放列隨時可播放／暫停、上一首／下一首、拉進度與開關隨機播放，也可以按「隨機播放」讓 128 首隨機排隊、播完自動接下一首。搜尋可用英文、韓文或中文名。每首播放時會自動跳過 MV 前奏與劇情、直接從開始唱歌的地方播（128 首逐首設定開唱秒數，隨機與專輯連播的每一首也一樣）。同步歌詞跟應援練習器一樣與影片同框（電腦左影片右歌詞、手機歌詞緊貼影片正下方），逐句高亮、目前句永遠滾到歌詞框最上方，韓文、空耳、中文三行可分別開關，點任一句可跳到該位置，時間差一點點可用微調按鈕校正。少數 OST 與合作曲沒有官方上傳版本，不在清單裡。</p>
+<section id="songs"><h2>點歌來聽，每首直接播放</h2><p class="sub">128 首照發行日排好，左邊選專輯、右邊點歌就播，並自動跳過前奏從開唱處開始。點底部歌名看影片＋同步歌詞；搜尋可用英文、韓文或中文名。少數 OST 與合作曲沒有官方上傳版本，不在清單裡。</p>
 <div class="songwrap sp-app">
 <div class="songpicker sp-picker" id="songpicker">
 <aside class="sp-side" aria-label="專輯與歌單">
@@ -1492,7 +1526,7 @@ form.note.shake{animation:noteshake .5s ease}
 </div>
 </div></section>
 <section id="photos">
-<h2>美照滑起來</h2><p class="sub">上方照片牆會自己滑動，滑鼠移上去（手機按住）就會停下來，點照片放大看；下方先是十二張跨越 2012–2024 年的舞台照，從麗水世博到世界巡演；再往下是從社群與媒體蒐集的十張近照與自拍，點開都能左右切換。</p>
+<h2>美照滑起來</h2><p class="sub">十二張 2012–2024 年的舞台照，從麗水世博到世界巡演；再往下是十張近照與自拍。點照片放大看。</p>
 <div class="slidewall" id="slidewall" aria-label="IU 照片自動滑動牆，滑鼠移上去暫停，點照片放大"><div class="slidetrack" style="animation-duration:68s"><figure class="slidecard" tabindex="0" role="button" data-photo="0" aria-label="放大照片：2012 麗水世博會"><img src="assets/cb5515479b2c91ca.jpg" alt="IU 2012 年麗水世博 Pop Festival 紅色洋裝演唱" loading="lazy"><figcaption>2012 麗水世博會<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：livingocean，CC BY 2.0 KR（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="1" aria-label="放大照片：2015 CHAT-SHIRE 釜山演唱會"><img src="assets/686e59a01269451f.jpg" alt="IU 2015 年 CHAT-SHIRE 釜山演唱會" loading="lazy"><figcaption>2015 CHAT-SHIRE 釜山演唱會<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：CC BY（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="2" aria-label="放大照片：2016 Sudden Attack 決賽"><img src="assets/df5529cf36a33879.jpg" alt="IU 2016 年 Sudden Attack 決賽" loading="lazy"><figcaption>2016 Sudden Attack 決賽<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：Gom Taeng-yoo，CC BY（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="3" aria-label="放大照片：2016《月之戀人》記者會"><img src="assets/7ab3ad31634aba49.jpg" alt="IU 2016 年月之戀人步步驚心麗記者會揮手" loading="lazy"><figcaption>2016《月之戀人》記者會<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：Yoon Min-hoo，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="4" aria-label="放大照片：2017 MelOn 頒獎典禮"><img src="assets/4c9e04f272bad814.jpg" alt="IU 2017 年 MelOn Music Awards 白色禮服" loading="lazy"><figcaption>2017 MelOn 頒獎典禮<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：Yoon Min-hoo，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="5" aria-label="放大照片：2019 Love Poem 首爾演唱會"><img src="assets/11a83ce680ffa504.jpg" alt="IU 2019 年 Love Poem 首爾演唱會藍髮舉起麥克風" loading="lazy"><figcaption>2019 Love Poem 首爾演唱會<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：월아조운，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="6" aria-label="放大照片：2019《德魯納酒店》張滿月"><img src="assets/9eab5433a7be4b48.jpg" alt="IU 2019 年德魯納酒店 talk session 黃色外套比 V" loading="lazy"><figcaption>2019《德魯納酒店》張滿月<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：월아조운，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="7" aria-label="放大照片：2020 電台節目揮手"><img src="assets/b926f53f275581e9.jpg" alt="IU 2020 年電台節目볼륨을 높여요揮手" loading="lazy"><figcaption>2020 電台節目揮手<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：월아조운，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="8" aria-label="放大照片：2021 MMA 手持獎盃"><img src="assets/1e04ac24489c3c0f.jpg" alt="IU 2021 年 MMA 頒獎典禮手持獎盃致詞" loading="lazy"><figcaption>2021 MMA 手持獎盃<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：월아조운，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="9" aria-label="放大照片：2022 Golden Hour 體育場"><img src="assets/1eb39da9098356a4.jpg" alt="IU 2022 年 Golden Hour 演唱會粉色禮服近照" loading="lazy"><figcaption>2022 Golden Hour 體育場<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：MCJOUN，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="10" aria-label="放大照片：2023 我們的第一場粉絲演唱會"><img src="assets/f4afa2f27f499ec5.jpg" alt="IU 2023 年粉絲演唱會藍色麥克風演唱" loading="lazy"><figcaption>2023 我們的第一場粉絲演唱會<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：월아조운，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="11" aria-label="放大照片：2024 HEREH 世界巡演"><img src="assets/76faddbeeacacaaa.jpg" alt="IU 2024 年 HEREH 奧克蘭演唱會" loading="lazy"><figcaption>2024 HEREH 世界巡演<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：David Lee，CC BY 2.0（據轉載標示）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="13" aria-label="放大照片：2025 青龍系列大獎紅毯"><img src="assets/bbcde508624f2940.jpg" alt="IU 2025 年青龍系列大獎紅毯，白色禮服揮手" loading="lazy"><figcaption>2025 青龍系列大獎紅毯<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：青龍系列大獎紅毯照片，蒐集自公開社群與媒體，版權歸原攝影者／主辦單位</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="15" aria-label="放大照片：白襯衫夜景畫報"><img src="assets/720874b2064da8fc.jpg" alt="IU 白襯衫夜景畫報" loading="lazy"><figcaption>白襯衫夜景畫報<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：매일경제（每日經濟）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="16" aria-label="放大照片：《大君夫人》校服劇照"><img src="assets/31e906e1155d36a6.jpg" alt="IU《21世紀大君夫人》校服劇照" loading="lazy"><figcaption>《大君夫人》校服劇照<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：매일경제（每日經濟）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="19" aria-label="放大照片：2026 新專輯時期近照"><img src="assets/95453819417d61da.jpg" alt="IU 2026 年新專輯時期素顏近照" loading="lazy"><figcaption>2026 新專輯時期近照<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：뉴시스（Newsis）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="20" aria-label="放大照片：藍色亮片自拍"><img src="assets/e2c0f8e68b9e5747.jpg" alt="IU 藍色亮片上衣自拍" loading="lazy"><figcaption>藍色亮片自拍<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：Instagram @dlwlrma</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="21" aria-label="放大照片：黑色禮服自拍"><img src="assets/00f61023faffec78.jpg" alt="IU 黑色禮服與雕像自拍" loading="lazy"><figcaption>黑色禮服自拍<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：ELLE</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="0" aria-label="放大照片：2012 麗水世博會"><img src="assets/cb5515479b2c91ca.jpg" alt="IU 2012 年麗水世博 Pop Festival 紅色洋裝演唱" loading="lazy"><figcaption>2012 麗水世博會<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：livingocean，CC BY 2.0 KR（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="1" aria-label="放大照片：2015 CHAT-SHIRE 釜山演唱會"><img src="assets/686e59a01269451f.jpg" alt="IU 2015 年 CHAT-SHIRE 釜山演唱會" loading="lazy"><figcaption>2015 CHAT-SHIRE 釜山演唱會<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：CC BY（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="2" aria-label="放大照片：2016 Sudden Attack 決賽"><img src="assets/df5529cf36a33879.jpg" alt="IU 2016 年 Sudden Attack 決賽" loading="lazy"><figcaption>2016 Sudden Attack 決賽<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：Gom Taeng-yoo，CC BY（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="3" aria-label="放大照片：2016《月之戀人》記者會"><img src="assets/7ab3ad31634aba49.jpg" alt="IU 2016 年月之戀人步步驚心麗記者會揮手" loading="lazy"><figcaption>2016《月之戀人》記者會<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：Yoon Min-hoo，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="4" aria-label="放大照片：2017 MelOn 頒獎典禮"><img src="assets/4c9e04f272bad814.jpg" alt="IU 2017 年 MelOn Music Awards 白色禮服" loading="lazy"><figcaption>2017 MelOn 頒獎典禮<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：Yoon Min-hoo，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="5" aria-label="放大照片：2019 Love Poem 首爾演唱會"><img src="assets/11a83ce680ffa504.jpg" alt="IU 2019 年 Love Poem 首爾演唱會藍髮舉起麥克風" loading="lazy"><figcaption>2019 Love Poem 首爾演唱會<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：월아조운，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="6" aria-label="放大照片：2019《德魯納酒店》張滿月"><img src="assets/9eab5433a7be4b48.jpg" alt="IU 2019 年德魯納酒店 talk session 黃色外套比 V" loading="lazy"><figcaption>2019《德魯納酒店》張滿月<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：월아조운，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="7" aria-label="放大照片：2020 電台節目揮手"><img src="assets/b926f53f275581e9.jpg" alt="IU 2020 年電台節目볼륨을 높여요揮手" loading="lazy"><figcaption>2020 電台節目揮手<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：월아조운，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="8" aria-label="放大照片：2021 MMA 手持獎盃"><img src="assets/1e04ac24489c3c0f.jpg" alt="IU 2021 年 MMA 頒獎典禮手持獎盃致詞" loading="lazy"><figcaption>2021 MMA 手持獎盃<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：월아조운，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="9" aria-label="放大照片：2022 Golden Hour 體育場"><img src="assets/1eb39da9098356a4.jpg" alt="IU 2022 年 Golden Hour 演唱會粉色禮服近照" loading="lazy"><figcaption>2022 Golden Hour 體育場<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：MCJOUN，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="10" aria-label="放大照片：2023 我們的第一場粉絲演唱會"><img src="assets/f4afa2f27f499ec5.jpg" alt="IU 2023 年粉絲演唱會藍色麥克風演唱" loading="lazy"><figcaption>2023 我們的第一場粉絲演唱會<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：월아조운，CC BY 4.0（Wikimedia Commons）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="11" aria-label="放大照片：2024 HEREH 世界巡演"><img src="assets/76faddbeeacacaaa.jpg" alt="IU 2024 年 HEREH 奧克蘭演唱會" loading="lazy"><figcaption>2024 HEREH 世界巡演<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：David Lee，CC BY 2.0（據轉載標示）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="13" aria-label="放大照片：2025 青龍系列大獎紅毯"><img src="assets/bbcde508624f2940.jpg" alt="IU 2025 年青龍系列大獎紅毯，白色禮服揮手" loading="lazy"><figcaption>2025 青龍系列大獎紅毯<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：青龍系列大獎紅毯照片，蒐集自公開社群與媒體，版權歸原攝影者／主辦單位</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="15" aria-label="放大照片：白襯衫夜景畫報"><img src="assets/720874b2064da8fc.jpg" alt="IU 白襯衫夜景畫報" loading="lazy"><figcaption>白襯衫夜景畫報<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：매일경제（每日經濟）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="16" aria-label="放大照片：《大君夫人》校服劇照"><img src="assets/31e906e1155d36a6.jpg" alt="IU《21世紀大君夫人》校服劇照" loading="lazy"><figcaption>《大君夫人》校服劇照<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：매일경제（每日經濟）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="19" aria-label="放大照片：2026 新專輯時期近照"><img src="assets/95453819417d61da.jpg" alt="IU 2026 年新專輯時期素顏近照" loading="lazy"><figcaption>2026 新專輯時期近照<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：뉴시스（Newsis）</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="20" aria-label="放大照片：藍色亮片自拍"><img src="assets/e2c0f8e68b9e5747.jpg" alt="IU 藍色亮片上衣自拍" loading="lazy"><figcaption>藍色亮片自拍<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：Instagram @dlwlrma</span></figcaption></figure><figure class="slidecard" tabindex="0" role="button" data-photo="21" aria-label="放大照片：黑色禮服自拍"><img src="assets/00f61023faffec78.jpg" alt="IU 黑色禮服與雕像自拍" loading="lazy"><figcaption>黑色禮服自拍<br><span style="font-size:11.5px;font-weight:400;opacity:.85">出處：ELLE</span></figcaption></figure></div></div>
 
 <div class="photos">
@@ -1510,7 +1544,7 @@ form.note.shake{animation:noteshake .5s ease}
 <figure tabindex="0" role="button" aria-label="放大照片：2024 年 HEREH 奧克蘭演唱會"><img src="assets/76faddbeeacacaaa.jpg" alt="IU 2024 年 HEREH 奧克蘭演唱會" loading="lazy"><figcaption>2024 HEREH 奧克蘭 · David Lee，CC BY 2.0（據轉載標示）</figcaption></figure>
 </div>
 <h3 class="cheersub">社群蒐集美照：近照與自拍</h3>
-<p class="sub">知恩的照片在 Threads 上常由 Uaena 轉發分享；這十張是從公開社群與媒體蒐集的原圖版本：紅毯、畫報、劇照與她自己分享的自拍，點開一樣可以左右切換。想看 Threads 上的即時分享，可以點下方貼文。</p>
+<p class="sub">紅毯、畫報、劇照與她自己分享的自拍，點開可左右切換。</p>
 <div class="photos"><figure tabindex="0" role="button" aria-label="放大照片：EDAM 官方照片 · EDAM Entertainment"><img src="assets/9297dc698d1880f2.jpg" alt="IU 托著下巴望向鏡頭，右上角有 EDAM Entertainment 標誌" loading="lazy"><figcaption>EDAM 官方照片 · EDAM Entertainment</figcaption></figure><figure tabindex="0" role="button" aria-label="放大照片：2025 青龍系列大獎紅毯"><img src="assets/bbcde508624f2940.jpg" alt="IU 2025 年青龍系列大獎紅毯，白色禮服揮手" loading="lazy"><figcaption>2025 青龍系列大獎紅毯 · 青龍系列大獎紅毯照片，蒐集自公開社群與媒體，版權歸原攝影者／主辦單位</figcaption></figure><figure tabindex="0" role="button" aria-label="放大照片：2014 Melon 音樂獎手持獎盃 · Wikimedia Commons"><img src="assets/ff81ab110f96fa3d.jpg" alt="IU 2014 年 Melon Music Awards 手持獎盃" loading="lazy"><figcaption>2014 Melon 音樂獎手持獎盃 · Wikimedia Commons</figcaption></figure><figure tabindex="0" role="button" aria-label="放大照片：白襯衫夜景畫報 · 매일경제"><img src="assets/720874b2064da8fc.jpg" alt="IU 白襯衫夜景畫報" loading="lazy"><figcaption>白襯衫夜景畫報 · 매일경제</figcaption></figure><figure tabindex="0" role="button" aria-label="放大照片：《21世紀大君夫人》校服劇照 · 매일경제"><img src="assets/31e906e1155d36a6.jpg" alt="IU《21世紀大君夫人》校服劇照，站在石階前" loading="lazy"><figcaption>《21世紀大君夫人》校服劇照 · 매일경제</figcaption></figure><figure tabindex="0" role="button" aria-label="放大照片：紅髮自拍，2024 年為粉絲預付餐點時 · 조이뉴스24"><img src="assets/a7ac7e8f4cb5c5f7.jpg" alt="IU 紅髮淺藍上衣自拍近照" loading="lazy"><figcaption>紅髮自拍，2024 年為粉絲預付餐點時 · 조이뉴스24</figcaption></figure><figure tabindex="0" role="button" aria-label="放大照片：ELLE 畫報，黑色禮服 · 매일경제"><img src="assets/a017bf3e3cf3a2ff.jpg" alt="IU 黑色禮服 ELLE 畫報" loading="lazy"><figcaption>ELLE 畫報，黑色禮服 · 매일경제</figcaption></figure><figure tabindex="0" role="button" aria-label="放大照片：2026《Unknown Person》時期近照 · 뉴시스"><img src="assets/95453819417d61da.jpg" alt="IU 2026 年新專輯時期素顏近照" loading="lazy"><figcaption>2026《Unknown Person》時期近照 · 뉴시스</figcaption></figure><figure tabindex="0" role="button" aria-label="放大照片：藍色亮片自拍 · @dlwlrma"><img src="assets/e2c0f8e68b9e5747.jpg" alt="IU 藍色亮片上衣自拍" loading="lazy"><figcaption>藍色亮片自拍 · @dlwlrma</figcaption></figure><figure tabindex="0" role="button" aria-label="放大照片：黑色禮服與雕像自拍 · ELLE"><img src="assets/00f61023faffec78.jpg" alt="IU 黑色禮服與白色雕像自拍" loading="lazy"><figcaption>黑色禮服與雕像自拍 · ELLE</figcaption></figure></div>
 <div class="links" style="margin-top:16px"><a href="https://www.threads.com/@cting.xu/post/Dgyey0WE8x9" target="_blank" rel="noopener">Threads：Uaena 分享知恩帳號頁面 ↗</a><a href="https://www.threads.com/@chaena.u/post/DgxdWHXk8r2" target="_blank" rel="noopener">Threads：把知恩加進摯友名單 ↗</a><a href="https://www.threads.com/@prefer_choi__/post/Dg-I6UyFOvh" target="_blank" rel="noopener">Threads：UAENA 9 期會員禮開箱 ↗</a></div>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片放大檢視">
@@ -1837,11 +1871,11 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 </section>
 
 <section id="news">
-<h2>知恩快訊 Top 10</h2><p class="sub">共 10 則，截至 2026-12-17。每頁 3 則、每 5 秒自動翻到下一頁，第 10 名單獨一頁；也可以點左右箭頭或下方頁碼手動翻頁。點任一則會跳出寬版小視窗慢慢看（右上角 ✕ 關閉），看的時候自動翻頁會先暫停；每則附上新聞來源連結，點下去直接跳轉閱讀原文；標「站內」的是跳到本站對應專區。售票資訊變動快，購票前請再核對官方公告。</p>
+<h2>知恩快訊 Top 10</h2><p class="sub">共 10 則，截至 2026-12-17。點任一則看詳細，每則附新聞來源連結。售票資訊變動快，購票前請再核對官方公告。</p>
 <div class="newsjump" aria-label="最新消息快速跳轉">
 <a href="#news-1">1 〈B-movie〉預告</a><a href="#news-2">2 第六張專輯</a><a href="#news-3">3 巡演名稱</a><a href="#news-4">4 Melon 年終數據</a><a href="#news-5">5 IG 清空直播</a><a href="#news-6">6 高雄售票</a><a href="#news-7">7 台北大巨蛋</a><a href="#news-8">8 東京巨蛋紀錄</a><a href="#news-9">9 先行雙主打</a><a href="#news-10">10 《大君夫人》近況</a>
 </div>
-<div class="newshead"><span class="top10badge">TOP 10</span><span class="newshint">每 5 秒自動翻頁 · 每頁 3 則 · 第 10 名單獨一頁 · 點卡片開小視窗看詳細</span><span class="newsarrows"><button type="button" class="newsarrow" data-dir="-1" aria-label="最新消息上一頁"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5.5-6 6.5 6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="newsarrow" data-dir="1" aria-label="最新消息下一頁"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5.5 6 6.5-6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
+<div class="newshead"><span class="top10badge">TOP 10</span><span class="newsarrows"><button type="button" class="newsarrow" data-dir="-1" aria-label="最新消息上一頁"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5.5-6 6.5 6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="newsarrow" data-dir="1" aria-label="最新消息下一頁"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5.5 6 6.5-6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
 <div class="newsgrid" id="newsrail" aria-label="最新消息 Top 10，每頁 3 則、每 5 秒自動翻頁，第 10 名單獨一頁">
 <div class="newstrack" id="newstrack">
 <div class="newspage" role="group" aria-label="第 1 到 3 名">
@@ -1966,7 +2000,7 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 
 <section id="weekly">
 <div class="weekhead"><h2>每週更新：社群精選</h2><span class="weekbadge">本週 12/11–12/17</span></div>
-<p class="sub">每週從 Threads、Instagram、Facebook 蒐集知恩的文章、圖片與影片，逐張標明出處與日期，點連結看原文。本期更新於 2026-12-17，下次每週一更新。官方帳號與粉絲帳號分開標示，追蹤前請認明。卡片等高排列並自動滑動，滑鼠移上或觸摸即可暫停，也可左右滑；點「展開看完整」跳出視窗看全文與出處。</p>
+<p class="sub">本期更新於 2026-12-17，下次每週一更新。官方與粉絲帳號分開標示，逐張標明出處與日期。</p>
 <div class="weekfilters" role="group" aria-label="每週更新篩選">
 <button type="button" class="on" data-weekfilter="all" aria-pressed="true">全部</button>
 <button type="button" data-weekfilter="ig" aria-pressed="false">Instagram</button>
@@ -2048,7 +2082,7 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 
 <section id="wall">
 <h2>寫給知恩：便利貼留言牆</h2>
-<p class="sub">在便利貼上寫下暱稱和想說的話，按「貼上」送出。AI 約每小時巡邏讀一次留言（回覆會有延遲，不會立刻出現），以 IU 知恩的風格把回覆寫回同一張便利貼的下半部，留言和回復貼在一起。本站便利貼的回覆都是 AI 生成內容，不是 IU 本人回覆。每張便利貼底下都墊著一張 IU 桌布照，人物置中透出來——底圖池蒐集了 50 張，每張便利貼隨機抽到不同張，重新整理也會換。牆上的便利貼都是固定大小，點任一張就能放大看完整留言、AI 回覆與韓文語音；置頂的歡迎便利貼直接完整顯示。</p>
+<p class="sub">寫下暱稱和想說的話，按「貼上」送出。AI 約每小時讀一次留言，把回覆寫回同一張便利貼（回覆會有延遲）。本站便利貼的回覆都是 AI 生成內容，不是 IU 本人回覆。</p>
 <div class="board">
 <div class="wallgrid">
 <form class="note yellow" id="noteform" novalidate>
@@ -2226,8 +2260,8 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <h2>非官方粉絲應援站聲明</h2>
 <p>本站為粉絲自製的<b>非官方應援站</b>，與 <b>IU（李知恩）本人、EDAM Entertainment</b> 及任何相關單位<b>無關</b>，亦未經官方授權或背書；本站為<b>非營利</b>性質，僅供粉絲交流應援。</p>
 <p>本站所載圖片、影片、音樂與文字之版權均歸<b>原作者及各權利人</b>所有，本站僅引用分享並於各處標示出處；若出處標示有誤，歡迎來信告知更正。</p>
-<p>圖片與影片出處一覽（2026-12-17 全站審查補標）：</p>
-<ul class="srclist">
+<p class="srcrow"><span>圖片與影片出處一覽</span><button type="button" class="srcmore" id="srcmore" aria-expanded="false" aria-controls="srclist">查看更多…</button></p>
+<ul class="srclist" id="srclist" hidden>
 <li>首頁影片與站內影片／歌曲：YouTube 官方內嵌播放（이지금 [IU Official] 等官方頻道，1theK、SBS Catch、粉絲應援影片於各卡片註明），縮圖為 YouTube 官方縮圖。</li>
 <li>舞台照片（麗水世博、CHAT-SHIRE、Sudden Attack、月之戀人、MelOn、Love Poem、德魯納酒店、電台、MMA、Golden Hour、粉絲演唱會、HEREH）：Wikimedia Commons 攝影者 livingocean、Gom Taeng-yoo、Yoon Min-hoo、월아조운、MCJOUN、David Lee 等，授權 CC BY／CC BY 2.0／CC BY 4.0，逐張標於照片下方。</li>
 <li>社群蒐集美照：EDAM Entertainment、매일경제（每日經濟）、조이뉴스24、뉴시스、ELLE、Instagram @dlwlrma 等，逐張標於照片下方。</li>
@@ -2236,13 +2270,13 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <li>每週更新社群精選：Threads／Instagram／Facebook 原貼文，逐則標明帳號、日期與原文連結。</li>
 <li>同步應援練習器歌詞與應援段落：參考官方 Fanchants Guide、IU Fanchants 應援詞網站（fanchants.iutsc.com）與公開同步歌詞時間軸；中文翻譯為 AI 翻譯、空耳為連音近似唸法，僅供粉絲練習，歌詞版權歸原作者與權利人。點歌區開唱秒數以公開同步歌詞第一句時間為主、MV 版合理估計。</li>
 <li>巡演地圖：© OpenStreetMap contributors；官方頻道縮圖為各官方帳號公開頭像／縮圖；選單 GIF 與便利貼底圖桌布為粉絲蒐集，版權歸原作者；知恩動態圖、便利貼 AI 回覆與韓文語音為 AI 生成。</li>
+<li>資料來源（2026-12-17 讀取）：<a href="https://en.wikipedia.org/wiki/IU_(entertainer)" target="_blank" rel="noopener">Wikipedia IU</a>、<a href="https://en.wikipedia.org/wiki/IU_discography" target="_blank" rel="noopener">唱片目錄</a>、<a href="https://www.koreatimes.co.kr/entertainment/k-pop/20261124/iu-to-become-1st-korean-female-soloist-to-headline-tokyo-dome" target="_blank" rel="noopener">Korea Times 巡演報導</a>、<a href="https://www.edam-ent.com" target="_blank" rel="noopener">EDAM</a>。專輯正式名稱待 EDAM 曲目表最終確認。</li>
+<li>「dlwlrma」是韓文鍵盤打「이지금（知金）」的結果，也雙關「此時此刻」。</li>
 </ul>
 <p>便利貼牆上的 <b>AI 回覆與韓文語音均為 AI 生成</b>，並非 IU 本人的發言或錄音，也不代表 IU 本人或 EDAM 的立場。</p>
 <p>權利人如認為本站內容侵害您的權益、需要下架或更正，請聯絡 <a href="mailto:muse-littleliming@muse.ai?subject=%E5%85%A7%E5%AE%B9%E4%B8%8B%E6%9E%B6%EF%BC%8F%E6%9B%B4%E6%AD%A3%E8%AB%8B%E6%B1%82">muse-littleliming@muse.ai</a>，我們將儘速配合移除或處理。</p>
 </div>
-<p>粉絲名 Uaena（유애나）＝ You + 愛 + 我，應援色霓虹／萊姆綠；「dlwlrma」是韓文鍵盤打「이지금（知金）」的結果，也雙關「此時此刻」。</p>
-<p>對網頁有建議？到<a href="#suggest">意見箱</a>寫給我們，每週定期查看。</p>
-<p>資料來源（2026-12-17 讀取）：<a href="https://en.wikipedia.org/wiki/IU_(entertainer)" target="_blank" rel="noopener">Wikipedia IU</a>、<a href="https://en.wikipedia.org/wiki/IU_discography" target="_blank" rel="noopener">唱片目錄</a>、<a href="https://www.koreatimes.co.kr/entertainment/k-pop/20261124/iu-to-become-1st-korean-female-soloist-to-headline-tokyo-dome" target="_blank" rel="noopener">Korea Times 巡演報導</a>、<a href="https://www.edam-ent.com" target="_blank" rel="noopener">EDAM</a>。照片出處標示於各圖下方；影片多為官方 YouTube／社群內嵌。專輯正式名稱待 EDAM 曲目表最終確認。</p>
+<p>Uaena（유애나）＝ You + 愛 + 我，應援色霓虹／萊姆綠。有建議到<a href="#suggest">意見箱</a>寫給我們。</p>
 </footer>
 </main>
 <script>
@@ -4896,7 +4930,7 @@ function loadSong(song,autoplay,startAt){
   var meta=CHSP_META[song.id]||['','官方應援法'];
   if(stageTitleEl)stageTitleEl.textContent=song.title;
   if(stageMetaEl)stageMetaEl.textContent=meta[0]+' · '+meta[1];
-  if(barCoverEl)barCoverEl.src='assets/yt-'+song.vid+'.jpg';
+  if(barCoverEl){barCoverEl.onerror=function(){this.onerror=null;this.src='https://i.ytimg.com/vi/'+song.vid+'/mqdefault.jpg';};barCoverEl.src='https://i.ytimg.com/vi/'+song.vid+'/hqdefault.jpg';}
   if(barTitleEl)barTitleEl.textContent=song.title;
   if(barMetaEl)barMetaEl.textContent='IU · '+meta[1]+' · 點歌名進舞台';
   paintProgress(startAt);
@@ -4914,7 +4948,7 @@ function loadSong(song,autoplay,startAt){
   videoEl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+vidNow()+'?rel=0&playsinline=1&enablejsapi=1'+(startSec>1?'&start='+startSec:'')+(autoplay?'&autoplay=1':'')+'" title="IU '+esc(song.title)+(mode==='guide'?' 官方應援教學':'')+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   iframe=videoEl.querySelector('iframe');
   iframe.addEventListener('load',function(){handshake();setTimeout(handshake,700);setTimeout(function(){cmd('setPlaybackRate',[rate]);if(autoplay)cmd('playVideo');},900);});
-  srcEl.innerHTML=(mode==='guide'&&g?'應援影片模式：官方應援教學影片（이지금 [IU Official] Fanchants Guide），已對齊歌曲時間軸，同步歌詞與金色應援照常；教學開頭講解跳過至歌曲開始處，完整教學請開下方教學影片連結。 ':'原本模式：')+esc(song.src)+' '+(SYNC_CHANT_SRC[song.id]?esc(SYNC_CHANT_SRC[song.id])+' <a href="https://fanchants.iutsc.com/" target="_blank" rel="noopener">IU Fanchants 應援詞網站 ↗</a> · <a href="https://namu.wiki/w/%EC%95%84%EC%9D%B4%EC%9C%A0/%EC%9D%91%EC%9B%90%EB%B2%95" target="_blank" rel="noopener">나무위키「아이유/응원법」↗</a>':'')+' 歌詞版權歸原作者與權利人，本站非官方、非營利，僅供粉絲練習；完整歌詞請以官方影片字幕為準。 <a href="https://www.youtube.com/watch?v='+song.vid+'" target="_blank" rel="noopener">在 YouTube 開啟原始影片 ↗</a>'+(g?' · <a href="https://www.youtube.com/watch?v='+g.vid+'" target="_blank" rel="noopener">在 YouTube 開啟官方應援教學影片 ↗</a>':'');
+  srcEl.innerHTML=(mode==='guide'&&g?'應援影片模式：官方應援教學影片（이지금 [IU Official] Fanchants Guide），已對齊歌曲時間軸，同步歌詞與金色應援照常；教學開頭講解跳過至歌曲開始處，完整教學請開下方教學影片連結。 ':'MV 模式：')+esc(song.src)+' '+(SYNC_CHANT_SRC[song.id]?esc(SYNC_CHANT_SRC[song.id])+' <a href="https://fanchants.iutsc.com/" target="_blank" rel="noopener">IU Fanchants 應援詞網站 ↗</a> · <a href="https://namu.wiki/w/%EC%95%84%EC%9D%B4%EC%9C%A0/%EC%9D%91%EC%9B%90%EB%B2%95" target="_blank" rel="noopener">나무위키「아이유/응원법」↗</a>':'')+' 歌詞版權歸原作者與權利人，本站非官方、非營利，僅供粉絲練習；完整歌詞請以官方影片字幕為準。 <a href="https://www.youtube.com/watch?v='+song.vid+'" target="_blank" rel="noopener">在 YouTube 開啟原始影片 ↗</a>'+(g?' · <a href="https://www.youtube.com/watch?v='+g.vid+'" target="_blank" rel="noopener">在 YouTube 開啟官方應援教學影片 ↗</a>':'');
   lyricsEl.innerHTML='';
   curChants=(SYNC_CHANTS[song.id]||[]).slice().sort(function(a,b){return a[0]-b[0];});
   curChantIdx=-1;
@@ -5004,7 +5038,7 @@ CHSP_LIST.forEach(function(song,i){
   b.type='button';b.className='chsp-track';b.setAttribute('data-id',song.id);
   b.setAttribute('aria-label','播放應援歌 '+song.title+'（'+meta[1]+'），點底部歌名進練習舞台');
   b.innerHTML='<span class="chsp-idx"><span class="chsp-idxnum">'+(i+1)+'</span><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>'
-    +'<img src="assets/yt-'+song.vid+'.jpg" alt="" loading="lazy">'
+    +'<img src="https://i.ytimg.com/vi/'+song.vid+'/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+song.vid+'/mqdefault.jpg\'">'
     +'<span class="chsp-tmeta"><span class="chsp-tname">'+esc(song.title)+'</span>'
     +'<span class="chsp-tsub">'+esc(meta[0])+'</span>'
     +'<span class="chsp-ttag">'+esc(meta[1])+(GUIDE[song.id]?' · 有官方教學':'')+'</span></span>';
@@ -5028,7 +5062,7 @@ if(backBtn)backBtn.addEventListener('click',function(){if(appEl)appEl.setAttribu
 if(prevBtn)prevBtn.addEventListener('click',function(){stepSong(-1);});
 if(nextBtn)nextBtn.addEventListener('click',function(){stepSong(1);});
 if(barPlayBtn)barPlayBtn.addEventListener('click',function(){setPlaying(!playing);});
-/* 模式切換：保留目前進度與播放狀態，只換影片來源（原本影片 ↔ 官方應援教學影片） */
+/* 模式切換：保留目前進度與播放狀態，只換影片來源（MV 影片 ↔ 官方應援教學影片） */
 if(modeSegEl)modeSegEl.querySelectorAll('button').forEach(function(b){
   b.addEventListener('click',function(){
     var m=b.getAttribute('data-mode');
@@ -5140,6 +5174,9 @@ function loop(){
 loadSong(SYNC[0],false);
 loop();
 })();
+</script>
+<script>
+(function(){var b=document.getElementById('srcmore'),l=document.getElementById('srclist');if(!b||!l)return;b.addEventListener('click',function(){var open=l.hidden;l.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'收合':'查看更多…';});})();
 </script>
 </body>
 </html>
