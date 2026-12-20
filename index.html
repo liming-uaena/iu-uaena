@@ -1448,39 +1448,239 @@ h2{font-size:22px}
 .srcmore:hover{color:var(--text);border-color:var(--accent)}
 .disclaimer .srclist[hidden]{display:none}
 
-/* ===== 圖卡牆改橫滑列＋演員時間軸交錯（2026-12-20）：不再多排併排鋪滿 ===== */
-.railwrap{position:relative}
-.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:6px;padding:14px 6px 18px;scrollbar-width:thin;scrollbar-color:rgba(242,200,121,.55) transparent;-webkit-overflow-scrolling:touch}
-.cards:not(.actor-tl)::-webkit-scrollbar,.albums::-webkit-scrollbar,.stats::-webkit-scrollbar,.count::-webkit-scrollbar,.citygroups::-webkit-scrollbar,.lessons::-webkit-scrollbar::-webkit-scrollbar,.grid::-webkit-scrollbar{height:8px}
-.cards:not(.actor-tl)::-webkit-scrollbar-thumb,.albums::-webkit-scrollbar-thumb,.stats::-webkit-scrollbar-thumb,.count::-webkit-scrollbar-thumb,.citygroups::-webkit-scrollbar-thumb,.lessons::-webkit-scrollbar-thumb::-webkit-scrollbar-thumb,.grid::-webkit-scrollbar-thumb{background:rgba(242,200,121,.55);border-radius:999px}
-.cards:not(.actor-tl)::-webkit-scrollbar-track,.albums::-webkit-scrollbar-track,.stats::-webkit-scrollbar-track,.count::-webkit-scrollbar-track,.citygroups::-webkit-scrollbar-track,.lessons::-webkit-scrollbar-track::-webkit-scrollbar-track,.grid::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:999px}
-.cards:not(.actor-tl)>.card{flex:0 0 min(340px,82vw);scroll-snap-align:start}
-.albums>.album{flex:0 0 min(272px,70vw);scroll-snap-align:start}
-.albums.studio>.album{flex-basis:min(308px,76vw)}
-.stats>.stat{flex:0 0 min(262px,74vw);scroll-snap-align:start}
-.count>.stat{flex:0 0 min(368px,86vw);scroll-snap-align:start}
-.citygroups>.citygroup{flex:0 0 min(300px,80vw);scroll-snap-align:start}
-.lessons>.lesson{flex:0 0 min(430px,88vw);scroll-snap-align:start}
-.grid>.vcard{flex:0 0 min(430px,86vw);scroll-snap-align:start}
-.cards:not(.actor-tl):focus-visible,.albums:focus-visible,.stats:focus-visible,.count:focus-visible,.citygroups:focus-visible,.lessons:focus-visible,.grid:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:16px}
-/* 橫滑列卡片等高：同一列拉齊高度、底部對齊，內部區塊撐滿 */
-.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.grid,.vrail,.channels,#spalbums{align-items:stretch}
-.cards:not(.actor-tl)>*,.albums>*,.stats>*,.count>*,.citygroups>*,.lessons>*,.grid>*,.vrail>*,.channels>*,#spalbums>*{align-self:stretch}
-.cards:not(.actor-tl)>.card,.lessons>.lesson,.citygroups>.citygroup,.stats>.stat,.count>.stat{display:flex;flex-direction:column}
-.albums>.album{display:flex;flex-direction:column}
-.albums>.album .am{flex:1;display:flex;flex-direction:column}
-.albums>.album .albumcredit{margin-top:auto;padding-top:8px}
-.vrail .vcard,.grid>.vcard{display:flex;flex-direction:column}
-.vrail .vmeta,.grid .vmeta{flex:1;display:flex;flex-direction:column}
-.vrail .vmeta a,.grid .vmeta a{margin-top:auto;padding-top:6px}
-.railbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(56,42,74,.94);border:1px solid rgba(242,200,121,.55);color:var(--glow);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s ease,background .2s ease}
-.railbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.railbtn.prev{left:-8px}
-.railbtn.next{right:-8px}
-.railbtn:hover{background:rgba(74,56,98,.97)}
-.railbtn[disabled]{opacity:0!important;pointer-events:none!important}
-@media(hover:hover){.railwrap:hover .railbtn,.railwrap:focus-within .railbtn{opacity:1;pointer-events:auto}}
-@media(hover:none){.railbtn{display:none}}
+/* ===== 版式交替（2026-12-20）：不要全站橫滑卡 =====
+   數字統計＝大數字條＋計數動畫；倒數＝滿版置中條；影片＝播放清單；
+   正規專輯＝交錯大圖、EP＝唱片架清單；EDAM＝編輯列表、捐款＝時間軸、
+   獎項＝排行榜列、創作＝標籤列、Uaena＝置中宣言、售票＝票券列、
+   城市＝地區列＋城市籤、搶票＝步驟軸、注意事項＝雙欄面板、
+   每週更新＝雜誌列表、官方頻道＝目錄列表。
+   保留的橫向呈現各有形狀：主打舞台大圖輪播、應援／快訊翻頁海報、
+   美照膠片列、巡演照片牆、便利貼軟木板、點歌專輯條。 */
+
+/* --- 1. 數字統計：大數字條 --- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:28px;padding:4px 0;border-top:1px solid rgba(242,200,121,.55);border-bottom:1px solid rgba(242,200,121,.55);background:linear-gradient(90deg,rgba(242,200,121,.07),rgba(167,139,202,.11) 55%,rgba(242,200,121,.07))}
+.stats>.stat{position:relative;background:none;border:0;border-radius:0;box-shadow:none;padding:22px 22px 30px}
+.stats>.stat+.stat{border-left:1px solid rgba(242,200,121,.22)}
+.stats .stat b{font-size:clamp(40px,5.4vw,64px);font-weight:900;color:var(--glow);line-height:1.05;letter-spacing:.01em;font-variant-numeric:tabular-nums;text-shadow:0 4px 22px rgba(242,200,121,.28)}
+.stats .stat span{font-size:14.5px;line-height:1.55;color:#e9def5;margin-top:8px}
+.stats .stat .more{color:rgba(245,239,232,.94)}
+.stats>.stat::before{content:"";position:absolute;left:22px;right:22px;bottom:15px;height:3px;border-radius:99px;background:linear-gradient(90deg,var(--glow),#c99bd8);transform:scaleX(0);transform-origin:left;transition:transform 1.25s cubic-bezier(.22,1,.36,1)}
+.stats.counted>.stat::before{transform:scaleX(1)}
+.stats.counted>.stat:nth-child(2)::before{transition-delay:.14s}
+.stats.counted>.stat:nth-child(3)::before{transition-delay:.28s}
+.stats.counted>.stat:nth-child(4)::before{transition-delay:.42s}
+.stats>.stat.fx::after{top:14px;right:16px;bottom:auto}
+.stats>.stat:hover,.stats>.stat.fx:hover,.stats>.stat.open{transform:none;background:rgba(242,200,121,.06);border-color:transparent;box-shadow:none;animation:none}
+@media(max-width:760px){
+.stats{grid-template-columns:1fr 1fr}
+.stats>.stat{padding:18px 16px 28px}
+.stats>.stat:nth-child(odd){border-left:0}
+.stats>.stat:nth-child(n+3){border-top:1px solid rgba(242,200,121,.22)}
+.stats>.stat::before{left:16px;right:16px}
+.stats .stat b{font-size:clamp(34px,10vw,44px)}
+}
+
+/* --- 2. 倒數：滿版置中條 --- */
+.count{display:grid;grid-template-columns:repeat(3,1fr);gap:0;text-align:center;border-top:1px solid rgba(167,139,202,.5);border-bottom:1px solid rgba(167,139,202,.5);background:linear-gradient(90deg,rgba(167,139,202,.08),rgba(242,200,121,.07),rgba(167,139,202,.08))}
+.count>.stat{background:none;border:0;border-radius:0;box-shadow:none;padding:24px 16px 22px}
+.count>.stat+.stat{border-left:1px solid rgba(167,139,202,.28)}
+.count>.stat:hover{transform:none;background:rgba(167,139,202,.07);box-shadow:none}
+.count .cd{justify-content:center}
+.count .cd .u b{font-size:42px}
+.count .stat span{text-align:center;font-size:14.5px;color:#e9def5}
+@media(max-width:760px){
+.count{grid-template-columns:1fr}
+.count>.stat{padding:18px 12px 16px}
+.count>.stat+.stat{border-left:0;border-top:1px solid rgba(167,139,202,.28)}
+.count .cd .u b{font-size:34px}
+}
+
+/* --- 3. 影片分類：播放清單列（先露 6 支，展開看全部） --- */
+.vrail{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;overflow:visible;padding:8px 0 2px;scroll-snap-type:none}
+.vrail .vcard{display:grid;grid-template-columns:168px minmax(0,1fr);flex:none;align-items:center;background:transparent;border:0;border-bottom:1px solid rgba(167,139,202,.22);border-radius:14px;box-shadow:none;transition:background .25s ease}
+.vrail .vthumb{border-radius:12px;overflow:hidden}
+.vrail .vmeta{padding:10px 8px 10px 15px}
+.vrail .vmeta b{font-size:15.5px;line-height:1.45;display:block}
+.vrail .vmeta a{margin-top:2px}
+.vrail:not(.open) .vcard:nth-child(n+7){display:none}
+@media(hover:hover){.vrail .vcard:hover{transform:none;background:rgba(167,139,202,.10);border-color:rgba(167,139,202,.22);box-shadow:none}.vrail .vcard:hover .vthumb img{transform:scale(1.06)}}
+.vmore{display:block;margin:16px auto 4px;background:none;border:1px solid rgba(242,200,121,.65);color:var(--glow);border-radius:999px;padding:10px 26px;min-height:44px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:background .2s ease,transform .2s ease}
+.vmore:hover{background:rgba(242,200,121,.14);transform:translateY(-2px)}
+.vmore:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+@media(max-width:760px){.vrail{grid-template-columns:1fr}.vrail .vcard{grid-template-columns:132px minmax(0,1fr)}}
+
+/* --- 4. 應援教學影片：官方＝交錯大列，粉絲＝雙欄清單 --- */
+.grid{display:grid;grid-template-columns:1fr;gap:6px;overflow:visible;padding:4px 0}
+.grid .vcard{display:grid;grid-template-columns:252px minmax(0,1fr);align-items:center;background:transparent;border:0;border-bottom:1px solid rgba(167,139,202,.22);border-radius:16px;box-shadow:none;transition:background .25s ease}
+.grid .vthumb{border-radius:14px;overflow:hidden}
+.grid .vmeta{padding:12px 10px 12px 20px}
+.grid .vmeta b{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:700;line-height:1.45;display:block}
+@media(hover:hover){.grid .vcard:hover{background:rgba(167,139,202,.10)}}
+#cheergrid .vcard:nth-child(even){grid-template-columns:minmax(0,1fr) 252px}
+#cheergrid .vcard:nth-child(even) .vthumb{order:2}
+#cheergrid .vcard:nth-child(even) .vmeta{order:1;padding:12px 20px 12px 10px;text-align:right}
+#cheergrid2{grid-template-columns:1fr 1fr;gap:4px 26px}
+#cheergrid2 .vcard{grid-template-columns:150px minmax(0,1fr)}
+#cheergrid2 .vmeta{padding:10px 8px 10px 14px}
+#cheergrid2 .vmeta b{font-family:inherit;font-size:15.5px;font-weight:500}
+@media(max-width:760px){
+.grid .vcard,#cheergrid .vcard:nth-child(even){grid-template-columns:150px minmax(0,1fr)}
+#cheergrid .vcard:nth-child(even) .vthumb{order:0}
+#cheergrid .vcard:nth-child(even) .vmeta{order:0;padding:10px 8px 10px 14px;text-align:left}
+.grid .vmeta{padding:10px 8px 10px 14px}
+.grid .vmeta b{font-size:16px}
+#cheergrid2{grid-template-columns:1fr}
+#cheergrid2 .vcard{grid-template-columns:132px minmax(0,1fr)}
+}
+
+/* --- 5. 正規專輯：交錯大圖時間軸 --- */
+.albums.studio{display:flex;flex-direction:column;gap:0}
+.albums.studio>.album{display:grid;grid-template-columns:224px minmax(0,1fr);gap:30px;align-items:center;background:none;border:0;border-radius:0;box-shadow:none;padding:24px 6px;overflow:visible}
+.albums.studio>.album+.album{border-top:1px solid rgba(167,139,202,.20)}
+.albums.studio>.album:nth-child(even){grid-template-columns:minmax(0,1fr) 224px}
+.albums.studio>.album:nth-child(even) img{order:2}
+.albums.studio>.album:nth-child(even) .am{order:1;text-align:right}
+.albums.studio>.album img{width:224px;height:224px;border-radius:18px;border:1px solid rgba(242,200,121,.35);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.albums.studio .am{padding:0}
+.albums.studio .am b{font-family:"Noto Serif TC",serif;font-size:31px;font-weight:900;line-height:1.3}
+.albums.studio .am span{font-size:14.5px;margin-top:6px}
+.albums.studio .am p{font-size:15.5px;margin-top:10px;line-height:1.7}
+.albums.studio .albumcredit{font-size:12px}
+.albums.studio>.album.hl{background:linear-gradient(90deg,rgba(242,200,121,.10),transparent 70%);border-radius:20px}
+.albums.studio>.album.hl .am b{color:var(--glow)}
+.albums.studio .albumplay{top:36px;left:168px;right:auto}
+.albums.studio>.album:nth-child(even) .albumplay{left:auto;right:18px}
+@media(hover:hover){
+.albums.studio>.album:hover,.albums.eps>.album:hover{transform:none;border-color:transparent;box-shadow:none;z-index:auto}
+.albums.studio>.album:hover img{transform:scale(1.035) rotate(-1deg)}
+.albums.studio>.album:hover .am b{color:var(--glow)}
+}
+@media(max-width:640px){
+.albums.studio>.album,.albums.studio>.album:nth-child(even){grid-template-columns:128px minmax(0,1fr);gap:18px;padding:18px 2px}
+.albums.studio>.album:nth-child(even) img{order:0}
+.albums.studio>.album:nth-child(even) .am{order:0;text-align:left}
+.albums.studio>.album img{width:128px;height:128px;border-radius:14px}
+.albums.studio .am b{font-size:22px}
+.albums.studio .albumplay{top:26px;left:82px;width:38px;height:38px}
+.albums.studio>.album:nth-child(even) .albumplay{left:82px;right:auto}
+}
+
+/* --- 6. EP／翻唱／單曲：唱片架清單 --- */
+.albums.eps{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.albums.eps>.album{display:grid;grid-template-columns:74px minmax(0,1fr);gap:15px;align-items:center;background:none;border:0;border-bottom:1px solid rgba(167,139,202,.22);border-radius:12px;box-shadow:none;padding:11px 8px;overflow:visible}
+.albums.eps>.album img{width:74px;height:74px;border-radius:10px;border:1px solid rgba(242,200,121,.3)}
+.albums.eps .am{padding:0;min-width:0}
+.albums.eps .am b{font-size:16.5px}
+.albums.eps .am span{font-size:13px}
+.albums.eps .am p{font-size:13.5px;margin-top:3px}
+.albums.eps .tag{margin-bottom:3px}
+.albums.eps .albumcredit{font-size:11px;opacity:.75}
+.albums.eps .albumplay{width:34px;height:34px;top:50%;left:28px;right:auto;transform:translateY(-50%);opacity:0;transition:opacity .2s ease,transform .2s ease}
+.albums.eps>.album:hover .albumplay,.albums.eps>.album:focus-visible .albumplay{opacity:1;transform:translateY(-50%) scale(1.08)}
+@media(hover:none){.albums.eps .albumplay{opacity:.92}}
+@media(hover:hover){.albums.eps>.album:hover{background:rgba(167,139,202,.10)}.albums.eps>.album:hover img{transform:scale(1.05)}}
+@media(max-width:760px){.albums.eps{grid-template-columns:1fr}}
+
+/* --- 7. EDAM：編輯式雙欄編號列表 --- */
+.cards.edam-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;counter-reset:edam}
+.cards.edam-rows>.card{position:relative;background:none;border:0;border-top:1px solid rgba(167,139,202,.28);border-radius:0;box-shadow:none;padding:20px 4px 20px 54px}
+.cards.edam-rows>.card::before{counter-increment:edam;content:counter(edam,decimal-leading-zero);position:absolute;left:2px;top:19px;font-family:"Noto Serif TC",serif;font-size:19px;font-weight:900;color:var(--glow);opacity:.85}
+.cards.edam-rows>.card b{font-family:"Noto Serif TC",serif;font-size:18px}
+@media(hover:hover){.cards.edam-rows>.card:hover{transform:none;background:rgba(167,139,202,.07);box-shadow:none}}
+@media(max-width:760px){.cards.edam-rows{grid-template-columns:1fr}}
+
+/* --- 8. 捐款年表：左軸時間軸 --- */
+.cards.charity-tl{display:flex;flex-direction:column;gap:0;position:relative;padding-left:36px}
+.cards.charity-tl::before{content:"";position:absolute;left:10px;top:14px;bottom:14px;width:2px;background:linear-gradient(180deg,transparent,rgba(242,200,121,.6) 8%,rgba(242,200,121,.6) 92%,transparent)}
+.cards.charity-tl>.card{position:relative;background:none;border:0;border-radius:0;box-shadow:none;padding:14px 6px}
+.cards.charity-tl>.card::before{content:"";position:absolute;left:-31px;top:23px;width:12px;height:12px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 4px rgba(242,200,121,.2),0 0 12px rgba(242,200,121,.55)}
+.cards.charity-tl>.card b{font-family:"Noto Serif TC",serif;font-size:18.5px;color:var(--glow)}
+@media(hover:hover){.cards.charity-tl>.card:hover{transform:none;background:rgba(242,200,121,.05);box-shadow:none}.cards.charity-tl>.card:hover b{color:#fff}}
+
+/* --- 9. 獎項紀錄：排行榜列 --- */
+.cards.award-rows{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;counter-reset:aw}
+.cards.award-rows>.card{position:relative;background:none;border:0;border-bottom:1px solid rgba(167,139,202,.26);border-radius:0;box-shadow:none;padding:19px 4px 19px 62px}
+.cards.award-rows>.card::before{counter-increment:aw;content:counter(aw,decimal-leading-zero);position:absolute;left:0;top:13px;font-family:"Noto Serif TC",serif;font-size:29px;font-weight:900;color:rgba(242,200,121,.38);line-height:1}
+.cards.award-rows>.card b{font-size:16.5px}
+@media(hover:hover){.cards.award-rows>.card:hover{transform:none;background:rgba(167,139,202,.07);box-shadow:none}.cards.award-rows>.card:hover::before{color:var(--glow)}}
+@media(max-width:760px){.cards.award-rows{grid-template-columns:1fr}}
+
+/* --- 10. 創作歌手：標籤列（標題左欄） --- */
+.cards.craft-rows{display:flex;flex-direction:column;gap:0}
+.cards.craft-rows>.card{display:grid;grid-template-columns:196px minmax(0,1fr);gap:26px;background:none;border:0;border-top:1px solid rgba(167,139,202,.26);border-radius:0;box-shadow:none;padding:21px 4px}
+.cards.craft-rows>.card b{font-family:"Noto Serif TC",serif;font-size:20px;color:var(--glow);line-height:1.45}
+.cards.craft-rows>.card p{margin:0}
+@media(hover:hover){.cards.craft-rows>.card:hover{transform:none;background:rgba(167,139,202,.07);box-shadow:none}.cards.craft-rows>.card:hover b{color:#fff}}
+@media(max-width:640px){.cards.craft-rows>.card{grid-template-columns:1fr;gap:6px}}
+
+/* --- 11. Uaena 與她：置中宣言交錯 --- */
+.cards.uaena-rows{display:flex;flex-direction:column;gap:0;max-width:840px;margin:0 auto}
+.cards.uaena-rows>.card{background:none;border:0;border-radius:0;box-shadow:none;padding:24px 12px}
+.cards.uaena-rows>.card+.card{border-top:1px dashed rgba(242,200,121,.35)}
+.cards.uaena-rows>.card:nth-child(even){text-align:right}
+.cards.uaena-rows>.card b{font-family:"Noto Serif TC",serif;font-size:clamp(22px,3vw,28px);font-weight:900;line-height:1.4}
+.cards.uaena-rows>.card p{max-width:580px;font-size:15.5px;line-height:1.8}
+.cards.uaena-rows>.card:nth-child(even) p{margin-left:auto}
+@media(hover:hover){.cards.uaena-rows>.card:hover{transform:none;background:rgba(242,200,121,.05);box-shadow:none}.cards.uaena-rows>.card:hover b{color:var(--glow)}}
+
+/* --- 12. 售票資訊：票券列 --- */
+.cards.ticket-rows{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.cards.ticket-rows>.card{position:relative;background:linear-gradient(100deg,rgba(90,67,120,.95),rgba(56,42,74,.95));border:1px solid rgba(242,200,121,.5);border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.3);padding:20px 26px 30px 40px}
+.cards.ticket-rows>.card::before{content:"";position:absolute;left:17px;top:14px;bottom:14px;border-left:2px dashed rgba(242,200,121,.55)}
+.cards.ticket-rows>.card b{font-family:"Noto Serif TC",serif;font-size:20px;color:var(--glow)}
+.cards.ticket-rows>.card.fx:hover,.cards.ticket-rows>.card.open{transform:none;animation:none;border-color:rgba(242,200,121,.9);box-shadow:0 16px 34px rgba(0,0,0,.38),0 0 22px rgba(242,200,121,.2)}
+
+/* --- 13. 巡演城市：地區列＋城市籤 --- */
+.citygroups{display:flex;flex-direction:column;gap:0;margin:18px 0 26px;border-top:1px solid rgba(167,139,202,.3)}
+.citygroup{display:grid;grid-template-columns:208px minmax(0,1fr);gap:22px;background:none;border:0;border-bottom:1px solid rgba(167,139,202,.3);border-radius:0;padding:17px 4px;align-items:start}
+.citygroup b{font-family:"Noto Serif TC",serif;font-size:17px;color:var(--glow);padding-top:4px;line-height:1.5}
+.citygroup p{margin:0;display:flex;flex-wrap:wrap;gap:7px}
+.citychip{border:1px solid rgba(167,139,202,.5);border-radius:999px;padding:3px 13px;font-size:13.5px;line-height:1.6;background:rgba(56,42,74,.78);transition:border-color .2s ease,color .2s ease,transform .2s ease}
+.citychip:hover{border-color:var(--glow);color:var(--glow);transform:translateY(-2px)}
+@media(max-width:640px){.citygroup{grid-template-columns:1fr;gap:9px}.citygroup b{padding-top:0}}
+
+/* --- 14. 搶票小教室：步驟軸；注意事項：雙欄面板 --- */
+.lessons.steps{display:flex;flex-direction:column;gap:0;position:relative;margin-top:10px}
+.lessons.steps::before{content:"";position:absolute;left:21px;top:26px;bottom:26px;width:2px;background:linear-gradient(180deg,rgba(242,200,121,.65),rgba(167,139,202,.4))}
+.lessons.steps>.lesson{position:relative;background:none;border:0;border-radius:0;padding:19px 6px 19px 58px}
+.lessons.steps>.lesson+.lesson{border-top:1px solid rgba(167,139,202,.22)}
+.lessons.steps .lesson b{font-size:18px}
+.lessons.steps .lesson b i{position:absolute;left:7px;top:17px;width:30px;height:30px;box-shadow:0 0 0 5px rgba(56,42,74,.95),0 0 16px rgba(242,200,121,.45)}
+.lessons.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.lessons.panels>.lesson{height:100%}
+@media(max-width:899px){.lessons.panels{grid-template-columns:1fr}}
+
+/* --- 15. 每週更新：雜誌列表（左圖右文） --- */
+.weekgrid{display:flex;flex-direction:column;gap:0;overflow:visible;padding:2px 0;scroll-snap-type:none}
+.weekgrid>.weekcard{flex:none;height:auto;display:grid;grid-template-columns:344px minmax(0,1fr);background:none;border:0;border-top:1px solid rgba(167,139,202,.3);border-radius:0;box-shadow:none;padding:24px 0;overflow:visible}
+.weekgrid>.weekcard[hidden]{display:none}
+.weekgrid .weekmedia{height:100%;min-height:228px;border-radius:18px}
+.weekgrid .weekmedia.tall{min-height:280px}
+.weekgrid .weekbody{padding:4px 6px 4px 28px}
+.weekgrid .weekbody h3{font-size:22px;min-height:0}
+.weekgrid .weekbody>p:not(.weeksrc){min-height:0;-webkit-line-clamp:4}
+@media(hover:hover){.weekgrid>.weekcard:hover{transform:none;border-color:rgba(167,139,202,.3);box-shadow:none}.weekgrid>.weekcard:hover .weekmedia img{transform:scale(1.04)}}
+.weekgrid .weekmedia img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+@media(max-width:760px){
+.weekgrid>.weekcard{grid-template-columns:1fr;padding:20px 0}
+.weekgrid .weekmedia,.weekgrid .weekmedia.tall{height:224px;min-height:0}
+.weekgrid .weekbody{padding:16px 2px 2px}
+.weekgrid .weekbody h3{font-size:19px}
+}
+
+/* --- 16. 官方頻道：目錄列表 --- */
+.channels{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px;overflow:visible;padding:6px 0 2px;scroll-snap-type:none}
+.channels>.chan{flex:none;background:none;border:0;border-bottom:1px solid rgba(167,139,202,.26);border-radius:12px;box-shadow:none;padding:14px 10px}
+.channels>.chan img{width:50px;height:50px}
+@media(hover:hover){.channels>.chan:hover{transform:none;background:rgba(167,139,202,.11);border-color:rgba(167,139,202,.26);box-shadow:none}.channels>.chan:hover b{color:var(--glow)}}
+@media(max-width:900px){.channels{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.channels{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){
+.stats>.stat::before,.citychip,.vmore,.albums.eps .albumplay,.weekgrid .weekmedia img{transition:none}
+.citychip:hover,.vmore:hover{transform:none}
+}
+
 /* 演員李知恩：左右交錯時間軸，不再 3x3 圖卡牆 */
 .cards.actor-tl{display:flex;flex-direction:column;gap:26px;position:relative;padding:12px 0 8px}
 .cards.actor-tl::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(242,200,121,.55) 7%,rgba(242,200,121,.55) 93%,transparent)}
@@ -1500,7 +1700,6 @@ h2{font-size:22px}
 .cards.actor-tl>.card:nth-child(even){align-self:stretch}
 .cards.actor-tl>.card:nth-child(odd)::after,.cards.actor-tl>.card:nth-child(even)::after{left:-32px;right:auto}
 }
-@media(prefers-reduced-motion:reduce){.railbtn{transition:none}}
 </style>
 </head>
 <body>
@@ -1571,7 +1770,7 @@ h2{font-size:22px}
 
 <section id="videos">
 <h2>必看舞台：燈一暗，知恩就站在你面前</h2>
-<p class="sub">大圖主打先看，再滑一滑挑你的命定舞台。滑鼠移上去偷看預覽，點下去開聲音。</p>
+<p class="sub">大圖主打先看，下方依分類排成播放清單，挑你的命定舞台。滑鼠移上去偷看預覽，點下去開聲音。</p>
 <div class="vfeature" id="vfeature">
 <div class="vftrack" id="vftrack" tabindex="0" aria-label="主打舞台輪播，可左右滑動"></div>
 <div class="vfbar"><div class="vfdots" id="vfdots" aria-label="主打舞台選片"></div><div class="vfarrows"><button type="button" id="vfprev" aria-label="上一支主打舞台"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" id="vfnext" aria-label="下一支主打舞台"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div></div>
@@ -1687,7 +1886,7 @@ h2{font-size:22px}
 <p class="sub">官方頻道親自示範的 Fanchants Guide，加上 I stan U 練習預覽，一共五支。出處：官方 YouTube 이지금 [IU Official]，縮圖為 YouTube 官方縮圖。</p>
 <div class="grid" id="cheergrid"></div>
 <h3 class="cheersub">經典歌曲應援練習</h3>
-<p class="sub">粉絲製作的應援字幕練習影片，跟著畫面上的字喊，一共七支，含繁中應援字幕。出處：YouTube 粉絲頻道（非官方，SBS Catch 製作之〈Palette〉除外），每張卡片附原始影片連結。</p>
+<p class="sub">粉絲製作的應援字幕練習影片，跟著畫面上的字喊，一共七支，含繁中應援字幕。出處：YouTube 粉絲頻道（非官方，SBS Catch 製作之〈Palette〉除外），每支附原始影片連結。</p>
 <div class="grid" id="cheergrid2"></div>
 <p class="sub" style="margin-top:16px">想練更多：<a href="http://www.youtube.com/playlist?list=PLXn6HNEn0xis" target="_blank" rel="noopener">粉絲整理的 IU 應援影片清單 ↗</a> · <a href="https://fanchants.iutsc.com/" target="_blank" rel="noopener">IU Fanchants 應援詞網站（逐句時間軸）↗</a></p>
 </section>
@@ -1840,7 +2039,7 @@ h2{font-size:22px}
 <div class="links"><a href="https://www.edam-ent.com" target="_blank" rel="noopener">EDAM 官網 ↗</a><a href="https://madeedam.com" target="_blank" rel="noopener">madeEDAM 官方商店 ↗</a><a href="https://www.instagram.com/iu_edamofficial" target="_blank" rel="noopener">官方 Instagram ↗</a><a href="https://www.youtube.com/@dlwlrma" target="_blank" rel="noopener">이지금 YouTube ↗</a></div>
 </div>
 </div>
-<div class="cards">
+<div class="cards edam-rows">
 <div class="card"><b>裴鐘漢：陪她最久的經理人</b><p>從出道初期就陪在知恩身邊的長期經理人，EDAM 設立時領軍移籍，成為公司的核心人物。粉絲口中的「鐘漢哥」，是演唱會花絮和 IU TV 裡最常出現的團隊面孔。</p></div>
 <div class="card"><b>原團隊全員移籍</b><p>2020 年設立 EDAM 時，原本負責 IU 的團隊全員一起移籍，沒有換掉任何一個熟悉的面孔。這種「整隊搬家」在韓國演藝圈相當罕見，也看得出公司與藝人之間的信任。</p></div>
 <div class="card"><b>madeEDAM：官方商店</b><p>周邊與專輯的官方商店，名字把 EDAM 再翻回 MADE——「EDAM made」就是「EDAM 製作」。UAENA 會員禮、演唱會周邊都在這裡販售。</p></div>
@@ -1867,7 +2066,7 @@ h2{font-size:22px}
 </div>
 </div>
 <h3 class="cheersub">捐款年表</h3>
-<div class="cards">
+<div class="cards charity-tl">
 <div class="card"><b>2010 年起</b><p>捐出合唱與粉絲見面會收益，善行從成名初期就開始，不是成名之後才做的形象工程。</p></div>
 <div class="card"><b>2012–2014 年</b><p>警察廳校園反霸凌大使（2012）、榮譽警員（2013）、榮譽高級警員（2014），用影響力守護校園裡的孩子。</p></div>
 <div class="card"><b>母校獎學金</b><p>在母校同德女子高中設立獎學金，回饋自己走過的路，讓學妹們能安心讀書、追夢。</p></div>
@@ -1904,7 +2103,7 @@ h2{font-size:22px}
 <tr><td>金唱片獎</td><td>9 座</td><td>含 3 座數位音源大賞</td></tr>
 </table>
 <h3 class="cheersub">不只是獎盃的紀錄</h3>
-<div class="cards">
+<div class="cards award-rows">
 <div class="card"><b>Gallup Korea 年度歌手</b><p>2014、2017、2025 三度登頂；2025 年更同時拿下年度歌手第一、電視演員第二，史上首位。</p></div>
 <div class="card"><b>Rolling Stone 史上最偉大歌手</b><p>2023 年名單第 135 名，是少數入選的韓國歌手，與全球傳奇們並列。</p></div>
 <div class="card"><b>Forbes Korea 權勢名人第 1</b><p>2025 年登頂，Forbes 稱她為「K-pop 與 K-drama 女王」——音樂與戲劇同時稱王。</p></div>
@@ -1933,7 +2132,7 @@ h2{font-size:22px}
 <div class="card"><b>《21世紀大君夫人》（2026）</b><p>與邊佑錫主演，最高收視 13.8%，MBC 年度收視冠軍。</p></div>
 </div>
 <h3 class="cheersub">創作歌手 IU</h3>
-<div class="cards">
+<div class="cards craft-rows">
 <div class="card"><b>包辦歌詞</b><p>2015 年《CHAT-SHIRE》起包辦全部歌詞並任執行製作人，奪回創作主導權；〈二十三〉〈Palette〉〈夜信〉都是她寫給自己與聽眾的信。</p></div>
 <div class="card"><b>年齡系列</b><p>〈二十三〉〈Palette（二十五）〉到《LILAC》告別二十代，她把成長寫成歌，Uaena 跟著她一起長大。</p></div>
 <div class="card"><b>花書籤系列</b><p>翻唱韓國老歌的《花書籤》一、二、三輯，讓上一代的旋律被新一代聽見，是她與音樂前輩的對話。</p></div>
@@ -1942,7 +2141,7 @@ h2{font-size:22px}
 <div class="card"><b>dlwlrma 的由來</b><p>韓文鍵盤打出「이지금（李知金／此時此刻）」的英文字母就是 dlwlrma——她的 IG 帳號與 YouTube 頻道名都來自這個暱稱。</p></div>
 </div>
 <h3 class="cheersub">Uaena 與她</h3>
-<div class="cards">
+<div class="cards uaena-rows">
 <div class="card"><b>Uaena 的意思</b><p>粉絲名 Uaena（유애나）＝ You＋愛＋我，應援色是霓虹／萊姆綠；IU 的名字則是「I and You 透過音樂成為一體」。</p></div>
 <div class="card"><b>〈成為觀眾〉</b><p>2024 年她唱〈I stan U（成為觀眾）〉，說要反過來成為 Uaena 的觀眾——應援是雙向的。</p></div>
 <div class="card"><b>親自教應援</b><p>〈Blueming〉起她親自拍應援教學影片，一句一句教粉絲怎麼喊，官方教學都在本站「應援練起來」。</p></div>
@@ -1971,7 +2170,7 @@ h2{font-size:22px}
 </table>
 </div>
 </div>
-<div class="cards" style="margin-top:16px">
+<div class="cards ticket-rows">
 <div class="card fx fx17"><b>高雄售票</b><p>UAENA 9 期預售 2026-12-25 12:00–12-26 08:00（台灣時間，tixCraft，需先於 Berriz 登記，登記已於 12-16 23:00 截止）；一般售票 12-26 12:00。票價／座位圖截至 12-15 未公布。</p><span class="more">高雄國家體育場（世運主場館）2027-02-13/14 18:30 開唱，是這次巡演的台灣第一站。預售登記已截止，沒登記到的 Uaena 請把握 12-26 一般售票。</span></div>
 <div class="card fx fx18"><b>台北售票</b><p>台北大巨蛋場售票時間截至 2026-12-14/15 未公布，請以 EDAM 公告與主辦方頁面為準。</p><span class="more">台北大巨蛋 2027-04-17/18 連唱兩天，排在東京巨蛋（04-07/08）之後、香港啟德（04-24/25）之前。售票消息一公布，這裡會更新。</span></div>
 <div class="card fx fx19"><b>其他城市</b><p>曼谷已於 AllTicket 開賣（Trip.com 通路截止日有 12-16 與 12-31 兩說，待核）；布拉干粉絲預售 12-19。</p><span class="more">巡演共 10 城 19 場：曼谷、布拉干、高雄、雪梨、新加坡、吉隆坡、東京、台北、香港、雅加達。東京巨蛋是韓國女歌手首位個人專場。</span></div>
@@ -2013,7 +2212,7 @@ h2{font-size:22px}
 <div class="salechip"><b>高雄場 · UAENA 9 期會員預售</b><span>2026-12-25 12:00 – 12-26 08:00（台灣時間）· 拓元 tixCraft</span><span class="cd" data-cd="2026-12-25T12:00:00+08:00">倒數中…</span></div>
 <div class="salechip"><b>高雄場 · 一般售票</b><span>2026-12-26 12:00（台灣時間）· 拓元 tixCraft</span><span class="cd" data-cd="2026-12-26T12:00:00+08:00">倒數中…</span></div>
 </div>
-<div class="lessons">
+<div class="lessons steps">
 <div class="lesson"><b><i>1</i>事前準備（開賣前一天做完）</b><ul>
 <li>拓元帳號先完成<span class="key">手機驗證</span>，並實際登入一次確認密碼沒忘。</li>
 <li>預售的 Uaena 把 <span class="key">16 碼驗證碼</span>先寫好：12 碼會員編號＋Berriz 登記手機末 4 碼，開賣時直接貼上。</li>
@@ -2088,7 +2287,7 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <div class="classroom" id="concert-notes">
 <h3>前往演唱會注意事項</h3>
 <p class="csub">搶到票只是第一步。出發前把應援練好、手燈備好，當天提早到場，剩下的就交給 IU。</p>
-<div class="lessons">
+<div class="lessons panels">
 <div class="lesson"><b><i>1</i>練應援</b><ul>
 <li>必練第一名是〈You &amp; I〉中後段全場一起喊的<span class="key">「아이유 참 좋다」</span>，只學一句就學這句。</li>
 <li>再來是〈Holssi〉進副歌前的 <span class="key">You say 'hoo'</span>、〈Celebrity〉的 You are my celebrity，都很容易上手。</li>
@@ -2256,7 +2455,7 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <button type="button" data-weekfilter="video" aria-pressed="false">影片</button>
 <button type="button" data-weekfilter="article" aria-pressed="false">文章</button>
 </div>
-<div class="weekgrid" tabindex="0" aria-label="每週更新卡片，可左右滑動">
+<div class="weekgrid" aria-label="每週更新社群精選列表">
 
 <article class="weekcard" data-cat="ig video">
 <div class="weekmedia tall"><span class="weekplat">Instagram · 官方圖片／影片</span><iframe src="https://www.instagram.com/p/Dg7yC4SEs2p/embed/" title="IU Instagram Low Battery 貼文" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
@@ -2574,11 +2773,11 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 </script>
 
 <section id="official">
-<div class="chanhead"><div><h2>官方頻道</h2><p class="sub">點卡片前往；Threads 認明 @dlwlrma 藍勾。</p></div><div class="channav"><button type="button" id="chanprev" aria-label="上一組官方頻道"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" id="channext" aria-label="下一組官方頻道"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div></div>
-<div class="channels" id="channels" tabindex="0" aria-label="官方頻道，可左右滑動"><a class="chan" href="https://www.youtube.com/@dlwlrma" target="_blank" rel="noopener"><img src="assets/1f74a1dd6e32e6b9.jpg" alt="YouTube 縮圖" loading="lazy"><span><b>YouTube</b><span>이지금 [IU Official]</span></span></a><a class="chan" href="https://www.instagram.com/dlwlrma" target="_blank" rel="noopener"><img src="assets/ddba3d2e12f44c4a.jpg" alt="Instagram 縮圖" loading="lazy"><span><b>Instagram</b><span>@dlwlrma · 個人</span></span></a><a class="chan" href="https://www.instagram.com/iu_edamofficial" target="_blank" rel="noopener"><img src="assets/f02ec781657c06b5.jpg" alt="Instagram 官方 縮圖" loading="lazy"><span><b>Instagram 官方</b><span>@iu_edamofficial</span></span></a><a class="chan" href="https://x.com/_IUofficial" target="_blank" rel="noopener"><img src="assets/ab2b8d23f1deb21a.jpg" alt="X 縮圖" loading="lazy"><span><b>X</b><span>@_IUofficial</span></span></a><a class="chan" href="https://www.facebook.com/iu.loen" target="_blank" rel="noopener"><img src="assets/c2f4a844d4ec56fa.jpg" alt="Facebook 縮圖" loading="lazy"><span><b>Facebook</b><span>IU 官方粉絲專頁</span></span></a><a class="chan" href="https://cafe.daum.net/IU" target="_blank" rel="noopener"><img src="assets/02fdf5422270d9c6.jpg" alt="粉絲咖啡 縮圖" loading="lazy"><span><b>粉絲咖啡</b><span>Daum 官方 Fan Cafe</span></span></a><a class="chan" href="https://berriz.in/iu" target="_blank" rel="noopener"><img src="assets/65974f0699979007.jpg" alt="Berriz 縮圖" loading="lazy"><span><b>Berriz</b><span>官方粉絲平台</span></span></a><a class="chan" href="https://www.edam-ent.com" target="_blank" rel="noopener"><img src="assets/edd9dd4a3c0ec72f.jpg" alt="EDAM 官網 縮圖" loading="lazy"><span><b>EDAM 官網</b><span>經紀公司官方網站</span></span></a><a class="chan" href="https://madeedam.com" target="_blank" rel="noopener"><img src="assets/2c7ac11ea067d8f2.jpg" alt="官方商店 縮圖" loading="lazy"><span><b>官方商店</b><span>madeEDAM 周邊商店</span></span></a></div>
+<div class="chanhead"><div><h2>官方頻道</h2><p class="sub">點一列直接前往；Threads 認明 @dlwlrma 藍勾。</p></div></div>
+<div class="channels" id="channels" aria-label="官方頻道列表"><a class="chan" href="https://www.youtube.com/@dlwlrma" target="_blank" rel="noopener"><img src="assets/1f74a1dd6e32e6b9.jpg" alt="YouTube 縮圖" loading="lazy"><span><b>YouTube</b><span>이지금 [IU Official]</span></span></a><a class="chan" href="https://www.instagram.com/dlwlrma" target="_blank" rel="noopener"><img src="assets/ddba3d2e12f44c4a.jpg" alt="Instagram 縮圖" loading="lazy"><span><b>Instagram</b><span>@dlwlrma · 個人</span></span></a><a class="chan" href="https://www.instagram.com/iu_edamofficial" target="_blank" rel="noopener"><img src="assets/f02ec781657c06b5.jpg" alt="Instagram 官方 縮圖" loading="lazy"><span><b>Instagram 官方</b><span>@iu_edamofficial</span></span></a><a class="chan" href="https://x.com/_IUofficial" target="_blank" rel="noopener"><img src="assets/ab2b8d23f1deb21a.jpg" alt="X 縮圖" loading="lazy"><span><b>X</b><span>@_IUofficial</span></span></a><a class="chan" href="https://www.facebook.com/iu.loen" target="_blank" rel="noopener"><img src="assets/c2f4a844d4ec56fa.jpg" alt="Facebook 縮圖" loading="lazy"><span><b>Facebook</b><span>IU 官方粉絲專頁</span></span></a><a class="chan" href="https://cafe.daum.net/IU" target="_blank" rel="noopener"><img src="assets/02fdf5422270d9c6.jpg" alt="粉絲咖啡 縮圖" loading="lazy"><span><b>粉絲咖啡</b><span>Daum 官方 Fan Cafe</span></span></a><a class="chan" href="https://berriz.in/iu" target="_blank" rel="noopener"><img src="assets/65974f0699979007.jpg" alt="Berriz 縮圖" loading="lazy"><span><b>Berriz</b><span>官方粉絲平台</span></span></a><a class="chan" href="https://www.edam-ent.com" target="_blank" rel="noopener"><img src="assets/edd9dd4a3c0ec72f.jpg" alt="EDAM 官網 縮圖" loading="lazy"><span><b>EDAM 官網</b><span>經紀公司官方網站</span></span></a><a class="chan" href="https://madeedam.com" target="_blank" rel="noopener"><img src="assets/2c7ac11ea067d8f2.jpg" alt="官方商店 縮圖" loading="lazy"><span><b>官方商店</b><span>madeEDAM 周邊商店</span></span></a></div>
 </section>
 <script>
-/* 官方頻道橫滑輪播：左右箭頭翻一頁、每 3.8 秒自動滑下一張（到底回第一張）；
+/* 官方頻道已改目錄列表（2026-12-20），不再輪播；以下舊輪播程式因無箭頭元素直接略過：
    hover／觸摸／鍵盤聚焦／手動滑動時暫停，區塊不在畫面、頁面切到背景或減少動態時不自動滑 */
 (function(){
   var track=document.getElementById('channels');
@@ -2782,7 +2981,7 @@ function makeVideoCard(v,opts){
   }else{inView=true;}
   paintDots();
 })();
-/* 分類橫滑列：每類一排大卡，左右箭頭翻頁、到底繞回開頭 */
+/* 分類播放清單：每類先露 6 支，點「展開全部」看完整清單（2026-12-20 版式交替） */
 (function(){
   var box=document.getElementById('vrows');
   if(!box)return;
@@ -2797,22 +2996,27 @@ function makeVideoCard(v,opts){
     var list=DATA.videos.filter(function(v){return v.cat===r.cat;});
     if(!list.length)return;
     var row=document.createElement('div');row.className='vrow';
-    row.innerHTML='<div class="vrowhead"><div><h3>'+r.title+'<span>'+list.length+' 支</span></h3><p>'+r.sub+'</p></div>'
-      +'<div class="vrowarrows"><button type="button" data-dir="-1" aria-label="'+r.title+' 上一頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>'
-      +'<button type="button" data-dir="1" aria-label="'+r.title+' 下一頁"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div></div>'
-      +'<div class="vrail" tabindex="0" aria-label="'+r.title+'，可左右滑動"></div>';
+    row.innerHTML='<div class="vrowhead"><div><h3>'+r.title+'<span>'+list.length+' 支</span></h3><p>'+r.sub+'</p></div></div>'
+      +'<div class="vrail" aria-label="'+r.title+'播放清單"></div>';
     var rail=row.querySelector('.vrail');
     list.forEach(function(v){rail.appendChild(makeVideoCard(v));});
-    row.querySelectorAll('.vrowarrows button').forEach(function(b){
-      b.addEventListener('click',function(){
-        var dir=Number(b.getAttribute('data-dir'));
-        var max=rail.scrollWidth-rail.clientWidth;
-        var target=rail.scrollLeft+dir*Math.max(320,rail.clientWidth-360);
-        if(dir>0&&rail.scrollLeft>=max-4)target=0;
-        if(dir<0&&rail.scrollLeft<=4)target=max;
-        rail.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:reduceMotion?'auto':'smooth'});
+    if(list.length>6){
+      var more=document.createElement('button');
+      more.type='button';more.className='vmore';more.setAttribute('aria-expanded','false');
+      more.textContent='展開全部 '+list.length+' 支';
+      more.addEventListener('click',function(){
+        var open=rail.classList.toggle('open');
+        more.setAttribute('aria-expanded',open?'true':'false');
+        more.textContent=open?'收合清單':'展開全部 '+list.length+' 支';
+        if(!open){
+          Array.prototype.forEach.call(rail.children,function(ch,idx){
+            if(idx>=6){var x=ch.querySelector('.vclose');if(x)x.click();}
+          });
+          row.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});
+        }
       });
-    });
+      row.appendChild(more);
+    }
     box.appendChild(row);
   });
 })();
@@ -3607,16 +3811,40 @@ notesEl.addEventListener('keydown',function(e){
 });
 /* 字卡：無 hover 的裝置點一下展開詳細資訊，再點收起（應援卡片是連結，點了直接跳教學影片） */
 /* 最新消息：點標題展開詳細，再點收起（滑鼠移過去不展開，比較好滑） */
-/* 直接捲到目標卡片（扣掉上方固定分頁列高度），不等錨點／hash 間接觸發 */
+/* 直接捲到目標區塊（扣掉上方固定分頁列高度），不等錨點／hash 間接觸發。
+   捲動途中上方圖片／內嵌框載入會把目標往下推、讓定位差一截（意見箱曾因此停在
+   表單上方），所以捲完後再校正幾次直到精準到位；使用者自己捲動就立刻停手。 */
 function scrollToEl(el){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  requestAnimationFrame(function(){requestAnimationFrame(function(){
+  var userMoved=false;
+  function onUser(){userMoved=true;}
+  ['wheel','touchstart','keydown'].forEach(function(ev){
+    window.addEventListener(ev,onUser,{passive:true});
+  });
+  function targetY(){
     var nav=document.querySelector('nav');
-    var offset=(nav?nav.offsetHeight:0)+24;
-    var y=el.getBoundingClientRect().top+window.scrollY-offset;
-    window.scrollTo({top:Math.max(0,y),behavior:reduce?'instant':'smooth'});
+    var offset=(nav?nav.offsetHeight:0)+16;
+    return Math.max(0,el.getBoundingClientRect().top+window.scrollY-offset);
+  }
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    window.scrollTo({top:targetY(),behavior:reduce?'instant':'smooth'});
   });});
+  [450,900,1500].forEach(function(ms){
+    setTimeout(function(){
+      if(userMoved)return;
+      var y=targetY();
+      if(Math.abs(window.scrollY-y)>4){
+        window.scrollTo({top:y,behavior:(ms<1500&&!reduce)?'smooth':'instant'});
+      }
+    },ms);
+  });
+  setTimeout(function(){
+    ['wheel','touchstart','keydown'].forEach(function(ev){
+      window.removeEventListener(ev,onUser);
+    });
+  },1800);
 }
+window.scrollToEl=scrollToEl;
 var newsRail=document.getElementById('newsrail');
 /* TOP 10 分頁：1-3 / 4-6 / 7-9 / 10，每 5 秒自動翻下一頁（循環）。
    鍵盤聚焦、點開詳細、區塊不在畫面內、切到別的分頁時暫停計時。 */
@@ -5924,50 +6152,13 @@ loop();
 (function(){var b=document.getElementById('srcmore'),l=document.getElementById('srclist');if(!b||!l)return;b.addEventListener('click',function(){var open=l.hidden;l.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'收合':'查看更多…';});})();
 </script>
 <script>
-(function(){
-var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var sel='.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.grid';
-document.querySelectorAll(sel).forEach(function(rail){
-  if(!rail.parentNode||rail.closest('.railwrap'))return;
-  var wrap=document.createElement('div');wrap.className='railwrap';
-  rail.parentNode.insertBefore(wrap,rail);wrap.appendChild(rail);
-  if(!rail.hasAttribute('tabindex'))rail.setAttribute('tabindex','0');
-  if(!rail.hasAttribute('aria-label'))rail.setAttribute('aria-label','卡片列，可左右滑動');
-  function btn(dir,label,path){
-    var b=document.createElement('button');b.type='button';
-    b.className='railbtn '+(dir<0?'prev':'next');b.setAttribute('aria-label',label);
-    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
-    b.addEventListener('click',function(){
-      var max=rail.scrollWidth-rail.clientWidth;
-      var target=rail.scrollLeft+dir*Math.max(300,rail.clientWidth*0.8);
-      if(dir>0&&rail.scrollLeft>=max-4)target=0;
-      if(dir<0&&rail.scrollLeft<=4)target=max;
-      rail.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:reduce?'auto':'smooth'});
-    });
-    wrap.appendChild(b);return b;
-  }
-  var prev=btn(-1,'上一組卡片','M14.5 5.5 8 12l6.5 6.5');
-  var next=btn(1,'下一組卡片','M9.5 5.5 16 12l-6.5 6.5');
-  function sync(){
-    var max=rail.scrollWidth-rail.clientWidth;
-    prev.disabled=max<=4||rail.scrollLeft<=4;
-    next.disabled=max<=4||rail.scrollLeft>=max-4;
-  }
-  rail.addEventListener('scroll',sync,{passive:true});
-  window.addEventListener('resize',sync);
-  sync();setTimeout(sync,600);
-});
-})();
-</script>
-<script>
-/* 全站橫滑列自動捲動：每約 4 秒滑到下一張、到底反向滑回，不跳回開頭；
-   hover／鍵盤聚焦／觸摸／手動滑動／影片播放中暫停，離開或停手幾秒後繼續；
-   區塊不在畫面、頁面切到背景或減少動態時不自動滑。
-   主打舞台／官方頻道／每週更新／快訊／應援字卡／美照膠片已有各自自動輪播，不重複加入。 */
+/* 只剩兩處需要自動捲：便利貼軟木板牆與點歌頁專輯條（2026-12-20 版式交替後，
+   其他區改大數字條／時間軸／列表／清單，不再橫滑）。每約 4 秒滑到下一張、到底反向；
+   hover／聚焦／觸摸／手動滑動暫停，區塊不在畫面或減少動態時不自動滑。 */
 (function(){
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(reduce)return;
-var sel='.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.grid,.vrail,#spalbums,#notes';
+var sel='#spalbums,#notes';
 var states=[];
 document.querySelectorAll(sel).forEach(function(rail,idx){
   var wrap=rail.closest('.railwrap')||rail;
@@ -6020,6 +6211,47 @@ setInterval(function(){
     advance(st);
   });
 },600);
+})();
+</script>
+<script>
+/* 大數字條計數動畫：捲到該區時數字從 0 跳到目標值（年份從出道年起跳），
+   下方金色進度線依序展開；減少動態時直接顯示最終數字。 */
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run(band){
+    band.classList.add('counted');
+    band.querySelectorAll('.stat > b').forEach(function(b){
+      var m=/^(\d+)(.*)$/.exec(b.textContent.trim());
+      if(!m||reduce)return;
+      var target=parseInt(m[1],10),suffix=m[2];
+      var start=target>=1000?target-20:0,t0=null,dur=1500;
+      function frame(t){
+        if(t0===null)t0=t;
+        var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+        b.textContent=Math.round(start+(target-start)*e)+suffix;
+        if(p<1)requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+  var bands=document.querySelectorAll('.stats');
+  if(!('IntersectionObserver' in window)){bands.forEach(run);return;}
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){if(x.isIntersecting){run(x.target);io.unobserve(x.target);}});
+  },{threshold:.3});
+  bands.forEach(function(b){io.observe(b);});
+})();
+/* 巡演城市：把頓號分隔的城市名拆成一顆顆城市籤，滑過去會亮起來 */
+(function(){
+  document.querySelectorAll('.citygroup p').forEach(function(p){
+    var cities=p.textContent.split('、').map(function(t){return t.trim();}).filter(Boolean);
+    if(cities.length<2)return;
+    p.textContent='';
+    cities.forEach(function(c){
+      var chip=document.createElement('span');chip.className='citychip';chip.textContent=c;
+      p.appendChild(chip);
+    });
+  });
 })();
 </script>
 </body>
