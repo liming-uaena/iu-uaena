@@ -1740,10 +1740,11 @@ html.fs-lock{overflow:hidden}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage{display:flex;flex-direction:column;min-height:0;overflow:hidden}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stagehead{flex:none;margin-bottom:10px}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-mode{flex:none;margin-bottom:10px}
-:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-grid{flex:1;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-grid{flex:1;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;align-items:stretch}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-grid>div:first-child{min-height:0}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncvideo{aspect-ratio:16/9;width:100%}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncbeat{margin-top:10px;min-height:0;padding:10px 14px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncbeat,:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synccontrols{flex:none}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synccontrols{margin-top:10px}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .srccredit{display:none}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synclyrics{height:auto;align-self:stretch;min-height:0;padding-bottom:42dvh}
@@ -1775,14 +1776,16 @@ html.fs-lock{overflow:hidden}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-barcenter{grid-column:auto;order:0}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage{grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);grid-template-rows:auto minmax(0,1fr) auto auto;padding:18px}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .songback{grid-column:1/-1;grid-row:1}
-:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .player{grid-column:1;grid-row:2;height:100%;min-height:0;aspect-ratio:auto}
-:is(.fsblock:fullscreen,.fsblock.fs-fallback) .synclyrics.songlyrics{grid-column:2;grid-row:2/5;padding-bottom:52dvh}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .player{grid-column:1;grid-row:2;height:100%;min-height:0;aspect-ratio:auto;display:grid;place-items:center;container-type:size}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .player iframe{width:min(100cqw,177.78cqh);height:auto;aspect-ratio:16/9;max-width:100%;max-height:100%}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .synclyrics.songlyrics{grid-column:2;grid-row:2/5;height:100%;min-height:0;align-self:stretch;padding-bottom:52dvh}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage #nowplaying{grid-column:1;grid-row:3}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .songlyricbar{grid-column:1;grid-row:4}
-:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-grid{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);grid-template-rows:minmax(0,1fr);gap:16px}
-:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-grid>div:first-child{display:flex;flex-direction:column}
-:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncvideo{flex:1;min-height:0;aspect-ratio:auto}
-:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synclyrics{padding-bottom:52dvh}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-grid{grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);grid-template-rows:minmax(0,1fr);gap:16px;align-items:stretch}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-grid>div:first-child{display:flex;flex-direction:column;min-height:0;height:100%}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncvideo{flex:1 1 auto;min-height:0;width:100%;aspect-ratio:auto;display:grid;place-items:center;container-type:size}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncvideo iframe{width:min(100cqw,177.78cqh);height:auto;aspect-ratio:16/9;max-width:100%;max-height:100%}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synclyrics{height:100%;min-height:0;align-self:stretch;padding-bottom:52dvh}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncline .ko{font-size:19px}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncline.now .ko{font-size:22px}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncline .ear{font-size:16px}
@@ -1877,6 +1880,16 @@ html.fs-lock{overflow:hidden}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .beatdots{flex:none}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncnext{min-width:0}
 :is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .songlyricbar{flex:none}
+}
+/* 全螢幕桌面高度有限時：壓標題與控制列留白，高度留給 16:9 影片 */
+@media(min-width:900px) and (max-height:860px){
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stagehead{margin-bottom:6px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stagehead h4{font-size:22px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-mode{margin-bottom:6px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-modenote{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncbeat{margin-top:8px;padding:7px 12px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synccontrols{margin-top:8px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncbtn{min-height:38px;padding:7px 16px}
 }
 </style>
 </head>
@@ -2645,14 +2658,14 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 </article>
 
 <article class="weekcard" data-cat="video ig">
-<div class="weekmedia"><span class="weekplat">影片 · 官方預告</span><iframe src="https://www.youtube-nocookie.com/embed/cuX6_hAKaIc?rel=0" title="IU B-movie MV 預告" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="weekmedia"><span class="weekplat">影片 · 官方預告</span><iframe src="https://www.youtube-nocookie.com/embed/cuX6_hAKaIc?rel=0&enablejsapi=1" title="IU B-movie MV 預告" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <div class="weekbody"><h3>〈B-movie〉MV 預告：與許南俊再續前緣</h3>
 <p>27 秒預告裡，知恩化身古典電影女主角，在花欄前替許南俊擋雨、陽台擁吻，影評人李東振戴著招牌紅框眼鏡驚喜入鏡。完整 MV 將於 2027-01-13 凌晨公開。</p>
 <p class="weeksrc">出處：EDAM 官方 SNS／YouTube 이지금 [IU Official] · 2026-12-16 凌晨公開 · <a href="https://www.youtube.com/watch?v=cuX6_hAKaIc" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a><br>報導：<a href="https://www.koreastardaily.com/tc/news/164932" target="_blank" rel="noopener">KSD 韓星網</a>、<a href="https://www.mirrormedia.mg/external/setn_1956584" target="_blank" rel="noopener">鏡週刊</a></p></div>
 </article>
 
 <article class="weekcard" data-cat="video ig">
-<div class="weekmedia"><span class="weekplat">影片 · 官方預告</span><iframe src="https://www.youtube-nocookie.com/embed/6aXfyTDQIno?rel=0" title="IU stranger 預告片" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="weekmedia"><span class="weekplat">影片 · 官方預告</span><iframe src="https://www.youtube-nocookie.com/embed/6aXfyTDQIno?rel=0&enablejsapi=1" title="IU stranger 預告片" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <div class="weekbody"><h3>〈stranger〉預告片：清空 IG 後的第一則貼文</h3>
 <p>知恩獨自坐在昏暗客廳沙發上看手機，投影播著她過去的舞台，歌詞唱著「陌生人，我有時不認識你」。這是她清空 IG 後的第一則貼文，同步公開於官方 YouTube。</p>
 <p class="weeksrc">出處：Instagram <a href="https://www.instagram.com/dlwlrma" target="_blank" rel="noopener">@dlwlrma</a> 與官方 YouTube 同步公開 · 2026-12-14 · <a href="https://www.youtube.com/watch?v=6aXfyTDQIno" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a><br>報導：<a href="https://iunow.live/en/news/iu-stranger-trailer-unknown-person-20261213.html" target="_blank" rel="noopener">IU NOW</a></p></div>
@@ -3053,8 +3066,83 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 </footer>
 </main>
 <script>
+/* 全站 YouTube 互斥：同時只能一支在播。登記頁面上所有 YT iframe（首頁 hero、必看舞台／應援教學卡片、
+   點歌、應援練習器、每週更新預告與彈窗），任一支開始播放（按站內按鈕或直接點影片本身）就自動暫停其他全部；
+   卡片影片直接收回縮圖。hero 被接管後不自動搶回，要按它的播放／開聲音才回來。 */
+(function(){
+  var frames=[],seq=0,current=null,playingNow=false,pauseHooks={};
+  function isYT(f){var src=f.getAttribute&&f.getAttribute('src')||'';return /youtube(-nocookie)?\.com\/embed\//.test(src);}
+  function fid(f){
+    if(f.id==='herovideo')return 'herovideo';
+    if(f.closest&&f.closest('#songplayer'))return 'songplayer';
+    if(f.closest&&f.closest('#syncvideo'))return 'syncplayer';
+    if(!f.__ytexId)f.__ytexId='ytex'+(++seq);
+    return f.__ytexId;
+  }
+  function send(f,msg){try{if(f.contentWindow)f.contentWindow.postMessage(JSON.stringify(msg),'*');}catch(e){}}
+  function handshake(f){
+    var id=fid(f);
+    send(f,{event:'listening',id:id,channel:'widget'});
+    send(f,{event:'command',func:'addEventListener',args:['onStateChange'],id:id,channel:'widget'});
+  }
+  function pauseFrame(f){
+    send(f,{event:'command',func:'pauseVideo',args:[],id:fid(f),channel:'widget'});
+    var h=pauseHooks[fid(f)];if(h)h();
+  }
+  function claim(f){
+    if(f){current=f;playingNow=true;}
+    frames=frames.filter(function(x){return x.isConnected;});
+    frames.forEach(function(x){if(x!==f)pauseFrame(x);});
+    if(window.activeVideo&&window.activeVideo.frame&&window.activeVideo.frame()!==f)window.activeVideo.stop();
+  }
+  function register(f){
+    if(!f||f.__ytex||!isYT(f))return;
+    f.__ytex=true;frames.push(f);
+    f.addEventListener('load',function(){handshake(f);setTimeout(function(){handshake(f);},800);});
+    handshake(f);
+  }
+  function scan(root){
+    if(!root)return;
+    if(root.tagName==='IFRAME')register(root);
+    if(root.querySelectorAll)root.querySelectorAll('iframe').forEach(register);
+  }
+  window.YTEx={
+    claim:claim,register:register,
+    current:function(){return current&&current.isConnected?current:null;},
+    isPlayingOther:function(f){return !!(playingNow&&current&&current!==f&&current.isConnected);},
+    onPause:function(id,fn){pauseHooks[id]=fn;}
+  };
+  window.addEventListener('message',function(e){
+    var host='';
+    try{host=new URL(e.origin).hostname;}catch(err){return;}
+    if(!/(^|\.)youtube(-nocookie)?\.com$/.test(host))return;
+    var data=e.data;
+    if(typeof data==='string'){try{data=JSON.parse(data);}catch(err){return;}}
+    if(!data)return;
+    var st=null;
+    if(data.info&&typeof data.info.playerState==='number')st=data.info.playerState;
+    else if(data.event==='onStateChange'&&typeof data.info==='number')st=data.info;
+    if(st===null)return;
+    var frame=null;
+    frames.forEach(function(x){if(x.contentWindow&&x.contentWindow===e.source)frame=x;});
+    if(!frame)return;
+    if(st===1){if(frame!==current||!playingNow)claim(frame);else current=frame;}
+    else if(frame===current&&(st===2||st===0))playingNow=false;
+  });
+  scan(document);
+  if(window.MutationObserver){
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        if(m.type==='attributes')register(m.target);
+        m.addedNodes.forEach(scan);
+      });
+    }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+  }
+})();
+</script>
+<script>
 var DATA={"songs": [{"album": "Lost and Found / Growing Up", "name": "Lost Child", "id": "G6GczDUM270", "alias": "迷兒", "ko": "미아"}, {"album": "Lost and Found / Growing Up", "name": "Boo", "id": "g3TP6XZ1Baw", "ko": "부"}, {"album": "Lost and Found / Growing Up", "name": "Marshmallow", "id": "slT80EySpKk", "ko": "마쉬멜로우"}, {"album": "Real", "name": "Nagging", "id": "zNAbEw574-Q", "alias": "嘮叨", "ko": "잔소리"}, {"album": "Real", "name": "Good Day", "id": "jeqdYqsrsA0", "ko": "좋은 날"}, {"album": "Real+", "name": "The Story Only I Didn't Know", "id": "qGWZUtfV3IU", "alias": "只有我不知道的故事", "ko": "나만 몰랐던 이야기"}, {"album": "OST / Single", "name": "Someday", "id": "Ta7AmyoSeuo"}, {"album": "OST / Single", "name": "Hold My Hand", "id": "3iM_06QeZi8", "alias": "抓住我的手", "ko": "내 손을 잡아"}, {"album": "Last Fantasy", "name": "You & I", "id": "NJR8Inf77Ac", "ko": "너랑 나"}, {"album": "Last Fantasy", "name": "Secret", "id": "ZDYUgV3a3Vo", "alias": "秘密", "ko": "비밀"}, {"album": "Last Fantasy", "name": "Last Fantasy", "id": "t0lus004uoc"}, {"album": "Last Fantasy", "name": "Wisdom Tooth", "id": "nS0FwpbZvvg", "alias": "愛情智齒", "ko": "사랑니"}, {"album": "Last Fantasy", "name": "Wallpaper Pattern", "id": "5I85JB5uvIk", "alias": "壁紙花紋", "ko": "벽지무늬"}, {"album": "Spring of a Twenty Year Old", "name": "A Day's End", "id": "gJtNx3P02Z4", "alias": "一天的盡頭", "ko": "하루 끝"}, {"album": "Modern Times", "name": "The Red Shoes", "id": "XaZptY3DCxk", "alias": "紅舞鞋", "ko": "분홍신"}, {"album": "Modern Times", "name": "Friday", "id": "EiVmQZwJhsA", "alias": "星期五見面", "ko": "금요일에 만나요"}, {"album": "Modern Times", "name": "The Day I Hate", "id": "Tqudgg0aBAI", "alias": "討厭的日子", "ko": "싫은 날"}, {"album": "Modern Times", "name": "Havana", "id": "3mk-DIcvVGU", "ko": "하바나"}, {"album": "Modern Times", "name": "Gloomy Clock", "id": "uZf9Q_SOzvY", "alias": "憂鬱時鐘", "ko": "우울시계"}, {"album": "A Flower Bookmark", "name": "The Meaning of You", "id": "4L-H_cXSNhQ", "alias": "你的意義", "ko": "너의 의미"}, {"album": "A Flower Bookmark", "name": "My Old Story", "id": "npttud7NkL0", "alias": "我的舊故事", "ko": "나의 옛날이야기"}, {"album": "A Flower Bookmark", "name": "Last Night Story", "id": "cxcxskPKtiI", "alias": "昨夜的故事", "ko": "어젯밤 이야기"}, {"album": "Collaboration", "name": "Not Spring, Love, or Cherry Blossoms", "id": "ouR4nn1G9r4", "alias": "除了春天、愛情和櫻花", "ko": "봄,사랑,벚꽃 말고"}, {"album": "Collaboration", "name": "Leon", "id": "U_KH7Tw97HU", "ko": "레옹"}, {"album": "CHAT-SHIRE", "name": "Twenty-three", "id": "42Gtm4-Ax2U", "alias": "二十三", "ko": "스물셋"}, {"album": "CHAT-SHIRE", "name": "Heart", "id": "he2C4lx63M0", "alias": "心", "ko": "마음"}, {"album": "CHAT-SHIRE", "name": "Knees", "id": "SfeaTW4bcAw", "alias": "膝蓋", "ko": "무릎"}, {"album": "CHAT-SHIRE", "name": "New Shoes", "id": "6hdlWxoRCxA", "alias": "新鞋", "ko": "새 신발"}, {"album": "CHAT-SHIRE", "name": "Glasses", "id": "o598G9ht748", "alias": "眼鏡", "ko": "안경"}, {"album": "Palette", "name": "Through the Night", "id": "BzYnNdJhZQw", "alias": "夜信", "ko": "밤편지"}, {"album": "Palette", "name": "Palette", "id": "d9IxdwEFk1c", "ko": "팔레트"}, {"album": "Palette", "name": "Can't Love You Anymore", "id": "ahg-na2UThU", "alias": "無法相愛的理由", "ko": "사랑이 잘"}, {"album": "Palette", "name": "Dlwlrma", "id": "FAI2wj2JGCI", "alias": "知金", "ko": "이 지금"}, {"album": "Palette", "name": "Ending Scene", "id": "Rh5ok0ljrzA", "alias": "這樣的結局", "ko": "이런 엔딩"}, {"album": "Palette", "name": "Jam Jam", "id": "KWjDSRdIFgc", "ko": "잼잼"}, {"album": "Palette", "name": "Black Out", "id": "77rsl3WZaBI"}, {"album": "A Flower Bookmark 2", "name": "Autumn Morning", "id": "ZDoH5dQ58ps", "alias": "秋日清晨", "ko": "가을 아침"}, {"album": "A Flower Bookmark 2", "name": "Secret Garden", "id": "eGXJs7zOHC4", "alias": "秘密花園", "ko": "비밀의 화원"}, {"album": "Palette", "name": "Dear Name", "id": "8zsYZFvKniw", "alias": "致名字", "ko": "이름에게"}, {"album": "Single", "name": "BBIBBI", "id": "nM0xDI5R50E", "ko": "삐삐"}, {"album": "Love Poem", "name": "Love Poem", "id": "OcVmaIlHZ1o"}, {"album": "Love Poem", "name": "Blueming", "id": "D1PvIWdJ8xo", "ko": "블루밍"}, {"album": "Love Poem", "name": "Above the Time", "id": "R3Fwdnij49o", "alias": "時間之外", "ko": "시간의 바깥"}, {"album": "Love Poem", "name": "Unlucky", "id": "l5Rb1pNre40"}, {"album": "Love Poem", "name": "Lullaby", "id": "aepREwo5Lio", "alias": "搖籃曲", "ko": "자장가"}, {"album": "Single", "name": "eight", "id": "TgOu00Mf3kI", "ko": "에잇"}, {"album": "OST / Single", "name": "Give You My Heart", "id": "euI-C1YONaU", "alias": "給你我的心", "ko": "마음을 드려요"}, {"album": "LILAC", "name": "Celebrity", "id": "0-q1KafFCLU"}, {"album": "LILAC", "name": "LILAC", "id": "v7bnOxV4jAc", "ko": "라일락"}, {"album": "LILAC", "name": "Coin", "id": "86BST8NIpNM", "ko": "코인"}, {"album": "LILAC", "name": "My Sea", "id": "nn1pbxe8bAI", "alias": "孩子與我的大海", "ko": "아이와 나의 바다"}, {"album": "LILAC", "name": "Flu", "id": "E787kCVAeL8"}, {"album": "LILAC", "name": "Empty Cup", "id": "2sQznc9CQxg", "alias": "空杯子", "ko": "빈 컵"}, {"album": "LILAC", "name": "Epilogue", "id": "c9E2IT1jHQY", "ko": "에필로그"}, {"album": "Single", "name": "strawberry moon", "id": "sqgxcCjD04s"}, {"album": "Pieces", "name": "Drama", "id": "vORDkdgLzEs", "ko": "드라마"}, {"album": "Pieces", "name": "Winter Sleep", "id": "SmQhRHS9-YA", "alias": "冬眠", "ko": "겨울잠"}, {"album": "Pieces", "name": "Next Stop", "id": "3nDzKulmSpg", "alias": "下一站", "ko": "정거장"}, {"album": "The Winning", "name": "Love wins all", "id": "JleoAppaxi0"}, {"album": "The Winning", "name": "Holssi", "id": "QKDjE-rqmSs", "ko": "홀씨"}, {"album": "The Winning", "name": "Shopper", "id": "9WKzt9QEmD4", "ko": "쇼퍼"}, {"album": "The Winning", "name": "Shh..", "id": "VIDQTyNmkN4", "ko": "쉬"}, {"album": "The Winning", "name": "I stan U", "id": "O-1FpjPP6_c", "alias": "成為觀眾", "ko": "관객이 될게"}, {"album": "Single", "name": "Bye, Summer", "id": "pDvBiB1waBk"}, {"album": "A Flower Bookmark 3", "name": "Never Ending Story", "id": "6J9ixwhDYSM", "ko": "네버 엔딩 스토리"}, {"album": "A Flower Bookmark 3", "name": "미인", "id": "l5Z1PBJLUss", "alias": "美人"}, {"album": "A Flower Bookmark 3", "name": "Square's Dream", "id": "r3WS1BOpgk4", "alias": "四方形的夢", "ko": "네모의 꿈"}, {"album": "Unknown Person", "name": "Unknown Planet", "id": "ezRoEK2ttw0", "ko": "이 별로부터"}, {"album": "Unknown Person", "name": "Dear my crazy soulmate", "id": "RdUV9Ms5GM4"}, {"album": "Growing Up", "name": "Looking at You", "id": "MmqVRM3u6ZY", "ko": "바라보기"}, {"album": "Growing Up", "name": "Pitiful", "id": "CGDP06NC7iE", "ko": "미워요"}, {"album": "Growing Up", "name": "A Dreamer", "id": "28DTbGM5H9I", "ko": "꿈꾸는 소녀"}, {"album": "Growing Up", "name": "Every Sweet Day", "id": "zRiQK4SmXSU"}, {"album": "Growing Up", "name": "Four Without Me", "id": "TNhndrqnUJk", "ko": "나 말고 넷"}, {"album": "Growing Up", "name": "You Know", "id": "NMY_G6nra2U"}, {"album": "Growing Up", "name": "Graduation Day", "id": "lHdN6tR77Cw", "ko": "졸업하는 날"}, {"album": "Growing Up", "name": "Feel So Good", "id": "CE13MJe_gWY"}, {"album": "Growing Up", "name": "Ugly Duckling", "id": "NK3y5QJ1rp8", "ko": "미운 오리"}, {"album": "IU...IM", "name": "Love Attack", "id": "sCqP0YmT5H8"}, {"album": "IU...IM", "name": "Taking a Train", "id": "auhwqjhL1nA", "ko": "기차를 타고"}, {"album": "IU...IM", "name": "Morning Tears", "id": "x5JBGMawty4", "ko": "아침 눈물"}, {"album": "IU...IM", "name": "Heartbeating Date", "id": "WrtiVElyYLY", "ko": "두근두근 데이트"}, {"album": "Real", "name": "Not Like This", "id": "G8vYfVcPDEU", "ko": "이게 아닌데"}, {"album": "Real", "name": "What I'm Doing Slow", "id": "S_8B6x89Uoo", "ko": "느리게 하는 일"}, {"album": "Real", "name": "The Night of the First Breakup", "id": "zrtwnrFefwA", "ko": "첫 이별 그날 밤"}, {"album": "Real", "name": "In a Room Alone", "id": "fulbnNA0WPM", "ko": "혼자 있는 방"}, {"album": "Real", "name": "Merry Christmas Ahead", "id": "w14rSMl35ro", "ko": "미리 메리 크리스마스"}, {"album": "Real+", "name": "Cruel Fairytale", "id": "s-wy8aamYC0", "ko": "잔혹동화"}, {"album": "Spring of a Twenty Year Old", "name": "Peach", "id": "61vK14Xd36o", "ko": "복숭아"}, {"album": "Spring of a Twenty Year Old", "name": "I Really Don't Like Her", "id": "i-hXNscPM8c", "ko": "그 애 참 싫다"}, {"album": "Last Fantasy", "name": "Sleeping Prince", "id": "Omiq0_Cpp6Q", "ko": "잠자는 숲 속의 왕자"}, {"album": "Last Fantasy", "name": "Holding a Star in My Heart", "id": "RfAuRfmFyb8", "ko": "별을 찾는 아이"}, {"album": "Last Fantasy", "name": "Uncle", "id": "tp4PZNbT75U", "ko": "삼촌"}, {"album": "Last Fantasy", "name": "Everything's Alright", "id": "uBlo4OiKeHY"}, {"album": "Last Fantasy", "name": "Teacher", "id": "3J4phJqVET8", "ko": "선생님"}, {"album": "Last Fantasy", "name": "The Abandoned", "id": "LWS-bKcOEPM", "ko": "길 잃은 강아지"}, {"album": "Last Fantasy", "name": "4AM", "id": "nBpeJ-Nt_S8"}, {"album": "Last Fantasy", "name": "L'Amant", "id": "sSJz7xnKGjE"}, {"album": "Modern Times", "name": "Love of B", "id": "3YRjLmURCyc", "ko": "을의 연애"}, {"album": "Modern Times", "name": "Everybody Has Secrets", "id": "KV4ciZdc9Yw", "ko": "누구나 비밀은 있다"}, {"album": "Modern Times", "name": "Between the Lips (50cm)", "id": "sBVca5KOpkM", "ko": "입술 사이"}, {"album": "Modern Times", "name": "Modern Times", "id": "GdNbfXqcOJ8"}, {"album": "Modern Times", "name": "Obliviate", "id": "jxyVnTjUDTQ"}, {"album": "Modern Times", "name": "Walk with Me, Girl", "id": "tYkOXrKViDk", "ko": "아이야 나랑 걷자"}, {"album": "Modern Times", "name": "Daydream", "id": "GaR7hwuBgeA", "ko": "한낮의 꿈"}, {"album": "Modern Times", "name": "Wait", "id": "1i9ZhJJufiM", "ko": "기다려"}, {"album": "Modern Times", "name": "Pastel Crayon", "id": "XNtUcZbYsew"}, {"album": "A Flower Bookmark", "name": "Flower", "id": "WjYcpJKJ6MA", "ko": "꽃"}, {"album": "A Flower Bookmark", "name": "Pierrot Smiles at Us", "id": "idcu7iLQAIw", "ko": "삐에로는 우릴 보고 웃지"}, {"album": "A Flower Bookmark", "name": "When Love Passes By", "id": "EM06XSULpgc", "ko": "사랑이 지나가면"}, {"album": "A Flower Bookmark", "name": "Dreams in Summer Night", "id": "vUOXl5bgK7I", "ko": "여름밤의 꿈"}, {"album": "A Flower Bookmark", "name": "Boom Ladi Dadi", "id": "ZRLmAc3VNa4", "ko": "꿍따리 샤바라"}, {"album": "CHAT-SHIRE", "name": "Zezé", "id": "I6c_Gjvruz8", "ko": "제제"}, {"album": "CHAT-SHIRE", "name": "The Shower", "id": "TRTquokWSCw", "ko": "푸르던"}, {"album": "CHAT-SHIRE", "name": "Red Queen", "id": "3ZtUl06trDc"}, {"album": "Palette", "name": "Full Stop", "id": "g-ytapKNCMM", "ko": "마침표"}, {"album": "A Flower Bookmark 2", "name": "Sleepless Rainy Night", "id": "xb3F_YlAb7k", "ko": "잠 못 드는 밤 비는 내리고"}, {"album": "A Flower Bookmark 2", "name": "By the Stream", "id": "zFcvAO5eZwE", "ko": "개여울"}, {"album": "A Flower Bookmark 2", "name": "Everyday with You", "id": "N_E6Jnt4zss", "ko": "매일 그대와"}, {"album": "Love Poem", "name": "The Visitor", "id": "y5YmTj8KDWM", "ko": "그 사람"}, {"album": "LILAC", "name": "Hi Spring Bye", "id": "jqhjFszlsdc", "ko": "봄 안녕 봄"}, {"album": "LILAC", "name": "Troll", "id": "hiUPJaHjuUk", "ko": "돌림노래"}, {"album": "LILAC", "name": "Ah Puh", "id": "7n9D8ZeOQv0", "ko": "어푸"}, {"album": "Pieces", "name": "Love Letter", "id": "4x7BrWTUmZo"}, {"album": "A Flower Bookmark 3", "name": "October 4th", "id": "ULhVF6UeRtA", "ko": "10월 4일"}, {"album": "A Flower Bookmark 3", "name": "Last Scene", "id": "Ah6V8_bFIjU", "ko": "라스트 씬"}, {"album": "Collaboration", "name": "Sogyeokdong", "id": "GHu39FEFIks", "ko": "소격동"}, {"album": "Collaboration", "name": "First Winter", "id": "1YZzSkP6KZo", "ko": "첫 겨울이니까"}], "videos": [{"id": "cuX6_hAKaIc", "title": "〈B-movie〉MV Teaser", "note": "2026 新專輯預告，許南俊共演", "cat": "mv"}, {"id": "6aXfyTDQIno", "title": "‘stranger’ Trailer", "note": "《Unknown Person》回歸預告", "cat": "mv"}, {"id": "nP1xjFX86Po", "title": "〈Unknown Planet〉MV", "note": "2026 先行雙主打", "cat": "mv"}, {"id": "RdUV9Ms5GM4", "title": "〈Dear my crazy soulmate〉MV", "note": "2026 先行雙主打", "cat": "mv"}, {"id": "JleoAppaxi0", "title": "〈Love wins all〉MV", "note": "2024，BTS 的 V 共演", "cat": "mv"}, {"id": "mFbILexYSQg", "title": "〈Holssi〉MV", "note": "2024《The Winning》", "cat": "mv"}, {"id": "kHW-UVXOcLU", "title": "〈Shopper〉MV", "note": "2024，唐唯驚喜出演", "cat": "mv"}, {"id": "VIDQTyNmkN4", "title": "〈Shh..〉MV", "note": "2024，HYEIN、趙元善、Patti Kim", "cat": "mv"}, {"id": "6J9ixwhDYSM", "title": "〈Never Ending Story〉MV", "note": "2025《花書籤三》", "cat": "mv"}, {"id": "l5Z1PBJLUss", "title": "〈美人〉MV", "note": "2025，feat. Balming Tiger", "cat": "mv"}, {"id": "0-q1KafFCLU", "title": "〈Celebrity〉MV", "note": "2021《LILAC》先行曲", "cat": "mv"}, {"id": "v7bnOxV4jAc", "title": "〈LILAC〉MV", "note": "2021，向二十代告別", "cat": "mv"}, {"id": "sqgxcCjD04s", "title": "〈strawberry moon〉MV", "note": "2021 單曲", "cat": "mv"}, {"id": "TgOu00Mf3kI", "title": "〈eight〉MV", "note": "2020，Prod. & Feat. SUGA", "cat": "mv"}, {"id": "D1PvIWdJ8xo", "title": "〈Blueming〉MV", "note": "2019《Love Poem》", "cat": "mv"}, {"id": "R3Fwdnij49o", "title": "〈時間之外〉MV", "note": "2019，與〈You & I〉相隔八年的續篇", "cat": "mv"}, {"id": "nM0xDI5R50E", "title": "〈BBIBBI〉MV", "note": "2018 出道十週年，黃牌警告", "cat": "mv"}, {"id": "BzYnNdJhZQw", "title": "〈夜信〉MV", "note": "2017，破億觀看的搖籃曲", "cat": "mv"}, {"id": "d9IxdwEFk1c", "title": "〈Palette〉MV", "note": "2017，feat. G-Dragon", "cat": "mv"}, {"id": "Rh5ok0ljrzA", "title": "〈這樣的結局〉MV", "note": "2017，金秀賢共演", "cat": "mv"}, {"id": "42Gtm4-Ax2U", "title": "〈二十三〉MV", "note": "2015《CHAT-SHIRE》", "cat": "mv"}, {"id": "ouR4nn1G9r4", "title": "〈除了春天、愛情和櫻花〉MV", "note": "2014，HIGH4 合作", "cat": "mv"}, {"id": "Q0xvVgKJxfs", "title": "〈紅舞鞋〉MV", "note": "2013《Modern Times》", "cat": "mv"}, {"id": "EiVmQZwJhsA", "title": "〈星期五見面〉MV", "note": "2013，feat. 張利貞", "cat": "mv"}, {"id": "f_iQRO5BdCM", "title": "〈You & I〉MV", "note": "2011，時光機的少女", "cat": "mv"}, {"id": "jeqdYqsrsA0", "title": "〈Good Day〉MV", "note": "2010，三段高音的起點", "cat": "mv"}, {"id": "ax1csKKQnns", "title": "〈Love wins all〉Live Clip", "note": "2024 HEREH 首爾場", "cat": "live"}, {"id": "pDvBiB1waBk", "title": "〈Bye, Summer〉Live Clip", "note": "2024 HEREH 安可 THE WINNING", "cat": "live"}, {"id": "O-1FpjPP6_c", "title": "〈成為觀眾〉Live Clip", "note": "2024 HEREH 首爾，寫給 Uaena 的歌", "cat": "live"}, {"id": "Cxzzg7L3Xgc", "title": "〈eight〉Live Clip", "note": "2022 The Golden Hour 體育場", "cat": "live"}, {"id": "nn1pbxe8bAI", "title": "〈孩子與我的大海〉Live Clip", "note": "2022 The Golden Hour", "cat": "live"}, {"id": "o_nxIQTM_B0", "title": "〈Blueming〉Live Clip", "note": "2019 Love Poem 巡演，近億觀看", "cat": "live"}, {"id": "3iM_06QeZi8", "title": "〈抓住我的手〉Live Clip", "note": "2019 Love Poem 巡演", "cat": "live"}, {"id": "OcVmaIlHZ1o", "title": "〈Love Poem〉Live Clip", "note": "2019，慰藉之歌", "cat": "live"}, {"id": "tJM0yIbg8iQ", "title": "〈eight〉Acoustic Live", "note": "吉他自彈自唱版", "cat": "live"}, {"id": "8zsYZFvKniw", "title": "〈致名字〉Special Clip", "note": "1theK 特別舞台", "cat": "live"}, {"id": "L1JUfCyeT5E", "title": "〈膝蓋〉Special Clip", "note": "1theK 特別舞台", "cat": "live"}, {"id": "3OC6RPBCSPE", "title": "〈Coin〉Special Clip", "note": "1theK 4K 舞台", "cat": "live"}, {"id": "OP9I2w7UMDc", "title": "IU's Palette Ep.19", "note": "與 SUGA 的調色盤", "cat": "live"}, {"id": "occjvSuXgy0", "title": "IU's Palette Ep.31", "note": "與 IVE 一起", "cat": "live"}, {"id": "WE4LU1ks8u4", "title": "IU's Palette Ep.33", "note": "與 i-dle 一起", "cat": "live"}, {"id": "QTqvR6vVyfc", "title": "[IU TV] 生日 Vlog", "note": "Happy IU day，完美的一天", "cat": "daily"}, {"id": "h-M2OeuyZmg", "title": "[IU TV] 美式早餐", "note": "巡演日常，吃早餐的知金", "cat": "daily"}, {"id": "ExSobm95Wxs", "title": "[IU TV] Shopper 美國出差記", "note": "和弟弟一起的美國行", "cat": "daily"}, {"id": "drXe4NG0qSo", "title": "[IU TV] 我剪了短髮", "note": "Yes I got a bob cut", "cat": "daily"}, {"id": "OC9tjRFZzj4", "title": "短髮知金的戲院出遊", "note": "舞台問候 Sketch Film", "cat": "daily"}, {"id": "F1gfOZFFnxo", "title": "Cosmopolitan Sketch Film", "note": "畫報拍攝日常", "cat": "daily"}, {"id": "hGWn5mFcOr4", "title": "夢幻廚師 IU Ep.3", "note": "做橘子布丁與橘子茶", "cat": "daily"}, {"id": "9y_97VDjLe8", "title": "夢幻廚師 IU Ep.1", "note": "出道 13 週年生日餐：海帶湯+辣炒豬肉", "cat": "daily"}, {"id": "WzyVNQSgJhw", "title": "宅家訊號：世界最初亂七八糟直播", "note": "EDAM 宅家日常", "cat": "daily"}, {"id": "MhnFWofDzc0", "title": "宅家訊號：料理教室", "note": "叮叮咚咚做菜", "cat": "daily"}, {"id": "eWSzqeGeTls", "title": "〈Unknown Planet〉錄音花絮", "note": "Recording Behind", "cat": "daily"}, {"id": "S-hEbBXf4wY", "title": "〈Love wins all〉錄音花絮", "note": "Recording Behind", "cat": "daily"}, {"id": "XC5FtNIgaQ4", "title": "〈Never Ending Story〉錄音花絮", "note": "Recording Behind", "cat": "daily"}, {"id": "Fo5ZHORQUVw", "title": "15 年前〈You & I〉練習影片", "note": "回歸前一天公開的未公開練習", "cat": "daily"}, {"id": "1q46kUP7dXg", "title": "[IU TV] IU X Crush", "note": "吱呀作響的一天", "cat": "daily"}, {"id": "l6FS00uGoNI", "title": "[IU TV] 罪名：瘋狂靈魂伴侶", "note": "新歌拍攝日常", "cat": "daily"}, {"id": "xn-sXh2y0dk", "title": "〈我和你 I&YOU〉Live Clip", "note": "2023 粉絲演唱會 I+UN1VER5E", "cat": "fan"}, {"id": "wyoojS3ca98", "title": "UAENA 9 期招募", "note": "官方粉絲俱樂部", "cat": "fan"}, {"id": "VJS3SB22FNQ", "title": "UAENA 8 期招募", "note": "官方粉絲俱樂部", "cat": "fan"}, {"id": "yEsEoANKWtk", "title": "UAENA 1 期招募", "note": "夢開始的地方", "cat": "fan"}, {"id": "e_BV2nE3AoU", "title": "2027 學測應援訊息", "note": "給考生 Uaena 的信", "cat": "fan"}, {"id": "ZwJ-ibRKeWo", "title": "2027 Season's Greetings 預覽", "note": "年曆幕後", "cat": "fan"}, {"id": "3RwRrxiG5j4", "title": "〈Dear my crazy soulmate〉Live Clip", "note": "唱給靈魂伴侶 Uaena", "cat": "fan"}, {"id": "ezRoEK2ttw0", "title": "〈Unknown Planet〉Live Clip", "note": "新歌現場首唱", "cat": "fan"}]};
-function embed(id,muted){return "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1"+(muted?"&mute=1":"");}
+function embed(id,muted){return "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1&enablejsapi=1"+(muted?"&mute=1":"");}
 /* 同一時間只播一支：不自動播放、hover 不預覽，點了才播（有聲音）；
    滑鼠移開不停止，點 ✕ 關閉或開始播另一支才停 */
 var activeVideo=null;
@@ -3071,7 +3159,7 @@ function makeVideoCard(v,opts){
     var vsrc=/粉絲/.test(v.note)?'出處：YouTube 粉絲頻道（非官方）':(/SBS/.test(v.note)?'出處：YouTube · SBS Catch':(/1theK/.test(v.note)?'出處：YouTube · 1theK':'出處：YouTube 官方上傳（이지금 [IU Official] 等官方頻道）'));
     card.innerHTML='<div class="vthumb" role="button" tabindex="0" aria-label="播放 '+v.title+'">'+thumb+'</div><div class="vmeta">'+(opts.feature?'<span class="vbadge">主打舞台</span>':'')+'<b>'+v.title+'</b><p>'+(opts.hook||v.note)+'</p><p class="vsrc">'+vsrc+' · 縮圖為 YouTube 官方縮圖</p><a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">在 YouTube 觀看原始影片 ↗</a></div>';
     var btn=card.querySelector('.vthumb'),state='idle';
-    var api={isFeature:!!opts.feature,stop:function(){
+    var api={isFeature:!!opts.feature,frame:function(){return btn.querySelector('iframe');},stop:function(){
       state='idle';btn.classList.remove('active');btn.innerHTML=thumb;
       card.classList.remove('playing','previewing');
       btn.setAttribute('aria-label','播放 '+v.title);
@@ -3086,6 +3174,7 @@ function makeVideoCard(v,opts){
       btn.innerHTML='<iframe src="'+embed(v.id,false)+'" title="'+v.title+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
         +'<button type="button" class="vclose" aria-label="關閉 '+v.title+'">'+window.Ico.close+'</button>';
       btn.querySelector('.vclose').addEventListener('click',function(e){e.stopPropagation();api.stop();});
+      if(window.YTEx)YTEx.claim(btn.querySelector('iframe'));
     }
     btn.addEventListener('click',function(e){
       if(e.target.closest&&e.target.closest('.vclose'))return;
@@ -3314,10 +3403,11 @@ function playSong(s,scrollPage,startAt,queueSongs,fromHistory){
     playQueue=DATA.songs.slice(idxAll+1);
   }
   queueAdvanceLock=false;
-  var src=embed(s.id,false)+'&enablejsapi=1';
+  var src=embed(s.id,false);
   if(start>0)src+='&start='+Math.floor(start);
   player.innerHTML='<iframe src="'+src+'" title="IU '+s.name+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   ytHandshake(player.querySelector('iframe'));
+  if(window.YTEx)YTEx.claim(player.querySelector('iframe'));
   setNowPlaying(s);
   renderSongLyrics(s);
   markCurrentSong(true);
@@ -3396,7 +3486,7 @@ if(spPlayBtn)spPlayBtn.addEventListener('click',function(){
     return;
   }
   if(songPlaying){ytCommand('pauseVideo');songPlaying=false;}
-  else{ytCommand('playVideo');songPlaying=true;songYtStamp=performance.now();}
+  else{if(window.YTEx)YTEx.claim(player.querySelector('iframe'));ytCommand('playVideo');songPlaying=true;songYtStamp=performance.now();}
   updatePlayBtn();markCurrentSong(false);
 });
 var spPrevBtn=document.getElementById('spprev');
@@ -3404,6 +3494,7 @@ if(spPrevBtn)spPrevBtn.addEventListener('click',function(){
   /* 播超過 3 秒先回這首開唱處，否則回上一首（跟 Spotify 一樣） */
   var start=SONG_START[currentSongId]||0;
   if(songStarted&&songNowSec()>start+3){
+    if(window.YTEx)YTEx.claim(player.querySelector('iframe'));
     ytCommand('seekTo',[start,true]);ytCommand('playVideo');
     songYtTime=start;songYtStamp=performance.now();songPlaying=true;lastPlayTime=start;
     updatePlayBtn();updateProgress(true);updateSongLyrics(true);
@@ -3512,6 +3603,7 @@ function renderSongLyrics(s){
         var frame=player.querySelector('iframe');
         if(frame&&frame.contentWindow){
           try{
+            if(window.YTEx)YTEx.claim(frame);
             frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[target,true],id:'songplayer',channel:'widget'}),'*');
             frame.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[],id:'songplayer',channel:'widget'}),'*');
           }catch(e){}
@@ -5092,28 +5184,44 @@ document.addEventListener('keydown',function(e){
   function cmd(func){
     if(frame.contentWindow)frame.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:[]}),'*');
   }
+  function paintPlay(){
+    setIcoBtn(playBtn,userPaused?'play':'pause',userPaused?'播放':'暫停');
+    playBtn.setAttribute('aria-pressed',userPaused?'true':'false');
+    playBtn.setAttribute('aria-label',userPaused?'播放首頁影片':'暫停首頁影片');
+  }
+  /* 全站互斥：別支 YT 開始播就停 hero 且不自動搶回；按播放／開聲音才接管並停其他支 */
+  if(window.YTEx)YTEx.onPause('herovideo',function(){
+    if(!userPaused){userPaused=true;paintPlay();}
+  });
+  function resumeHero(){
+    if(window.YTEx)YTEx.claim(frame);
+    cmd('playVideo');
+  }
   soundBtn.addEventListener('click',function(){
     muted=!muted;
     cmd(muted?'mute':'unMute');
-    if(!muted&&!userPaused)cmd('playVideo');
+    if(!muted){userPaused=false;paintPlay();resumeHero();}
     setIcoBtn(soundBtn,muted?'volOff':'volOn',muted?'開啟聲音':'靜音');
     soundBtn.setAttribute('aria-pressed',muted?'false':'true');
   });
   playBtn.addEventListener('click',function(){
     userPaused=!userPaused;
-    cmd(userPaused?'pauseVideo':'playVideo');
-    setIcoBtn(playBtn,userPaused?'play':'pause',userPaused?'播放':'暫停');
-    playBtn.setAttribute('aria-pressed',userPaused?'true':'false');
-    playBtn.setAttribute('aria-label',userPaused?'播放首頁影片':'暫停首頁影片');
+    if(userPaused)cmd('pauseVideo');else resumeHero();
+    paintPlay();
   });
+  function autoResume(){
+    /* 捲回畫面只在沒有其他 YT 正在播時才自動續播 hero，不搶別人的播放 */
+    if(!userPaused&&!(window.YTEx&&YTEx.isPlayingOther(frame)))cmd('playVideo');
+  }
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(entries){
       inView=entries[0].isIntersecting;
-      if(!userPaused)cmd(inView?'playVideo':'pauseVideo');
+      if(inView)autoResume();else if(!userPaused)cmd('pauseVideo');
     },{threshold:.2}).observe(frame);
   }
   document.addEventListener('visibilitychange',function(){
-    if(!userPaused)cmd(document.hidden||!inView?'pauseVideo':'playVideo');
+    if(document.hidden||!inView){if(!userPaused)cmd('pauseVideo');}
+    else autoResume();
   });
 })();
 </script>
@@ -6100,6 +6208,7 @@ function loadSong(song,autoplay,startAt){
   var startSec=Math.floor(toVideoTime(startAt));
   videoEl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+vidNow()+'?rel=0&playsinline=1&enablejsapi=1'+(startSec>1?'&start='+startSec:'')+(autoplay?'&autoplay=1':'')+'" title="IU '+esc(song.title)+(mode==='guide'?' 官方應援教學':'')+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   iframe=videoEl.querySelector('iframe');
+  if(autoplay&&window.YTEx)YTEx.claim(iframe);
   iframe.addEventListener('load',function(){handshake();setTimeout(handshake,700);setTimeout(function(){cmd('setPlaybackRate',[rate]);if(autoplay)cmd('playVideo');},900);});
   srcEl.innerHTML=(mode==='guide'&&g?'應援影片模式：官方應援教學影片（이지금 [IU Official] Fanchants Guide），已對齊歌曲時間軸，同步歌詞與金色應援照常；教學開頭講解跳過至歌曲開始處，完整教學請開下方教學影片連結。 ':'MV 模式：')+esc(song.src)+' '+(SYNC_CHANT_SRC[song.id]?esc(SYNC_CHANT_SRC[song.id])+' <a href="https://fanchants.iutsc.com/" target="_blank" rel="noopener">IU Fanchants 應援詞網站 ↗</a> · <a href="https://namu.wiki/w/%EC%95%84%EC%9D%B4%EC%9C%A0/%EC%9D%91%EC%9B%90%EB%B2%95" target="_blank" rel="noopener">나무위키「아이유/응원법」↗</a>':'')+' 歌詞版權歸原作者與權利人，本站非官方、非營利，僅供粉絲練習；完整歌詞請以官方影片字幕為準。 <a href="https://www.youtube.com/watch?v='+song.vid+'" target="_blank" rel="noopener">在 YouTube 開啟原始影片 ↗</a>'+(g?' · <a href="https://www.youtube.com/watch?v='+g.vid+'" target="_blank" rel="noopener">在 YouTube 開啟官方應援教學影片 ↗</a>':'');
   lyricsEl.innerHTML='';
@@ -6149,6 +6258,7 @@ function loadSong(song,autoplay,startAt){
 function seekTo(t){
   t=Math.max(minSongTime(),t);
   setLocal(t);ytTime=t;ytStamp=performance.now();
+  if(window.YTEx)YTEx.claim(iframe);
   cmd('seekTo',[toVideoTime(t),true]);cmd('playVideo');cmd('setPlaybackRate',[rate]);
   playing=true;setPlayUI(true);
   update(t,true);paintProgress(t);
@@ -6157,6 +6267,7 @@ function setPlaying(on){
   if(on===playing&&on)return;
   setLocal(nowSec());
   playing=on;
+  if(on&&window.YTEx)YTEx.claim(iframe);
   cmd(on?'playVideo':'pauseVideo');
   if(on)cmd('setPlaybackRate',[rate]);
   setPlayUI(on);
