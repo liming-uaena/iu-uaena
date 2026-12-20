@@ -239,38 +239,34 @@ h2{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:700;line-height:
 @media(max-width:640px){.phero-fig{aspect-ratio:4/5}.phero-fig figcaption{padding:64px 18px 16px}.phero-arrow{width:40px;height:40px}.phero-arrow.prev{left:9px}.phero-arrow.next{right:9px}.filmstrip figure{flex-basis:96px;height:132px}}
 @media(prefers-reduced-motion:reduce){.phero-fig img,.filmstrip figure,.filmstrip figure img,.phero-arrow{transition:none}.phero-fig.swap img{animation:none}.phero-fig:hover img,.filmstrip figure:hover,.filmstrip figure.on{transform:none}}
 /* 知恩成長史：中軸時間軸捲動故事，一段一圖左右交錯 */
-.tlbar{position:sticky;top:118px;z-index:6;display:flex;align-items:center;gap:14px;background:rgba(36,26,48,.88);border:1px solid rgba(242,200,121,.45);border-radius:999px;padding:8px 18px;margin:6px 0 8px;backdrop-filter:blur(10px);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.tlbar{position:relative;display:flex;align-items:center;gap:14px;background:rgba(36,26,48,.88);border:1px solid rgba(242,200,121,.45);border-radius:999px;padding:8px 18px;margin:6px 0 14px;backdrop-filter:blur(10px);box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .tlbar b{font-family:"Noto Serif TC",serif;color:var(--glow);font-size:16px;white-space:nowrap}
 .tlbartrack{flex:1;height:6px;border-radius:999px;background:rgba(245,239,232,.16);overflow:hidden}
 .tlbartrack i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#f2c879,#f0a8c8);transition:width .15s linear}
 .tlbar span{color:var(--dim);font-size:13px;font-weight:700;white-space:nowrap}
-@media(max-width:899px){.tlbar{top:176px}}
-.tl{position:relative;display:grid;gap:56px;margin-top:18px;padding:12px 0}
-.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(rgba(242,200,121,.06),rgba(242,200,121,.34),rgba(242,200,121,.06))}
-.tl::after{content:"";position:absolute;left:50%;top:0;width:3px;height:var(--tlp,0%);transform:translateX(-50%);background:linear-gradient(#f2c879,#f0a8c8);border-radius:999px;box-shadow:0 0 12px rgba(242,200,121,.65);z-index:1}
-.tl>div{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5.5vw,72px);align-items:center}
-.tl>div::before{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:var(--glow);border:3px solid #2a1c3d;transform:translate(-50%,-50%);box-shadow:0 0 10px 2px rgba(242,200,121,.45);z-index:2;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.tl{position:relative;display:grid;gap:56px;margin-top:18px;padding:28px clamp(16px,3vw,36px);border:1px solid var(--border);border-radius:28px}
+.tl::before{content:"";position:absolute;left:50%;pointer-events:none;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(rgba(242,200,121,.06),rgba(242,200,121,.34),rgba(242,200,121,.06))}
+.tl::after{content:"";position:absolute;left:50%;top:0;width:3px;height:var(--tlp,0%);transform:translateX(-50%);background:linear-gradient(#f2c879,#f0a8c8);border-radius:999px;box-shadow:0 0 12px rgba(242,200,121,.65);z-index:1;pointer-events:none}
+.tl>div{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);column-gap:0;align-items:center}
+.tl>div>:first-child{grid-column:1;grid-row:1;min-width:0}
+.tl>div>:last-child{grid-column:3;grid-row:1;min-width:0}
+.tl>div:nth-child(even)>:first-child{grid-column:3}
+.tl>div:nth-child(even)>:last-child{grid-column:1}
+@media(max-width:900px){.tl>div{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr)}}
+.tl>div::before{content:"";position:absolute;left:50%;top:50%;pointer-events:none;width:14px;height:14px;border-radius:50%;background:var(--glow);border:3px solid #2a1c3d;transform:translate(-50%,-50%);box-shadow:0 0 10px 2px rgba(242,200,121,.45);z-index:2;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
 .tl>div.now::before{transform:translate(-50%,-50%) scale(1.55);box-shadow:0 0 20px 5px rgba(242,200,121,.75)}
-.tl>div:nth-child(even) .tlimgwrap{order:2}
 .tlimgwrap{overflow:hidden;border-radius:26px;border:1px solid var(--border);box-shadow:0 20px 44px rgba(0,0,0,.42);aspect-ratio:4/3;transition:border-color .3s ease,box-shadow .3s ease}
 .tl>div img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .65s cubic-bezier(.22,1,.36,1)}
 @media(hover:hover){.tlimgwrap:hover{border-color:rgba(242,200,121,.85);box-shadow:0 24px 52px rgba(0,0,0,.48),0 0 26px rgba(242,200,121,.22)}.tlimgwrap:hover img{transform:scale(1.09)}}
-.tl .yr{display:inline-block;font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;color:var(--glow);line-height:1.2;cursor:pointer;text-shadow:0 2px 12px rgba(18,10,28,.8)}
-.tl .yr:hover{color:#ffe3ae;text-decoration:underline;text-underline-offset:5px}
-.tl .yr:focus-visible,.tl b:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
-.tl b{display:block;font-family:"Noto Serif TC",serif;font-size:23px;font-weight:900;line-height:1.4;margin:5px 0 8px;cursor:pointer}
-.tl b:hover{color:var(--glow)}
+.tl .yr{display:inline-block;font-family:"Noto Serif TC",serif;font-size:30px;font-weight:900;color:var(--glow);line-height:1.2;text-shadow:0 2px 12px rgba(18,10,28,.8)}
+.tl b{display:block;font-family:"Noto Serif TC",serif;font-size:23px;font-weight:900;line-height:1.4;margin:5px 0 8px}
 .tl p{margin:0;color:rgba(245,239,232,.93);font-size:15.5px;line-height:1.85}
-.tl .tlp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tl>div.open .tlp{display:block;-webkit-line-clamp:unset;overflow:visible}
-.tltoggle{display:inline-block;margin-top:9px;color:var(--glow);font-size:13.5px;font-weight:800;cursor:pointer}
-.tltoggle:hover{text-decoration:underline;text-underline-offset:3px}
 .tl .imgcredit{color:var(--dim);font-size:12px;margin-top:10px}
 @media(max-width:760px){
-.tl{gap:42px}.tl::before,.tl::after{left:11px}
+.tl{gap:42px;padding:22px 14px}.tl::before,.tl::after{left:25px}
 .tl>div{grid-template-columns:minmax(0,1fr);gap:16px;padding-left:38px}
 .tl>div::before{left:11px;top:26px}
-.tl>div:nth-child(even) .tlimgwrap{order:0}
+.tl>div>:first-child,.tl>div>:last-child,.tl>div:nth-child(even)>:first-child,.tl>div:nth-child(even)>:last-child{grid-column:1;grid-row:auto}
 .tlimgwrap{aspect-ratio:16/10}
 .tl .yr{font-size:24px}.tl b{font-size:20px}
 }
@@ -663,12 +659,15 @@ img[data-album-group]:focus-visible{outline:2px solid var(--glow);outline-offset
 .classroom{margin-top:28px;background:rgba(56,42,74,.92);border:1px solid rgba(242,200,121,.45);border-radius:28px;padding:24px 22px 26px;box-shadow:0 16px 34px rgba(0,0,0,.32)}
 .classroom h3{margin:0;font-family:"Noto Serif TC",serif;font-size:26px;color:var(--glow)}
 .classroom .csub{margin:8px 0 0;color:rgba(245,239,232,.92);font-size:15px;line-height:1.7}
-.salechips{display:grid;gap:10px;margin:18px 0 6px}
+.salechips{display:grid;gap:14px;margin:18px 0 6px;width:100%}
 @media(min-width:700px){.salechips{grid-template-columns:1fr 1fr}}
-.salechip{background:linear-gradient(160deg,rgba(90,67,120,.95),rgba(68,51,90,.95));border:1px solid var(--border);border-radius:20px;padding:14px 18px}
-.salechip b{display:block;font-size:16px}
+.salechip{background:linear-gradient(160deg,rgba(90,67,120,.95),rgba(68,51,90,.95));border:1px solid var(--border);border-radius:20px;padding:22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.salechip b{display:block;font-size:17px}
 .salechip span{color:var(--dim);font-size:13.5px}
-.salechip .cd{display:block;margin-top:6px;font-family:"Noto Serif TC",serif;font-size:22px;font-weight:900;color:var(--glow);letter-spacing:.02em}
+.salechip .cd{display:block;margin-top:8px;font-family:"Noto Serif TC",serif;font-size:clamp(26px,3.6vw,34px);font-weight:900;color:var(--glow);letter-spacing:.02em;font-variant-numeric:tabular-nums;transform-origin:center}
+.salechip .cd.tick{animation:cdtick .45s cubic-bezier(.22,1,.36,1)}
+@keyframes cdtick{0%{transform:scale(1.07);text-shadow:0 0 22px rgba(242,200,121,.85)}100%{transform:scale(1);text-shadow:0 0 0 rgba(242,200,121,0)}}
+@media(prefers-reduced-motion:reduce){.salechip .cd.tick{animation:none}}
 .lessons{display:grid;gap:12px;margin-top:16px}
 @media(min-width:900px){.lessons{grid-template-columns:1fr 1fr}}
 .lesson{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:20px;padding:16px 18px}
@@ -1441,21 +1440,29 @@ h2{font-size:22px}
 
 /* ===== 圖卡牆改橫滑列＋演員時間軸交錯（2026-12-20）：不再多排併排鋪滿 ===== */
 .railwrap{position:relative}
-.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.salechips,.grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:6px;padding:14px 6px 18px;scrollbar-width:thin;scrollbar-color:rgba(242,200,121,.55) transparent;-webkit-overflow-scrolling:touch}
-.cards:not(.actor-tl)::-webkit-scrollbar,.albums::-webkit-scrollbar,.stats::-webkit-scrollbar,.count::-webkit-scrollbar,.citygroups::-webkit-scrollbar,.lessons::-webkit-scrollbar,.salechips::-webkit-scrollbar,.grid::-webkit-scrollbar{height:8px}
-.cards:not(.actor-tl)::-webkit-scrollbar-thumb,.albums::-webkit-scrollbar-thumb,.stats::-webkit-scrollbar-thumb,.count::-webkit-scrollbar-thumb,.citygroups::-webkit-scrollbar-thumb,.lessons::-webkit-scrollbar-thumb,.salechips::-webkit-scrollbar-thumb,.grid::-webkit-scrollbar-thumb{background:rgba(242,200,121,.55);border-radius:999px}
-.cards:not(.actor-tl)::-webkit-scrollbar-track,.albums::-webkit-scrollbar-track,.stats::-webkit-scrollbar-track,.count::-webkit-scrollbar-track,.citygroups::-webkit-scrollbar-track,.lessons::-webkit-scrollbar-track,.salechips::-webkit-scrollbar-track,.grid::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:999px}
+.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:6px;padding:14px 6px 18px;scrollbar-width:thin;scrollbar-color:rgba(242,200,121,.55) transparent;-webkit-overflow-scrolling:touch}
+.cards:not(.actor-tl)::-webkit-scrollbar,.albums::-webkit-scrollbar,.stats::-webkit-scrollbar,.count::-webkit-scrollbar,.citygroups::-webkit-scrollbar,.lessons::-webkit-scrollbar::-webkit-scrollbar,.grid::-webkit-scrollbar{height:8px}
+.cards:not(.actor-tl)::-webkit-scrollbar-thumb,.albums::-webkit-scrollbar-thumb,.stats::-webkit-scrollbar-thumb,.count::-webkit-scrollbar-thumb,.citygroups::-webkit-scrollbar-thumb,.lessons::-webkit-scrollbar-thumb::-webkit-scrollbar-thumb,.grid::-webkit-scrollbar-thumb{background:rgba(242,200,121,.55);border-radius:999px}
+.cards:not(.actor-tl)::-webkit-scrollbar-track,.albums::-webkit-scrollbar-track,.stats::-webkit-scrollbar-track,.count::-webkit-scrollbar-track,.citygroups::-webkit-scrollbar-track,.lessons::-webkit-scrollbar-track::-webkit-scrollbar-track,.grid::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:999px}
 .cards:not(.actor-tl)>.card{flex:0 0 min(340px,82vw);scroll-snap-align:start}
 .albums>.album{flex:0 0 min(272px,70vw);scroll-snap-align:start}
 .albums.studio>.album{flex-basis:min(308px,76vw)}
 .stats>.stat{flex:0 0 min(262px,74vw);scroll-snap-align:start}
 .count>.stat{flex:0 0 min(368px,86vw);scroll-snap-align:start}
 .citygroups>.citygroup{flex:0 0 min(300px,80vw);scroll-snap-align:start}
-.lessons{align-items:flex-start}
 .lessons>.lesson{flex:0 0 min(430px,88vw);scroll-snap-align:start}
-.salechips>.salechip{flex:0 0 min(384px,86vw);scroll-snap-align:start}
 .grid>.vcard{flex:0 0 min(430px,86vw);scroll-snap-align:start}
-.cards:not(.actor-tl):focus-visible,.albums:focus-visible,.stats:focus-visible,.count:focus-visible,.citygroups:focus-visible,.lessons:focus-visible,.salechips:focus-visible,.grid:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:16px}
+.cards:not(.actor-tl):focus-visible,.albums:focus-visible,.stats:focus-visible,.count:focus-visible,.citygroups:focus-visible,.lessons:focus-visible,.grid:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:16px}
+/* 橫滑列卡片等高：同一列拉齊高度、底部對齊，內部區塊撐滿 */
+.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.grid,.vrail,.channels,#spalbums{align-items:stretch}
+.cards:not(.actor-tl)>*,.albums>*,.stats>*,.count>*,.citygroups>*,.lessons>*,.grid>*,.vrail>*,.channels>*,#spalbums>*{align-self:stretch}
+.cards:not(.actor-tl)>.card,.lessons>.lesson,.citygroups>.citygroup,.stats>.stat,.count>.stat{display:flex;flex-direction:column}
+.albums>.album{display:flex;flex-direction:column}
+.albums>.album .am{flex:1;display:flex;flex-direction:column}
+.albums>.album .albumcredit{margin-top:auto;padding-top:8px}
+.vrail .vcard,.grid>.vcard{display:flex;flex-direction:column}
+.vrail .vmeta,.grid .vmeta{flex:1;display:flex;flex-direction:column}
+.vrail .vmeta a,.grid .vmeta a{margin-top:auto;padding-top:6px}
 .railbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(56,42,74,.94);border:1px solid rgba(242,200,121,.55);color:var(--glow);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s ease,background .2s ease}
 .railbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .railbtn.prev{left:-8px}
@@ -1776,7 +1783,7 @@ h2{font-size:22px}
 </section>
 
 <section id="story">
-<h2>知恩成長史：從一間房到世界舞台</h2><p class="sub">一年一段，慢慢往下滑；點年份展開那一年的故事。</p>
+<h2>知恩成長史：從一間房到世界舞台</h2><p class="sub">一年一段，慢慢往下滑，讀她從一間房走到世界舞台的故事。</p>
 <div class="links jumpchips"><a href="#story">成長史</a><a href="#albums">作品與專輯</a><a href="#edam">EDAM 與她的團隊</a><a href="#charity">捐款天使</a><a href="#awards">獎項與紀錄</a><a href="#more-iu">更多知恩</a></div>
 <div class="tlbar" id="tlbar" aria-hidden="true"><b id="tlyear">1993–2007</b><div class="tlbartrack"><i id="tlbarfill"></i></div><span id="tlpct">0%</span></div>
 <div class="tl">
@@ -2047,15 +2054,24 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <script>
 (function(){
   function pad(n){return (n<10?'0':'')+n;}
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function tick(){
     document.querySelectorAll('[data-cd]').forEach(function(el){
       var diff=new Date(el.getAttribute('data-cd')).getTime()-Date.now();
-      if(diff<=0){el.textContent='已開賣，祝搶票順利';return;}
-      var d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,sec=Math.floor(diff/1000)%60;
-      el.textContent='還有 '+(d>0?d+' 天 ':'')+pad(h)+':'+pad(m)+':'+pad(sec);
+      var text;
+      if(diff<=0){text='已開賣，祝搶票順利';}
+      else{
+        var d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,sec=Math.floor(diff/1000)%60;
+        text='還有 '+(d>0?d+' 天 ':'')+pad(h)+':'+pad(m)+':'+pad(sec);
+      }
+      if(el.textContent!==text){
+        el.textContent=text;
+        if(!reduce&&diff>0){el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick');}
+      }
     });
+    setTimeout(tick,1000-(Date.now()%1000)+20);
   }
-  tick();setInterval(tick,1000);
+  tick();
 })();
 </script>
 
@@ -2066,7 +2082,7 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <div class="lesson"><b><i>1</i>練應援</b><ul>
 <li>必練第一名是〈You &amp; I〉中後段全場一起喊的<span class="key">「아이유 참 좋다」</span>，只學一句就學這句。</li>
 <li>再來是〈Holssi〉進副歌前的 <span class="key">You say 'hoo'</span>、〈Celebrity〉的 You are my celebrity，都很容易上手。</li>
-<li>本站<a href="#cheer">應援練起來</a>有 12 張應援字卡，點卡片直接跳對應的教學影片，跟著喊幾遍就會了。</li>
+<li>本站<a href="#cheer">應援練起來</a>有 19 首應援歌，點卡片直接跳對應的教學影片，跟著喊幾遍就會了。</li>
 <li>慢歌應援不用大聲，準時、整齊就是最美的應援；喊錯也沒關係，開心最重要。</li>
 </ul></div>
 <div class="lesson"><b><i>2</i>買手燈 I-KE</b><ul>
@@ -2649,8 +2665,8 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <script>
 var DATA={"songs": [{"album": "Lost and Found / Growing Up", "name": "Lost Child", "id": "G6GczDUM270", "alias": "迷兒", "ko": "미아"}, {"album": "Lost and Found / Growing Up", "name": "Boo", "id": "g3TP6XZ1Baw", "ko": "부"}, {"album": "Lost and Found / Growing Up", "name": "Marshmallow", "id": "slT80EySpKk", "ko": "마쉬멜로우"}, {"album": "Real", "name": "Nagging", "id": "zNAbEw574-Q", "alias": "嘮叨", "ko": "잔소리"}, {"album": "Real", "name": "Good Day", "id": "jeqdYqsrsA0", "ko": "좋은 날"}, {"album": "Real+", "name": "The Story Only I Didn't Know", "id": "qGWZUtfV3IU", "alias": "只有我不知道的故事", "ko": "나만 몰랐던 이야기"}, {"album": "OST / Single", "name": "Someday", "id": "Ta7AmyoSeuo"}, {"album": "OST / Single", "name": "Hold My Hand", "id": "3iM_06QeZi8", "alias": "抓住我的手", "ko": "내 손을 잡아"}, {"album": "Last Fantasy", "name": "You & I", "id": "NJR8Inf77Ac", "ko": "너랑 나"}, {"album": "Last Fantasy", "name": "Secret", "id": "ZDYUgV3a3Vo", "alias": "秘密", "ko": "비밀"}, {"album": "Last Fantasy", "name": "Last Fantasy", "id": "t0lus004uoc"}, {"album": "Last Fantasy", "name": "Wisdom Tooth", "id": "nS0FwpbZvvg", "alias": "愛情智齒", "ko": "사랑니"}, {"album": "Last Fantasy", "name": "Wallpaper Pattern", "id": "5I85JB5uvIk", "alias": "壁紙花紋", "ko": "벽지무늬"}, {"album": "Spring of a Twenty Year Old", "name": "A Day's End", "id": "gJtNx3P02Z4", "alias": "一天的盡頭", "ko": "하루 끝"}, {"album": "Modern Times", "name": "The Red Shoes", "id": "XaZptY3DCxk", "alias": "紅舞鞋", "ko": "분홍신"}, {"album": "Modern Times", "name": "Friday", "id": "EiVmQZwJhsA", "alias": "星期五見面", "ko": "금요일에 만나요"}, {"album": "Modern Times", "name": "The Day I Hate", "id": "Tqudgg0aBAI", "alias": "討厭的日子", "ko": "싫은 날"}, {"album": "Modern Times", "name": "Havana", "id": "3mk-DIcvVGU", "ko": "하바나"}, {"album": "Modern Times", "name": "Gloomy Clock", "id": "uZf9Q_SOzvY", "alias": "憂鬱時鐘", "ko": "우울시계"}, {"album": "A Flower Bookmark", "name": "The Meaning of You", "id": "4L-H_cXSNhQ", "alias": "你的意義", "ko": "너의 의미"}, {"album": "A Flower Bookmark", "name": "My Old Story", "id": "npttud7NkL0", "alias": "我的舊故事", "ko": "나의 옛날이야기"}, {"album": "A Flower Bookmark", "name": "Last Night Story", "id": "cxcxskPKtiI", "alias": "昨夜的故事", "ko": "어젯밤 이야기"}, {"album": "Collaboration", "name": "Not Spring, Love, or Cherry Blossoms", "id": "ouR4nn1G9r4", "alias": "除了春天、愛情和櫻花", "ko": "봄,사랑,벚꽃 말고"}, {"album": "Collaboration", "name": "Leon", "id": "U_KH7Tw97HU", "ko": "레옹"}, {"album": "CHAT-SHIRE", "name": "Twenty-three", "id": "42Gtm4-Ax2U", "alias": "二十三", "ko": "스물셋"}, {"album": "CHAT-SHIRE", "name": "Heart", "id": "he2C4lx63M0", "alias": "心", "ko": "마음"}, {"album": "CHAT-SHIRE", "name": "Knees", "id": "SfeaTW4bcAw", "alias": "膝蓋", "ko": "무릎"}, {"album": "CHAT-SHIRE", "name": "New Shoes", "id": "6hdlWxoRCxA", "alias": "新鞋", "ko": "새 신발"}, {"album": "CHAT-SHIRE", "name": "Glasses", "id": "o598G9ht748", "alias": "眼鏡", "ko": "안경"}, {"album": "Palette", "name": "Through the Night", "id": "BzYnNdJhZQw", "alias": "夜信", "ko": "밤편지"}, {"album": "Palette", "name": "Palette", "id": "d9IxdwEFk1c", "ko": "팔레트"}, {"album": "Palette", "name": "Can't Love You Anymore", "id": "ahg-na2UThU", "alias": "無法相愛的理由", "ko": "사랑이 잘"}, {"album": "Palette", "name": "Dlwlrma", "id": "FAI2wj2JGCI", "alias": "知金", "ko": "이 지금"}, {"album": "Palette", "name": "Ending Scene", "id": "Rh5ok0ljrzA", "alias": "這樣的結局", "ko": "이런 엔딩"}, {"album": "Palette", "name": "Jam Jam", "id": "KWjDSRdIFgc", "ko": "잼잼"}, {"album": "Palette", "name": "Black Out", "id": "77rsl3WZaBI"}, {"album": "A Flower Bookmark 2", "name": "Autumn Morning", "id": "ZDoH5dQ58ps", "alias": "秋日清晨", "ko": "가을 아침"}, {"album": "A Flower Bookmark 2", "name": "Secret Garden", "id": "eGXJs7zOHC4", "alias": "秘密花園", "ko": "비밀의 화원"}, {"album": "Palette", "name": "Dear Name", "id": "8zsYZFvKniw", "alias": "致名字", "ko": "이름에게"}, {"album": "Single", "name": "BBIBBI", "id": "nM0xDI5R50E", "ko": "삐삐"}, {"album": "Love Poem", "name": "Love Poem", "id": "OcVmaIlHZ1o"}, {"album": "Love Poem", "name": "Blueming", "id": "D1PvIWdJ8xo", "ko": "블루밍"}, {"album": "Love Poem", "name": "Above the Time", "id": "R3Fwdnij49o", "alias": "時間之外", "ko": "시간의 바깥"}, {"album": "Love Poem", "name": "Unlucky", "id": "l5Rb1pNre40"}, {"album": "Love Poem", "name": "Lullaby", "id": "aepREwo5Lio", "alias": "搖籃曲", "ko": "자장가"}, {"album": "Single", "name": "eight", "id": "TgOu00Mf3kI", "ko": "에잇"}, {"album": "OST / Single", "name": "Give You My Heart", "id": "euI-C1YONaU", "alias": "給你我的心", "ko": "마음을 드려요"}, {"album": "LILAC", "name": "Celebrity", "id": "0-q1KafFCLU"}, {"album": "LILAC", "name": "LILAC", "id": "v7bnOxV4jAc", "ko": "라일락"}, {"album": "LILAC", "name": "Coin", "id": "86BST8NIpNM", "ko": "코인"}, {"album": "LILAC", "name": "My Sea", "id": "nn1pbxe8bAI", "alias": "孩子與我的大海", "ko": "아이와 나의 바다"}, {"album": "LILAC", "name": "Flu", "id": "E787kCVAeL8"}, {"album": "LILAC", "name": "Empty Cup", "id": "2sQznc9CQxg", "alias": "空杯子", "ko": "빈 컵"}, {"album": "LILAC", "name": "Epilogue", "id": "c9E2IT1jHQY", "ko": "에필로그"}, {"album": "Single", "name": "strawberry moon", "id": "sqgxcCjD04s"}, {"album": "Pieces", "name": "Drama", "id": "vORDkdgLzEs", "ko": "드라마"}, {"album": "Pieces", "name": "Winter Sleep", "id": "SmQhRHS9-YA", "alias": "冬眠", "ko": "겨울잠"}, {"album": "Pieces", "name": "Next Stop", "id": "3nDzKulmSpg", "alias": "下一站", "ko": "정거장"}, {"album": "The Winning", "name": "Love wins all", "id": "JleoAppaxi0"}, {"album": "The Winning", "name": "Holssi", "id": "QKDjE-rqmSs", "ko": "홀씨"}, {"album": "The Winning", "name": "Shopper", "id": "9WKzt9QEmD4", "ko": "쇼퍼"}, {"album": "The Winning", "name": "Shh..", "id": "VIDQTyNmkN4", "ko": "쉬"}, {"album": "The Winning", "name": "I stan U", "id": "O-1FpjPP6_c", "alias": "成為觀眾", "ko": "관객이 될게"}, {"album": "Single", "name": "Bye, Summer", "id": "pDvBiB1waBk"}, {"album": "A Flower Bookmark 3", "name": "Never Ending Story", "id": "6J9ixwhDYSM", "ko": "네버 엔딩 스토리"}, {"album": "A Flower Bookmark 3", "name": "미인", "id": "l5Z1PBJLUss", "alias": "美人"}, {"album": "A Flower Bookmark 3", "name": "Square's Dream", "id": "r3WS1BOpgk4", "alias": "四方形的夢", "ko": "네모의 꿈"}, {"album": "Unknown Person", "name": "Unknown Planet", "id": "ezRoEK2ttw0", "ko": "이 별로부터"}, {"album": "Unknown Person", "name": "Dear my crazy soulmate", "id": "RdUV9Ms5GM4"}, {"album": "Growing Up", "name": "Looking at You", "id": "MmqVRM3u6ZY", "ko": "바라보기"}, {"album": "Growing Up", "name": "Pitiful", "id": "CGDP06NC7iE", "ko": "미워요"}, {"album": "Growing Up", "name": "A Dreamer", "id": "28DTbGM5H9I", "ko": "꿈꾸는 소녀"}, {"album": "Growing Up", "name": "Every Sweet Day", "id": "zRiQK4SmXSU"}, {"album": "Growing Up", "name": "Four Without Me", "id": "TNhndrqnUJk", "ko": "나 말고 넷"}, {"album": "Growing Up", "name": "You Know", "id": "NMY_G6nra2U"}, {"album": "Growing Up", "name": "Graduation Day", "id": "lHdN6tR77Cw", "ko": "졸업하는 날"}, {"album": "Growing Up", "name": "Feel So Good", "id": "CE13MJe_gWY"}, {"album": "Growing Up", "name": "Ugly Duckling", "id": "NK3y5QJ1rp8", "ko": "미운 오리"}, {"album": "IU...IM", "name": "Love Attack", "id": "sCqP0YmT5H8"}, {"album": "IU...IM", "name": "Taking a Train", "id": "auhwqjhL1nA", "ko": "기차를 타고"}, {"album": "IU...IM", "name": "Morning Tears", "id": "x5JBGMawty4", "ko": "아침 눈물"}, {"album": "IU...IM", "name": "Heartbeating Date", "id": "WrtiVElyYLY", "ko": "두근두근 데이트"}, {"album": "Real", "name": "Not Like This", "id": "G8vYfVcPDEU", "ko": "이게 아닌데"}, {"album": "Real", "name": "What I'm Doing Slow", "id": "S_8B6x89Uoo", "ko": "느리게 하는 일"}, {"album": "Real", "name": "The Night of the First Breakup", "id": "zrtwnrFefwA", "ko": "첫 이별 그날 밤"}, {"album": "Real", "name": "In a Room Alone", "id": "fulbnNA0WPM", "ko": "혼자 있는 방"}, {"album": "Real", "name": "Merry Christmas Ahead", "id": "w14rSMl35ro", "ko": "미리 메리 크리스마스"}, {"album": "Real+", "name": "Cruel Fairytale", "id": "s-wy8aamYC0", "ko": "잔혹동화"}, {"album": "Spring of a Twenty Year Old", "name": "Peach", "id": "61vK14Xd36o", "ko": "복숭아"}, {"album": "Spring of a Twenty Year Old", "name": "I Really Don't Like Her", "id": "i-hXNscPM8c", "ko": "그 애 참 싫다"}, {"album": "Last Fantasy", "name": "Sleeping Prince", "id": "Omiq0_Cpp6Q", "ko": "잠자는 숲 속의 왕자"}, {"album": "Last Fantasy", "name": "Holding a Star in My Heart", "id": "RfAuRfmFyb8", "ko": "별을 찾는 아이"}, {"album": "Last Fantasy", "name": "Uncle", "id": "tp4PZNbT75U", "ko": "삼촌"}, {"album": "Last Fantasy", "name": "Everything's Alright", "id": "uBlo4OiKeHY"}, {"album": "Last Fantasy", "name": "Teacher", "id": "3J4phJqVET8", "ko": "선생님"}, {"album": "Last Fantasy", "name": "The Abandoned", "id": "LWS-bKcOEPM", "ko": "길 잃은 강아지"}, {"album": "Last Fantasy", "name": "4AM", "id": "nBpeJ-Nt_S8"}, {"album": "Last Fantasy", "name": "L'Amant", "id": "sSJz7xnKGjE"}, {"album": "Modern Times", "name": "Love of B", "id": "3YRjLmURCyc", "ko": "을의 연애"}, {"album": "Modern Times", "name": "Everybody Has Secrets", "id": "KV4ciZdc9Yw", "ko": "누구나 비밀은 있다"}, {"album": "Modern Times", "name": "Between the Lips (50cm)", "id": "sBVca5KOpkM", "ko": "입술 사이"}, {"album": "Modern Times", "name": "Modern Times", "id": "GdNbfXqcOJ8"}, {"album": "Modern Times", "name": "Obliviate", "id": "jxyVnTjUDTQ"}, {"album": "Modern Times", "name": "Walk with Me, Girl", "id": "tYkOXrKViDk", "ko": "아이야 나랑 걷자"}, {"album": "Modern Times", "name": "Daydream", "id": "GaR7hwuBgeA", "ko": "한낮의 꿈"}, {"album": "Modern Times", "name": "Wait", "id": "1i9ZhJJufiM", "ko": "기다려"}, {"album": "Modern Times", "name": "Pastel Crayon", "id": "XNtUcZbYsew"}, {"album": "A Flower Bookmark", "name": "Flower", "id": "WjYcpJKJ6MA", "ko": "꽃"}, {"album": "A Flower Bookmark", "name": "Pierrot Smiles at Us", "id": "idcu7iLQAIw", "ko": "삐에로는 우릴 보고 웃지"}, {"album": "A Flower Bookmark", "name": "When Love Passes By", "id": "EM06XSULpgc", "ko": "사랑이 지나가면"}, {"album": "A Flower Bookmark", "name": "Dreams in Summer Night", "id": "vUOXl5bgK7I", "ko": "여름밤의 꿈"}, {"album": "A Flower Bookmark", "name": "Boom Ladi Dadi", "id": "ZRLmAc3VNa4", "ko": "꿍따리 샤바라"}, {"album": "CHAT-SHIRE", "name": "Zezé", "id": "I6c_Gjvruz8", "ko": "제제"}, {"album": "CHAT-SHIRE", "name": "The Shower", "id": "TRTquokWSCw", "ko": "푸르던"}, {"album": "CHAT-SHIRE", "name": "Red Queen", "id": "3ZtUl06trDc"}, {"album": "Palette", "name": "Full Stop", "id": "g-ytapKNCMM", "ko": "마침표"}, {"album": "A Flower Bookmark 2", "name": "Sleepless Rainy Night", "id": "xb3F_YlAb7k", "ko": "잠 못 드는 밤 비는 내리고"}, {"album": "A Flower Bookmark 2", "name": "By the Stream", "id": "zFcvAO5eZwE", "ko": "개여울"}, {"album": "A Flower Bookmark 2", "name": "Everyday with You", "id": "N_E6Jnt4zss", "ko": "매일 그대와"}, {"album": "Love Poem", "name": "The Visitor", "id": "y5YmTj8KDWM", "ko": "그 사람"}, {"album": "LILAC", "name": "Hi Spring Bye", "id": "jqhjFszlsdc", "ko": "봄 안녕 봄"}, {"album": "LILAC", "name": "Troll", "id": "hiUPJaHjuUk", "ko": "돌림노래"}, {"album": "LILAC", "name": "Ah Puh", "id": "7n9D8ZeOQv0", "ko": "어푸"}, {"album": "Pieces", "name": "Love Letter", "id": "4x7BrWTUmZo"}, {"album": "A Flower Bookmark 3", "name": "October 4th", "id": "ULhVF6UeRtA", "ko": "10월 4일"}, {"album": "A Flower Bookmark 3", "name": "Last Scene", "id": "Ah6V8_bFIjU", "ko": "라스트 씬"}, {"album": "Collaboration", "name": "Sogyeokdong", "id": "GHu39FEFIks", "ko": "소격동"}, {"album": "Collaboration", "name": "First Winter", "id": "1YZzSkP6KZo", "ko": "첫 겨울이니까"}], "videos": [{"id": "cuX6_hAKaIc", "title": "〈B-movie〉MV Teaser", "note": "2026 新專輯預告，許南俊共演", "cat": "mv"}, {"id": "6aXfyTDQIno", "title": "‘stranger’ Trailer", "note": "《Unknown Person》回歸預告", "cat": "mv"}, {"id": "nP1xjFX86Po", "title": "〈Unknown Planet〉MV", "note": "2026 先行雙主打", "cat": "mv"}, {"id": "RdUV9Ms5GM4", "title": "〈Dear my crazy soulmate〉MV", "note": "2026 先行雙主打", "cat": "mv"}, {"id": "JleoAppaxi0", "title": "〈Love wins all〉MV", "note": "2024，BTS 的 V 共演", "cat": "mv"}, {"id": "mFbILexYSQg", "title": "〈Holssi〉MV", "note": "2024《The Winning》", "cat": "mv"}, {"id": "kHW-UVXOcLU", "title": "〈Shopper〉MV", "note": "2024，唐唯驚喜出演", "cat": "mv"}, {"id": "VIDQTyNmkN4", "title": "〈Shh..〉MV", "note": "2024，HYEIN、趙元善、Patti Kim", "cat": "mv"}, {"id": "6J9ixwhDYSM", "title": "〈Never Ending Story〉MV", "note": "2025《花書籤三》", "cat": "mv"}, {"id": "l5Z1PBJLUss", "title": "〈美人〉MV", "note": "2025，feat. Balming Tiger", "cat": "mv"}, {"id": "0-q1KafFCLU", "title": "〈Celebrity〉MV", "note": "2021《LILAC》先行曲", "cat": "mv"}, {"id": "v7bnOxV4jAc", "title": "〈LILAC〉MV", "note": "2021，向二十代告別", "cat": "mv"}, {"id": "sqgxcCjD04s", "title": "〈strawberry moon〉MV", "note": "2021 單曲", "cat": "mv"}, {"id": "TgOu00Mf3kI", "title": "〈eight〉MV", "note": "2020，Prod. & Feat. SUGA", "cat": "mv"}, {"id": "D1PvIWdJ8xo", "title": "〈Blueming〉MV", "note": "2019《Love Poem》", "cat": "mv"}, {"id": "R3Fwdnij49o", "title": "〈時間之外〉MV", "note": "2019，與〈You & I〉相隔八年的續篇", "cat": "mv"}, {"id": "nM0xDI5R50E", "title": "〈BBIBBI〉MV", "note": "2018 出道十週年，黃牌警告", "cat": "mv"}, {"id": "BzYnNdJhZQw", "title": "〈夜信〉MV", "note": "2017，破億觀看的搖籃曲", "cat": "mv"}, {"id": "d9IxdwEFk1c", "title": "〈Palette〉MV", "note": "2017，feat. G-Dragon", "cat": "mv"}, {"id": "Rh5ok0ljrzA", "title": "〈這樣的結局〉MV", "note": "2017，金秀賢共演", "cat": "mv"}, {"id": "42Gtm4-Ax2U", "title": "〈二十三〉MV", "note": "2015《CHAT-SHIRE》", "cat": "mv"}, {"id": "ouR4nn1G9r4", "title": "〈除了春天、愛情和櫻花〉MV", "note": "2014，HIGH4 合作", "cat": "mv"}, {"id": "Q0xvVgKJxfs", "title": "〈紅舞鞋〉MV", "note": "2013《Modern Times》", "cat": "mv"}, {"id": "EiVmQZwJhsA", "title": "〈星期五見面〉MV", "note": "2013，feat. 張利貞", "cat": "mv"}, {"id": "f_iQRO5BdCM", "title": "〈You & I〉MV", "note": "2011，時光機的少女", "cat": "mv"}, {"id": "jeqdYqsrsA0", "title": "〈Good Day〉MV", "note": "2010，三段高音的起點", "cat": "mv"}, {"id": "ax1csKKQnns", "title": "〈Love wins all〉Live Clip", "note": "2024 HEREH 首爾場", "cat": "live"}, {"id": "pDvBiB1waBk", "title": "〈Bye, Summer〉Live Clip", "note": "2024 HEREH 安可 THE WINNING", "cat": "live"}, {"id": "O-1FpjPP6_c", "title": "〈成為觀眾〉Live Clip", "note": "2024 HEREH 首爾，寫給 Uaena 的歌", "cat": "live"}, {"id": "Cxzzg7L3Xgc", "title": "〈eight〉Live Clip", "note": "2022 The Golden Hour 體育場", "cat": "live"}, {"id": "nn1pbxe8bAI", "title": "〈孩子與我的大海〉Live Clip", "note": "2022 The Golden Hour", "cat": "live"}, {"id": "o_nxIQTM_B0", "title": "〈Blueming〉Live Clip", "note": "2019 Love Poem 巡演，近億觀看", "cat": "live"}, {"id": "3iM_06QeZi8", "title": "〈抓住我的手〉Live Clip", "note": "2019 Love Poem 巡演", "cat": "live"}, {"id": "OcVmaIlHZ1o", "title": "〈Love Poem〉Live Clip", "note": "2019，慰藉之歌", "cat": "live"}, {"id": "tJM0yIbg8iQ", "title": "〈eight〉Acoustic Live", "note": "吉他自彈自唱版", "cat": "live"}, {"id": "8zsYZFvKniw", "title": "〈致名字〉Special Clip", "note": "1theK 特別舞台", "cat": "live"}, {"id": "L1JUfCyeT5E", "title": "〈膝蓋〉Special Clip", "note": "1theK 特別舞台", "cat": "live"}, {"id": "3OC6RPBCSPE", "title": "〈Coin〉Special Clip", "note": "1theK 4K 舞台", "cat": "live"}, {"id": "OP9I2w7UMDc", "title": "IU's Palette Ep.19", "note": "與 SUGA 的調色盤", "cat": "live"}, {"id": "occjvSuXgy0", "title": "IU's Palette Ep.31", "note": "與 IVE 一起", "cat": "live"}, {"id": "WE4LU1ks8u4", "title": "IU's Palette Ep.33", "note": "與 i-dle 一起", "cat": "live"}, {"id": "QTqvR6vVyfc", "title": "[IU TV] 生日 Vlog", "note": "Happy IU day，完美的一天", "cat": "daily"}, {"id": "h-M2OeuyZmg", "title": "[IU TV] 美式早餐", "note": "巡演日常，吃早餐的知金", "cat": "daily"}, {"id": "ExSobm95Wxs", "title": "[IU TV] Shopper 美國出差記", "note": "和弟弟一起的美國行", "cat": "daily"}, {"id": "drXe4NG0qSo", "title": "[IU TV] 我剪了短髮", "note": "Yes I got a bob cut", "cat": "daily"}, {"id": "OC9tjRFZzj4", "title": "短髮知金的戲院出遊", "note": "舞台問候 Sketch Film", "cat": "daily"}, {"id": "F1gfOZFFnxo", "title": "Cosmopolitan Sketch Film", "note": "畫報拍攝日常", "cat": "daily"}, {"id": "hGWn5mFcOr4", "title": "夢幻廚師 IU Ep.3", "note": "做橘子布丁與橘子茶", "cat": "daily"}, {"id": "9y_97VDjLe8", "title": "夢幻廚師 IU Ep.1", "note": "出道 13 週年生日餐：海帶湯+辣炒豬肉", "cat": "daily"}, {"id": "WzyVNQSgJhw", "title": "宅家訊號：世界最初亂七八糟直播", "note": "EDAM 宅家日常", "cat": "daily"}, {"id": "MhnFWofDzc0", "title": "宅家訊號：料理教室", "note": "叮叮咚咚做菜", "cat": "daily"}, {"id": "eWSzqeGeTls", "title": "〈Unknown Planet〉錄音花絮", "note": "Recording Behind", "cat": "daily"}, {"id": "S-hEbBXf4wY", "title": "〈Love wins all〉錄音花絮", "note": "Recording Behind", "cat": "daily"}, {"id": "XC5FtNIgaQ4", "title": "〈Never Ending Story〉錄音花絮", "note": "Recording Behind", "cat": "daily"}, {"id": "Fo5ZHORQUVw", "title": "15 年前〈You & I〉練習影片", "note": "回歸前一天公開的未公開練習", "cat": "daily"}, {"id": "1q46kUP7dXg", "title": "[IU TV] IU X Crush", "note": "吱呀作響的一天", "cat": "daily"}, {"id": "l6FS00uGoNI", "title": "[IU TV] 罪名：瘋狂靈魂伴侶", "note": "新歌拍攝日常", "cat": "daily"}, {"id": "xn-sXh2y0dk", "title": "〈我和你 I&YOU〉Live Clip", "note": "2023 粉絲演唱會 I+UN1VER5E", "cat": "fan"}, {"id": "wyoojS3ca98", "title": "UAENA 9 期招募", "note": "官方粉絲俱樂部", "cat": "fan"}, {"id": "VJS3SB22FNQ", "title": "UAENA 8 期招募", "note": "官方粉絲俱樂部", "cat": "fan"}, {"id": "yEsEoANKWtk", "title": "UAENA 1 期招募", "note": "夢開始的地方", "cat": "fan"}, {"id": "e_BV2nE3AoU", "title": "2027 學測應援訊息", "note": "給考生 Uaena 的信", "cat": "fan"}, {"id": "ZwJ-ibRKeWo", "title": "2027 Season's Greetings 預覽", "note": "年曆幕後", "cat": "fan"}, {"id": "3RwRrxiG5j4", "title": "〈Dear my crazy soulmate〉Live Clip", "note": "唱給靈魂伴侶 Uaena", "cat": "fan"}, {"id": "ezRoEK2ttw0", "title": "〈Unknown Planet〉Live Clip", "note": "新歌現場首唱", "cat": "fan"}]};
 function embed(id,muted){return "https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&rel=0&playsinline=1"+(muted?"&mute=1":"");}
-/* 同一時間只播一支：一般卡片滑鼠移開不停止，點 ✕ 關閉或開始播另一支才停；
-   主打大圖 hover 靜音預覽、移開即停，讓輪播能繼續（點下去開聲音後不自動停） */
+/* 同一時間只播一支：不自動播放、hover 不預覽，點了才播（有聲音）；
+   滑鼠移開不停止，點 ✕ 關閉或開始播另一支才停 */
 var activeVideo=null;
 function makeVideoCard(v,opts){
     opts=opts||{};
@@ -2671,38 +2687,27 @@ function makeVideoCard(v,opts){
       btn.setAttribute('aria-label','播放 '+v.title);
       if(activeVideo===api)activeVideo=null;
     }};
-    function start(muted){
+    function start(){
       if(activeVideo&&activeVideo!==api)activeVideo.stop();
-      activeVideo=api;state=muted?'preview':'playing';
-      card.classList.toggle('previewing',muted);
-      card.classList.toggle('playing',!muted);
+      activeVideo=api;state='playing';
+      card.classList.add('playing');
       btn.classList.add('active');
-      btn.setAttribute('aria-label',v.title+(muted?' 靜音預覽中，點一下開啟聲音':' 播放中'));
-      btn.innerHTML='<iframe src="'+embed(v.id,muted)+'" title="'+v.title+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
-        +(muted?'<span class="voverlay"></span><span class="vsound">點一下開啟聲音</span>':'')
+      btn.setAttribute('aria-label',v.title+' 播放中');
+      btn.innerHTML='<iframe src="'+embed(v.id,false)+'" title="'+v.title+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>'
         +'<button type="button" class="vclose" aria-label="關閉 '+v.title+'">'+window.Ico.close+'</button>';
       btn.querySelector('.vclose').addEventListener('click',function(e){e.stopPropagation();api.stop();});
     }
-    btn.addEventListener('mouseenter',function(){
-      if(state!=='idle'||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
-      start(true);
-    });
-    /* 一般卡片沒有 mouseleave 停止：滑鼠移走後繼續播放，直到點 ✕ 或播另一支；
-       主打大圖的靜音預覽移開即停，輪播才不會被卡住 */
-    if(opts.feature)btn.addEventListener('mouseleave',function(){
-      if(state==='preview')api.stop();
-    });
     btn.addEventListener('click',function(e){
       if(e.target.closest&&e.target.closest('.vclose'))return;
-      if(state==='idle'||state==='preview')start(false);
+      if(state==='idle')start();
     });
     btn.addEventListener('keydown',function(e){
       if(e.target.closest&&e.target.closest('.vclose'))return;
-      if((e.key==='Enter'||e.key===' ')&&(state==='idle'||state==='preview')){e.preventDefault();start(false);}
+      if((e.key==='Enter'||e.key===' ')&&state==='idle'){e.preventDefault();start();}
     });
     return card;
 }
-/* 主打舞台大圖輪播：自動輪播＋箭頭＋圓點，hover 預覽／播放中／手動操作時暫停 */
+/* 主打舞台大圖輪播：只自動換張不自動播影片，點了才播；hover／播放中／手動操作時暫停換張 */
 (function(){
   var track=document.getElementById('vftrack');
   var dotsBox=document.getElementById('vfdots');
@@ -2757,7 +2762,7 @@ function makeVideoCard(v,opts){
   setInterval(function(){
     if(reduceMotion||hoverPause||focusPause||!inView||document.hidden)return;
     if(Date.now()-lastInteract<6000)return;
-    if(track.querySelector('.vcard--feature.playing,.vcard--feature.previewing'))return;
+    if(track.querySelector('.vcard--feature.playing'))return;
     goTo(index+1);
     lastInteract=0;
   },5200);
@@ -4343,6 +4348,8 @@ document.addEventListener('keydown',function(e){
   });
   hero.addEventListener('mouseenter',function(){hoverPause=true;});
   hero.addEventListener('mouseleave',function(){hoverPause=false;lastInteract=Date.now()-2500;});
+  strip.addEventListener('mouseenter',function(){hoverPause=true;});
+  strip.addEventListener('mouseleave',function(){hoverPause=false;lastInteract=Date.now()-2500;});
   hero.addEventListener('focusin',function(){focusPause=true;});
   hero.addEventListener('focusout',function(){focusPause=false;lastInteract=Date.now()-2500;});
   ['touchstart','touchend','pointerdown'].forEach(function(ev){
@@ -4361,13 +4368,13 @@ document.addEventListener('keydown',function(e){
   }else{inView=true;}
   setHero(0,false);
 })();
-/* 知恩成長史互動：捲動進場、點年份／標題展開、進度線＋目前年份指示 */
+/* 知恩成長史互動：捲動進場、進度線＋目前年份指示；內文全文顯示不截斷 */
 (function(){
   var tl=document.querySelector('.tl');
   if(!tl)return;
   var items=Array.prototype.slice.call(tl.children);
   var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  items.forEach(function(item,i){
+  items.forEach(function(item){
     var img=item.querySelector('img');
     if(img&&img.parentNode===item){
       var wrap=document.createElement('div');wrap.className='tlimgwrap';
@@ -4376,28 +4383,6 @@ document.addEventListener('keydown',function(e){
     var body=item.querySelector('div:not(.tlimgwrap)');
     if(!body)return;
     body.classList.add('tlbody');
-    var ps=body.querySelectorAll('p:not(.imgcredit)');
-    if(ps.length)ps[0].classList.add('tlp');
-    var yr=body.querySelector('.yr'),head=body.querySelector('b');
-    var toggle=document.createElement('span');
-    toggle.className='tltoggle';toggle.textContent='展開這一年 +';
-    body.appendChild(toggle);
-    function flip(){
-      var open=item.classList.toggle('open');
-      toggle.textContent=open?'收起這一年 −':'展開這一年 +';
-      if(yr)yr.setAttribute('aria-expanded',open?'true':'false');
-      if(head)head.setAttribute('aria-expanded',open?'true':'false');
-    }
-    [yr,head,toggle].forEach(function(el){
-      if(!el)return;
-      el.setAttribute('role','button');el.setAttribute('tabindex','0');
-      el.setAttribute('aria-expanded','false');
-      el.addEventListener('click',flip);
-      el.addEventListener('keydown',function(e){
-        if(e.key==='Enter'||e.key===' '){e.preventDefault();flip();}
-      });
-    });
-    if(i===0)flip();
   });
   if(!reduceMotion&&'IntersectionObserver' in window){
     tl.classList.add('tl-anim');
@@ -5927,7 +5912,7 @@ loop();
 <script>
 (function(){
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var sel='.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.salechips,.grid';
+var sel='.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.grid';
 document.querySelectorAll(sel).forEach(function(rail){
   if(!rail.parentNode||rail.closest('.railwrap'))return;
   var wrap=document.createElement('div');wrap.className='railwrap';
@@ -5958,6 +5943,68 @@ document.querySelectorAll(sel).forEach(function(rail){
   window.addEventListener('resize',sync);
   sync();setTimeout(sync,600);
 });
+})();
+</script>
+<script>
+/* 全站橫滑列自動捲動：每約 4 秒滑到下一張、到底反向滑回，不跳回開頭；
+   hover／鍵盤聚焦／觸摸／手動滑動／影片播放中暫停，離開或停手幾秒後繼續；
+   區塊不在畫面、頁面切到背景或減少動態時不自動滑。
+   主打舞台／官方頻道／每週更新／快訊／應援字卡／美照膠片已有各自自動輪播，不重複加入。 */
+(function(){
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)return;
+var sel='.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.grid,.vrail,#spalbums';
+var states=[];
+document.querySelectorAll(sel).forEach(function(rail,idx){
+  var wrap=rail.closest('.railwrap')||rail;
+  var st={rail:rail,dir:1,hover:false,focus:false,inView:false,auto:false,last:0,next:Date.now()+2600+idx*650};
+  states.push(st);
+  wrap.addEventListener('mouseenter',function(){st.hover=true;});
+  wrap.addEventListener('mouseleave',function(){st.hover=false;st.last=Date.now()-3000;st.next=Math.min(st.next,Date.now()+2400);});
+  wrap.addEventListener('focusin',function(){st.focus=true;});
+  wrap.addEventListener('focusout',function(){st.focus=false;st.last=Date.now()-3000;});
+  ['touchstart','touchend','pointerdown','pointerup','pointercancel'].forEach(function(ev){
+    rail.addEventListener(ev,function(){st.last=Date.now();},{passive:true});
+  });
+  rail.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))st.last=Date.now();},{passive:true});
+  rail.addEventListener('scroll',function(){if(!st.auto)st.last=Date.now();},{passive:true});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){st.inView=en[0].isIntersecting;},{threshold:.2}).observe(rail);
+  }else{st.inView=true;}
+});
+function advance(st){
+  var rail=st.rail,max=rail.scrollWidth-rail.clientWidth;
+  if(max<=4)return;
+  if(rail.querySelector('iframe,.playing,.previewing'))return;
+  if(st.dir>0&&rail.scrollLeft>=max-4)st.dir=-1;
+  if(st.dir<0&&rail.scrollLeft<=4)st.dir=1;
+  var pad=parseFloat(window.getComputedStyle(rail).paddingLeft)||0;
+  var railLeft=rail.getBoundingClientRect().left;
+  var target=null;
+  Array.prototype.forEach.call(rail.children,function(ch){
+    if(ch.hidden)return;
+    var pos=ch.getBoundingClientRect().left-railLeft+rail.scrollLeft-pad;
+    if(st.dir>0&&pos>rail.scrollLeft+8&&(target===null||pos<target))target=pos;
+    if(st.dir<0&&pos<rail.scrollLeft-8&&(target===null||pos>target))target=pos;
+  });
+  if(target===null)target=st.dir>0?max:0;
+  target=Math.max(0,Math.min(max,target));
+  if(Math.abs(target-rail.scrollLeft)<4){st.dir*=-1;return;}
+  st.auto=true;
+  rail.scrollTo({left:target,behavior:'smooth'});
+  setTimeout(function(){st.auto=false;},1100);
+}
+setInterval(function(){
+  if(document.hidden)return;
+  var now=Date.now();
+  states.forEach(function(st){
+    if(now<st.next)return;
+    st.next=now+4200;
+    if(st.hover||st.focus||!st.inView)return;
+    if(now-st.last<5000)return;
+    advance(st);
+  });
+},600);
 })();
 </script>
 </body>
