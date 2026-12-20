@@ -239,11 +239,6 @@ h2{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:700;line-height:
 @media(max-width:640px){.phero-fig{aspect-ratio:4/5}.phero-fig figcaption{padding:64px 18px 16px}.phero-arrow{width:40px;height:40px}.phero-arrow.prev{left:9px}.phero-arrow.next{right:9px}.filmstrip figure{flex-basis:96px;height:132px}}
 @media(prefers-reduced-motion:reduce){.phero-fig img,.filmstrip figure,.filmstrip figure img,.phero-arrow{transition:none}.phero-fig.swap img{animation:none}.phero-fig:hover img,.filmstrip figure:hover,.filmstrip figure.on{transform:none}}
 /* 知恩成長史：中軸時間軸捲動故事，一段一圖左右交錯 */
-.tlbar{position:relative;display:flex;align-items:center;gap:14px;background:rgba(36,26,48,.88);border:1px solid rgba(242,200,121,.45);border-radius:999px;padding:8px 18px;margin:6px 0 14px;backdrop-filter:blur(10px);box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.tlbar b{font-family:"Noto Serif TC",serif;color:var(--glow);font-size:16px;white-space:nowrap}
-.tlbartrack{flex:1;height:6px;border-radius:999px;background:rgba(245,239,232,.16);overflow:hidden}
-.tlbartrack i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#f2c879,#f0a8c8);transition:width .15s linear}
-.tlbar span{color:var(--dim);font-size:13px;font-weight:700;white-space:nowrap}
 .tl{position:relative;display:grid;gap:56px;margin-top:18px;padding:28px clamp(16px,3vw,36px);border:1px solid var(--border);border-radius:28px}
 .tl::before{content:"";position:absolute;left:50%;pointer-events:none;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(rgba(242,200,121,.06),rgba(242,200,121,.34),rgba(242,200,121,.06))}
 .tl::after{content:"";position:absolute;left:50%;top:0;width:3px;height:var(--tlp,0%);transform:translateX(-50%);background:linear-gradient(#f2c879,#f0a8c8);border-radius:999px;box-shadow:0 0 12px rgba(242,200,121,.65);z-index:1;pointer-events:none}
@@ -276,7 +271,7 @@ h2{font-family:"Noto Serif TC",serif;font-size:24px;font-weight:700;line-height:
 @keyframes tlfadeL{from{opacity:.5;transform:translate(-38px,22px)}to{opacity:1;transform:none}}
 @keyframes tlfadeR{from{opacity:.5;transform:translate(38px,22px)}to{opacity:1;transform:none}}
 @supports (animation-timeline:view()){
-section>h2,section>.sub,.vrow,.vfeature,.phero,.filmstrip,.channels,.album,.card,.stat,.feature,.quizbox,.classroom,.tlbar,.jumpchips,.cheerhead,.cheerhead2,.syncwrap,.songwrap,.notes,.suggestbox,.disclaimer{animation:rvfade linear backwards;animation-timeline:view();animation-range:entry 0% entry 55%}
+section>h2,section>.sub,.vrow,.vfeature,.phero,.filmstrip,.channels,.album,.card,.stat,.feature,.quizbox,.classroom,.jumpchips,.cheerhead,.cheerhead2,.syncwrap,.songwrap,.notes,.suggestbox,.disclaimer{animation:rvfade linear backwards;animation-timeline:view();animation-range:entry 0% entry 55%}
 .tl>div{animation:tlfadeL linear backwards;animation-timeline:view();animation-range:entry 0% entry 45%}
 .tl>div:nth-child(even){animation-name:tlfadeR}
 @media(max-width:760px){.tl>div,.tl>div:nth-child(even){animation-name:rvfade}}
@@ -284,8 +279,8 @@ section>h2,section>.sub,.vrow,.vfeature,.phero,.filmstrip,.channels,.album,.card
 .links a{transition:border-color .18s ease,color .18s ease,transform .22s cubic-bezier(.22,1,.36,1),background .18s ease}
 @media(hover:hover){.links a:hover{transform:translateY(-2px);color:var(--glow);border-color:rgba(242,200,121,.75)}}
 .btn:active,.pbtn:active,.tabs button:active,.weekfilters button:active,.songcontrols button:active{transform:scale(.96)}
-@media(prefers-reduced-motion:reduce){section>h2,section>.sub,.vrow,.vfeature,.phero,.filmstrip,.channels,.album,.card,.stat,.feature,.quizbox,.classroom,.tlbar,.jumpchips,.cheerhead,.cheerhead2,.syncwrap,.songwrap,.notes,.suggestbox,.disclaimer,.tl>div{animation:none!important}.links a{transition:none}.links a:hover{transform:none}}
-@media print{section>h2,section>.sub,.vrow,.vfeature,.phero,.filmstrip,.channels,.album,.card,.stat,.feature,.quizbox,.classroom,.tlbar,.jumpchips,.cheerhead,.cheerhead2,.syncwrap,.songwrap,.notes,.suggestbox,.disclaimer,.tl>div{animation:none!important;opacity:1!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){section>h2,section>.sub,.vrow,.vfeature,.phero,.filmstrip,.channels,.album,.card,.stat,.feature,.quizbox,.classroom,.jumpchips,.cheerhead,.cheerhead2,.syncwrap,.songwrap,.notes,.suggestbox,.disclaimer,.tl>div{animation:none!important}.links a{transition:none}.links a:hover{transform:none}}
+@media print{section>h2,section>.sub,.vrow,.vfeature,.phero,.filmstrip,.channels,.album,.card,.stat,.feature,.quizbox,.classroom,.jumpchips,.cheerhead,.cheerhead2,.syncwrap,.songwrap,.notes,.suggestbox,.disclaimer,.tl>div{animation:none!important;opacity:1!important;transform:none!important}}
 /* 表格做成卡片列 */
 table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.18)}
 th,td{padding:14px 20px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
@@ -625,9 +620,10 @@ a.chant{display:block;text-decoration:none;color:inherit;padding-bottom:36px}
 img[data-album-group]{cursor:pointer;transition:filter .25s ease,border-color .25s ease,transform .25s cubic-bezier(.22,1,.36,1)}
 @media(hover:hover){img[data-album-group]:hover{filter:brightness(1.12);border-color:rgba(242,200,121,.9);transform:scale(1.03)}}
 img[data-album-group]:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-.albumplay{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f6d47c,#e9b84f 55%,#c9932b);color:#2a1c00;font-size:17px;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 18px rgba(242,200,121,.45);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.albumplay{position:absolute;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.96);color:#241735;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;transform:translateY(6px) scale(.85);transition:opacity .22s ease,transform .25s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .album:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-@media(hover:hover){.album:hover .albumplay{transform:scale(1.16)}}
+.album:hover .albumplay,.album:focus-visible .albumplay{opacity:1;transform:translateY(0) scale(1.1)}
+@media(hover:none){.albumplay{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.album,.album img,.albumplay{transition:none}.album:hover{transform:none}.album:hover img{transform:none}.album:hover .albumplay{transform:none}}
 /* 官方頻道：一排橫向滑動列＋自動輪播，不再多排鋪滿 */
 .chanhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
@@ -1326,7 +1322,7 @@ form.note.shake{animation:noteshake .5s ease}
 .herovideo-btns button,.cheerpause,.newspause,.syncbtn,.sp-playall,.notes .voicebtn,.btn,.songback,.weekexpand,.newsmodal-nav button,.weekmodal-nav button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .cheerarrow .ico,.newsarrow .ico,.lbclose .ico,.lbnav .ico,.newsmodal-close .ico,.weekmodal-close .ico,.notemodal-close .ico,.vclose .ico,.sendtoast button .ico{width:20px;height:20px}
 .lbnav .ico,.cheerarrow .ico,.newsarrow .ico{width:22px;height:22px}
-.albumplay .ico{width:19px;height:19px;margin-left:2px}
+.albumplay .ico{width:16px;height:16px;margin-left:2px;fill:#241735}
 .play i .ico{width:24px;height:24px;margin-left:3px}
 .sp-libico .ico{width:17px;height:17px;vertical-align:-3px}
 .cheerpause,.newspause{border-color:rgba(167,139,202,.55);background:linear-gradient(120deg,rgba(139,107,184,.5),rgba(122,58,138,.42));color:#f3eaff}
@@ -1552,8 +1548,8 @@ h2{font-size:22px}
 .albums.studio .albumcredit{font-size:12px}
 .albums.studio>.album.hl{background:linear-gradient(90deg,rgba(242,200,121,.10),transparent 70%);border-radius:20px}
 .albums.studio>.album.hl .am b{color:var(--glow)}
-.albums.studio .albumplay{top:36px;left:168px;right:auto}
-.albums.studio>.album:nth-child(even) .albumplay{left:auto;right:18px}
+.albums.studio .albumplay{top:calc(50% + 66px);left:184px;right:auto}
+.albums.studio>.album:nth-child(even) .albumplay{left:auto;right:16px}
 @media(hover:hover){
 .albums.studio>.album:hover,.albums.eps>.album:hover{transform:none;border-color:transparent;box-shadow:none;z-index:auto}
 .albums.studio>.album:hover img{transform:scale(1.035) rotate(-1deg)}
@@ -1565,8 +1561,8 @@ h2{font-size:22px}
 .albums.studio>.album:nth-child(even) .am{order:0;text-align:left}
 .albums.studio>.album img{width:128px;height:128px;border-radius:14px}
 .albums.studio .am b{font-size:22px}
-.albums.studio .albumplay{top:26px;left:82px;width:38px;height:38px}
-.albums.studio>.album:nth-child(even) .albumplay{left:82px;right:auto}
+.albums.studio .albumplay{top:calc(50% + 26px);left:92px;width:30px;height:30px}
+.albums.studio>.album:nth-child(even) .albumplay{left:92px;right:auto}
 }
 
 /* --- 6. EP／翻唱／單曲：唱片架清單 --- */
@@ -1579,9 +1575,8 @@ h2{font-size:22px}
 .albums.eps .am p{font-size:13.5px;margin-top:3px}
 .albums.eps .tag{margin-bottom:3px}
 .albums.eps .albumcredit{font-size:11px;opacity:.75}
-.albums.eps .albumplay{width:34px;height:34px;top:50%;left:28px;right:auto;transform:translateY(-50%);opacity:0;transition:opacity .2s ease,transform .2s ease}
-.albums.eps>.album:hover .albumplay,.albums.eps>.album:focus-visible .albumplay{opacity:1;transform:translateY(-50%) scale(1.08)}
-@media(hover:none){.albums.eps .albumplay{opacity:.92}}
+.albums.eps .albumplay{width:26px;height:26px;top:calc(50% + 3px);left:48px;right:auto}
+.albums.eps .albumplay .ico{width:12px;height:12px;margin-left:1px}
 @media(hover:hover){.albums.eps>.album:hover{background:rgba(167,139,202,.10)}.albums.eps>.album:hover img{transform:scale(1.05)}}
 @media(max-width:760px){.albums.eps{grid-template-columns:1fr}}
 
@@ -2200,7 +2195,6 @@ html.fs-lock{overflow:hidden}
 <section id="story">
 <h2>知恩成長史：從一間房到世界舞台</h2><p class="sub">一年一段，慢慢往下滑，讀她從一間房走到世界舞台的故事。</p>
 <div class="links jumpchips"><a href="#story">成長史</a><a href="#albums">作品與專輯</a><a href="#edam">EDAM 與她的團隊</a><a href="#charity">捐款天使</a><a href="#awards">獎項與紀錄</a><a href="#more-iu">更多知恩</a></div>
-<div class="tlbar" id="tlbar" aria-hidden="true"><b id="tlyear">1993–2007</b><div class="tlbartrack"><i id="tlbarfill"></i></div><span id="tlpct">0%</span></div>
 <div class="tl">
 <div><img src="assets/a1774894ef6ff632.jpg" alt="IU 年輕時期的照片，紅色高領毛衣" loading="lazy"><div><span class="yr">1993–2007</span><br><b>童年：一間房的歲月</b><p>1993-05-16 生於首爾，本名李知恩，藝名 IU 取「I and You 透過音樂成為一體」。家道中落時，她曾與弟弟、祖母擠在一間又冷、食物不足的房間逾一年，自述因此喜歡待在溫暖、能吃飽的練習室。約 20 次徵選落選、還遇過假經紀公司詐騙，2007 年簽進 LOEN（現 Kakao Entertainment），訓練 10 個月後出道。</p><p class="imgcredit">圖片出處：桌布照片蒐集自公開社群，版權歸原作者</p></div></div>
 <div><img src="assets/8397a131d7d9d001.jpg" alt="IU《Growing Up》專輯封面" loading="lazy" data-album-group="growingup" data-play-song="Boo" tabindex="0" role="button" title="點封面播放《Growing Up》" aria-label="播放《Growing Up》：跳到點歌頁從〈Boo〉開始播放整張專輯"><div><span class="yr">2008–2009</span><br><b>15 歲出道：從噓聲開始</b><p>2008-09-18 以〈迷兒（미아）〉首唱出道，台下傳來辱罵聲，銷量慘淡——她後來反而感謝這次失敗，讓她學會不被一時的評價定義。2009 年首張正規專輯《Growing Up》主打〈Boo〉、迷你專輯〈Marshmallow〉慢慢累積人氣，同年開始主持與綜藝，國民度一點一點長大。</p><p class="imgcredit">圖片出處：官方專輯／單曲封面 © EDAM Entertainment／Kakao Entertainment（早期作品為 LOEN）</p></div></div>
@@ -4942,9 +4936,6 @@ document.addEventListener('keydown',function(e){
   }else{
     items.forEach(function(item){item.classList.add('in');});
   }
-  var yearEl=document.getElementById('tlyear');
-  var fillEl=document.getElementById('tlbarfill');
-  var pctEl=document.getElementById('tlpct');
   var ticking=false;
   function updateProgress(){
     ticking=false;
@@ -4953,20 +4944,12 @@ document.addEventListener('keydown',function(e){
     var total=Math.max(1,rect.height-vh*.55);
     var done=Math.min(1,Math.max(0,(vh*.55-rect.top)/total));
     tl.style.setProperty('--tlp',(done*100).toFixed(1)+'%');
-    if(fillEl)fillEl.style.width=(done*100).toFixed(1)+'%';
-    if(pctEl)pctEl.textContent=Math.round(done*100)+'%';
-    var current=null;
     items.forEach(function(item){
       var r=item.getBoundingClientRect();
       var on=r.top<vh*.62&&r.bottom>vh*.3;
       item.classList.toggle('now',on);
       if(r.height>0&&r.top<vh*.94)item.classList.add('in');
-      if(r.top<vh*.62)current=item;
     });
-    if(current&&yearEl){
-      var yr=current.querySelector('.yr');
-      if(yr&&yearEl.textContent!==yr.textContent)yearEl.textContent=yr.textContent;
-    }
   }
   window.addEventListener('scroll',function(){
     if(!ticking){ticking=true;requestAnimationFrame(updateProgress);}
