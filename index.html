@@ -956,6 +956,58 @@ form.note.shake{animation:noteshake .5s ease}
 .newscard .newsimgcredit{position:relative;z-index:1;color:rgba(245,239,232,.8);font-size:12px;line-height:1.55;margin:8px 0 0;text-shadow:0 1px 6px rgba(0,0,0,.85)}
 .newsmodal-body .newsimgcredit{color:var(--dim);font-size:12.5px;line-height:1.6;margin:10px 0 0}
 .disclaimer .srclist{margin:8px 0 0;padding-left:20px;line-height:1.85}
+
+/* 同步應援練習器：左影片、右歌詞逐句同步；金色＝大聲喊應援，白色＝跟唱 */
+.syncbox{background:rgba(56,42,74,.92);border:1px solid var(--border);border-radius:28px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.syncsongs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.syncsongs button{background:rgba(36,26,48,.65);color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:8px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;transition:border-color .15s,color .15s,background .15s}
+.syncsongs button:hover{color:var(--text);border-color:var(--glow)}
+.syncsongs button.on{background:linear-gradient(135deg,#f6d47c,#e9b84f 55%,#c9932b);border-color:transparent;color:#2a1c00;box-shadow:0 4px 14px rgba(242,200,121,.4)}
+.syncsongs button:focus-visible,.syncbtn:focus-visible,.syncseg button:focus-visible,.synctoggle:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.syncgrid{display:grid;gap:18px}
+@media(min-width:900px){.syncgrid{grid-template-columns:1.05fr .95fr;align-items:start}}
+.syncvideo{border-radius:24px;overflow:hidden;border:1px solid var(--border);background:#000;aspect-ratio:16/9}
+.syncvideo iframe{width:100%;height:100%;border:0;display:block}
+.syncbeat{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;background:rgba(36,26,48,.65);border:1px solid var(--border);border-radius:18px;padding:12px 16px;min-height:64px}
+.beatdots{display:flex;gap:9px;align-items:center}
+.beatdots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid var(--border);transition:background .08s,box-shadow .08s,transform .08s}
+.beatdots i.on{background:var(--glow);box-shadow:0 0 14px 4px rgba(242,200,121,.65);transform:scale(1.25)}
+.beatdots i.down.on{background:#ff9ecb;box-shadow:0 0 16px 5px rgba(255,158,203,.7)}
+.syncnext{font-size:15px;font-weight:700;color:var(--text);line-height:1.5}
+.syncnext b{color:var(--glow)}
+.syncnext .countnum{font-family:"Noto Serif TC",serif;font-size:30px;color:#ff9ecb;vertical-align:-4px;margin:0 2px;text-shadow:0 0 16px rgba(255,158,203,.6)}
+.synccontrols{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.syncbtn{background:linear-gradient(120deg,#a78bca,#c99bd8 55%,#f0a8c8);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(122,58,138,.4)}
+.syncbtn.ghost{background:rgba(36,26,48,.65);color:var(--text);border:1px solid var(--border);box-shadow:none}
+.syncbtn:hover{filter:brightness(1.08)}
+.syncseg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.syncseg button{background:rgba(36,26,48,.65);color:var(--dim);border:0;padding:10px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}
+.syncseg button.on{background:var(--accent-strong);color:#fff}
+.syncseglabel{color:var(--dim);font-size:13px;font-weight:700}
+.synctoggle{background:rgba(36,26,48,.65);color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:9px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:40px}
+.synctoggle[aria-pressed="true"]{background:rgba(242,200,121,.18);color:var(--glow);border-color:rgba(242,200,121,.65)}
+.syncoffset{color:var(--dim);font-size:13px;font-weight:700;min-width:64px;text-align:center}
+.synclyrics{height:560px;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:24px;background:rgba(24,15,38,.72);padding:18px 14px;scrollbar-width:thin;scrollbar-color:#8b6bb8 transparent}
+.synclyrics:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.syncline{padding:10px 14px;border-radius:16px;margin:0 0 6px;cursor:pointer;border:1px solid transparent;opacity:.48;transition:opacity .25s,background .25s,border-color .25s,transform .25s}
+.syncline:hover{opacity:.85}
+.syncline .t{float:right;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums;margin-left:10px}
+.syncline .ko{font-size:18px;font-weight:700;line-height:1.5;color:var(--text)}
+.syncline .ear{font-size:15px;line-height:1.55;color:#ffd9a8;margin-top:2px}
+.syncline .zh{font-size:14px;line-height:1.55;color:var(--dim);margin-top:1px}
+.syncline.chant .ko{color:var(--glow)}
+.syncline.chant{border-color:rgba(242,200,121,.35);background:rgba(242,200,121,.07)}
+.syncline .chantbadge{display:inline-block;background:linear-gradient(135deg,#f2c879,#e8a94e);color:#43301f;font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 9px;margin-right:8px;vertical-align:2px}
+.syncline.sec{opacity:.75}
+.syncline.sec .ko{font-size:15px;color:var(--accent);font-style:italic}
+.syncline.now{opacity:1;background:linear-gradient(120deg,rgba(139,107,184,.55),rgba(201,155,216,.35));border-color:rgba(242,200,121,.8);box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 18px rgba(242,200,121,.25);transform:scale(1.015)}
+.syncline.now.chant{background:linear-gradient(120deg,rgba(201,147,43,.65),rgba(242,200,121,.4))}
+.syncline.now .ko{font-size:20px}
+.syncline.now .zh{color:rgba(245,239,232,.92)}
+.synclyrics.hide-ko .ko,.synclyrics.hide-ear .ear,.synclyrics.hide-zh .zh{display:none}
+@media(max-width:899px){.synclyrics{height:52dvh}.syncbox{padding:16px 14px}.syncline .ko{font-size:17px}.syncline.now .ko{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.syncline,.beatdots i{transition:none}.syncline.now{transform:none}}
+
 </style>
 </head>
 <body>
@@ -1034,7 +1086,7 @@ form.note.shake{animation:noteshake .5s ease}
 
 <section id="cheer">
 <div class="cheerhead"><h2>應援練起來</h2><span class="cheerbadge">아이유 참 좋다</span></div>
-<p class="sub">2027 巡演前先練起來：IU 官方親自拍的應援教學，加上經典歌曲的粉絲應援練習影片。滑鼠移上去預覽，點下去開啟聲音，滑鼠移開也會繼續播，點 ✕ 才關閉。應援字卡跟最新消息一樣每頁 3 首、每 5 秒自動翻頁，每張卡片背景就是該首歌的影片縮圖，每張效果都不同，滑鼠移上去顯示詳細說明並暫停翻頁，點卡片直接跳到對應的應援教學影片。Celebrity、Love Poem 沒有專門的教學影片，點卡片看官方影片跟著喊。</p>
+<p class="sub">2027 巡演前先練起來：IU 官方親自拍的應援教學，加上經典歌曲的粉絲應援練習影片。滑鼠移上去預覽，點下去開啟聲音，滑鼠移開也會繼續播，點 ✕ 才關閉。應援字卡跟最新消息一樣每頁 3 首、每 5 秒自動翻頁，每張卡片背景就是該首歌的影片縮圖，每張效果都不同，滑鼠移上去顯示詳細說明並暫停翻頁，點卡片直接跳到對應的應援教學影片。Celebrity、Love Poem 沒有專門的教學影片，點卡片看官方影片跟著喊。下方新增「同步應援練習器」：12 首全部可以點影片同步歌詞練習，韓文、空耳、中文三行對照，應援段落金色標示，還能調倍速慢慢練。</p>
 <div class="cheerhead2"><span class="top10badge">應援 12 首</span><span class="newshint cheerhint">每 5 秒自動翻頁 · 每頁 3 首 · 滑鼠移上去看詳細並暫停 · 點卡片看應援教學</span><span class="cheerarrows"><button type="button" class="cheerarrow" data-dir="-1" aria-label="應援字卡上一頁">‹</button><button type="button" class="cheerarrow" data-dir="1" aria-label="應援字卡下一頁">›</button></span></div>
 <div class="cheerrail" id="cheerrail" aria-label="應援字卡，每頁 3 首、每 5 秒自動翻頁">
 <div class="cheertrack" id="cheertrack">
@@ -1071,6 +1123,40 @@ form.note.shake{animation:noteshake .5s ease}
 <div class="cheerprogress" aria-hidden="true"><i id="cheerprogress"></i></div>
 <button type="button" class="cheerpause" id="cheerpause" aria-pressed="false">⏸ 暫停自動翻頁</button>
 </div>
+<h3 class="cheersub" id="sync-trainer">同步應援練習器 · 12 首全部同步</h3>
+<p class="sub">選一首歌，點左邊影片（或按播放）就開始：右邊歌詞逐句同步高亮、自動滾動，每句三行——韓文原詞、空耳唸法、中文翻譯（AI 翻譯，僅供練習理解），上方按鈕可分別開關。<b style="color:var(--glow)">金色「喊」</b>是應援段落，要大聲喊出來；白色是跟著旋律唱。節拍點會跟著拍子閃爍，下一句應援快到時會倒數 3、2、1 提醒。速度太快就切 0.5／0.75 倍速慢慢練，歌詞同步會跟著倍速走；點任一句歌詞可跳到那個位置，時間差一點點可用 ±0.5 秒微調。空耳以連音唸法盡量貼近韓文發音，僅供跟喊參考。</p>
+<div class="syncbox">
+<div class="syncsongs" id="syncsongs" role="group" aria-label="選擇同步練習歌曲"></div>
+<div class="syncgrid">
+<div>
+<div class="syncvideo" id="syncvideo"></div>
+<div class="syncbeat" aria-live="polite">
+<span class="beatdots" id="beatdots" aria-hidden="true"><i class="down"></i><i></i><i></i><i></i></span>
+<span class="syncnext" id="syncnext">選好歌，點影片或按播放開始練</span>
+</div>
+<div class="synccontrols">
+<button type="button" class="syncbtn" id="syncplay">▶ 播放</button>
+<button type="button" class="syncbtn ghost" id="syncrestart">↺ 從頭</button>
+<span class="syncseglabel">倍速</span>
+<span class="syncseg" id="syncspeed" role="group" aria-label="播放倍速">
+<button type="button" data-rate="0.5">0.5x</button><button type="button" data-rate="0.75">0.75x</button><button type="button" data-rate="1" class="on">1x</button>
+</span>
+</div>
+<div class="synccontrols">
+<span class="syncseglabel">顯示</span>
+<button type="button" class="synctoggle" data-show="ko" aria-pressed="true">韓文</button>
+<button type="button" class="synctoggle" data-show="ear" aria-pressed="true">空耳</button>
+<button type="button" class="synctoggle" data-show="zh" aria-pressed="true">中文</button>
+<span class="syncseglabel">時間微調</span>
+<button type="button" class="synctoggle" id="syncoffminus" aria-label="歌詞提早 0.5 秒">−0.5 秒</button>
+<span class="syncoffset" id="syncoffset">0.0 秒</span>
+<button type="button" class="synctoggle" id="syncoffplus" aria-label="歌詞延後 0.5 秒">+0.5 秒</button>
+</div>
+<p class="srccredit" id="syncsrc"></p>
+</div>
+<div class="synclyrics" id="synclyrics" tabindex="0" aria-label="同步歌詞，點一句跳到該位置"></div>
+</div>
+</div>
 <h3 class="cheersub">IU 官方應援教學</h3>
 <p class="sub">官方頻道親自示範的 Fanchants Guide，加上 I stan U 練習預覽，一共五支。出處：官方 YouTube 이지금 [IU Official]，縮圖為 YouTube 官方縮圖。</p>
 <div class="grid" id="cheergrid"></div>
@@ -1080,9 +1166,9 @@ form.note.shake{animation:noteshake .5s ease}
 <p class="sub" style="margin-top:16px">想練更多：<a href="http://www.youtube.com/playlist?list=PLXn6HNEn0xis" target="_blank" rel="noopener">粉絲整理的 IU 應援影片清單 ↗</a> · <a href="https://fanchants.iutsc.com/" target="_blank" rel="noopener">IU Fanchants 應援詞網站（逐句時間軸）↗</a></p>
 </section>
 
-<section id="songs"><h2>點歌來聽，每首直接播放</h2><p class="sub">128 首已照專輯出版日期由舊到新歸類排好（單曲、OST、合作曲也照發行日插進時間軸），歌名統一英文並附韓文原名（沒有正式英文名的顯示韓文），點歌名就在下方播放器播出，也可以按「隨機播放」讓 128 首隨機排隊、播完自動接下一首。搜尋可用英文、韓文或中文名。少數 OST 與合作曲沒有官方上傳版本，不在清單裡。</p>
+<section id="songs"><h2>點歌來聽，每首直接播放</h2><p class="sub">128 首已照專輯出版日期由舊到新歸類排好（單曲、OST、合作曲也照發行日插進時間軸），歌名統一英文並附韓文原名（沒有正式英文名的顯示韓文），點歌名就在下方播放器播出，也可以按「隨機播放」讓 128 首隨機排隊、播完自動接下一首。搜尋可用英文、韓文或中文名。每首播放時會自動跳過 MV 前奏與劇情、直接從開始唱歌的地方播（128 首逐首設定開唱秒數，隨機與專輯連播的每一首也一樣）。少數 OST 與合作曲沒有官方上傳版本，不在清單裡。</p>
 <input id="search" type="search" placeholder="搜尋歌曲或專輯，例如 Through the Night、밤편지、夜信" aria-label="搜尋歌曲">
-<div class="songwrap"><div><div class="player" id="songplayer"><iframe src="https://www.youtube-nocookie.com/embed/jeqdYqsrsA0?rel=0" title="IU Good Day" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="sub" id="nowplaying" style="margin-top:10px">正在播放：Good Day</p><p class="srccredit">出處：128 首皆以 YouTube 官方內嵌播放器播放官方上傳版本（이지금 [IU Official] 等官方頻道），音樂版權歸 EDAM Entertainment、Kakao Entertainment 及各權利人。</p>
+<div class="songwrap"><div><div class="player" id="songplayer"><iframe src="https://www.youtube-nocookie.com/embed/jeqdYqsrsA0?rel=0&start=14" title="IU Good Day" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="sub" id="nowplaying" style="margin-top:10px">正在播放：Good Day · 已跳過前奏，從開唱處 0:14 播放</p><p class="srccredit">出處：128 首皆以 YouTube 官方內嵌播放器播放官方上傳版本（이지금 [IU Official] 等官方頻道），音樂版權歸 EDAM Entertainment、Kakao Entertainment 及各權利人。</p>
 <div class="songcontrols">
 <button type="button" id="shufflebtn" aria-pressed="false"><span class="dice" aria-hidden="true">🔀</span> 隨機播放</button>
 <button type="button" id="nextrandom">⏭ 隨機下一首</button>
@@ -1821,6 +1907,7 @@ form.note.shake{animation:noteshake .5s ease}
 <li>專輯封面、巡演海報、MV／預告畫面：© EDAM Entertainment／Kakao Entertainment（早期作品 LOEN）；《21世紀大君夫人》劇照 © MBC。</li>
 <li>快訊配圖：EDAM 官方公開圖、MV 畫面、Instagram @dlwlrma 截圖及各則報導配圖，逐則標於卡片內，報導原文連結附於卡片。</li>
 <li>每週更新社群精選：Threads／Instagram／Facebook 原貼文，逐則標明帳號、日期與原文連結。</li>
+<li>同步應援練習器歌詞與應援段落：參考官方 Fanchants Guide、IU Fanchants 應援詞網站（fanchants.iutsc.com）與公開同步歌詞時間軸；中文翻譯為 AI 翻譯、空耳為連音近似唸法，僅供粉絲練習，歌詞版權歸原作者與權利人。點歌區開唱秒數以公開同步歌詞第一句時間為主、MV 版合理估計。</li>
 <li>巡演地圖：© OpenStreetMap contributors；官方頻道縮圖為各官方帳號公開頭像／縮圖；選單 GIF 與便利貼底圖桌布為粉絲蒐集，版權歸原作者；知恩動態圖、便利貼 AI 回覆與韓文語音為 AI 生成。</li>
 </ul>
 <p>便利貼牆上的 <b>AI 回覆與韓文語音均為 AI 生成</b>，並非 IU 本人的發言或錄音，也不代表 IU 本人或 EDAM 的立場。</p>
@@ -1926,8 +2013,12 @@ function markCurrentSong(scrollList){
     if(on&&scrollList)list.scrollTop=Math.max(0,b.offsetTop-list.clientHeight/2+b.clientHeight/2);
   });
 }
+/* 128 首開唱秒數：以同步歌詞第一句時間查證（LRCLIB）為主，MV／Live 版依影片前奏劇情合理估計；播放時用 start 參數跳過前奏、直接從開始唱歌處播（提前 2 秒避免切到第一個字）。 */
+var SONG_START={"G6GczDUM270":15,"g3TP6XZ1Baw":0,"slT80EySpKk":0,"zNAbEw574-Q":12,"jeqdYqsrsA0":14,"qGWZUtfV3IU":24,"Ta7AmyoSeuo":1,"3iM_06QeZi8":12,"NJR8Inf77Ac":16,"ZDYUgV3a3Vo":8,"t0lus004uoc":60,"nS0FwpbZvvg":0,"5I85JB5uvIk":24,"gJtNx3P02Z4":18,"XaZptY3DCxk":16,"EiVmQZwJhsA":11,"Tqudgg0aBAI":14,"3mk-DIcvVGU":34,"uZf9Q_SOzvY":10,"4L-H_cXSNhQ":11,"npttud7NkL0":14,"cxcxskPKtiI":24,"ouR4nn1G9r4":18,"U_KH7Tw97HU":25,"42Gtm4-Ax2U":7,"he2C4lx63M0":4,"SfeaTW4bcAw":16,"6hdlWxoRCxA":20,"o598G9ht748":7,"BzYnNdJhZQw":4,"d9IxdwEFk1c":18,"ahg-na2UThU":12,"FAI2wj2JGCI":0,"Rh5ok0ljrzA":48,"KWjDSRdIFgc":0,"77rsl3WZaBI":8,"ZDoH5dQ58ps":0,"eGXJs7zOHC4":15,"8zsYZFvKniw":9,"nM0xDI5R50E":0,"OcVmaIlHZ1o":18,"D1PvIWdJ8xo":7,"R3Fwdnij49o":22,"l5Rb1pNre40":0,"aepREwo5Lio":7,"TgOu00Mf3kI":16,"euI-C1YONaU":15,"0-q1KafFCLU":0,"v7bnOxV4jAc":6,"86BST8NIpNM":7,"nn1pbxe8bAI":8,"E787kCVAeL8":0,"2sQznc9CQxg":2,"c9E2IT1jHQY":20,"sqgxcCjD04s":18,"vORDkdgLzEs":6,"SmQhRHS9-YA":0,"3nDzKulmSpg":0,"JleoAppaxi0":50,"QKDjE-rqmSs":9,"9WKzt9QEmD4":8,"VIDQTyNmkN4":18,"O-1FpjPP6_c":6,"pDvBiB1waBk":26,"6J9ixwhDYSM":24,"l5Z1PBJLUss":10,"r3WS1BOpgk4":2,"ezRoEK2ttw0":20,"RdUV9Ms5GM4":10,"MmqVRM3u6ZY":0,"CGDP06NC7iE":2,"28DTbGM5H9I":21,"zRiQK4SmXSU":0,"TNhndrqnUJk":4,"NMY_G6nra2U":0,"lHdN6tR77Cw":25,"CE13MJe_gWY":18,"NK3y5QJ1rp8":14,"sCqP0YmT5H8":0,"auhwqjhL1nA":16,"x5JBGMawty4":16,"WrtiVElyYLY":10,"G8vYfVcPDEU":0,"S_8B6x89Uoo":13,"zrtwnrFefwA":7,"fulbnNA0WPM":31,"w14rSMl35ro":14,"s-wy8aamYC0":18,"61vK14Xd36o":11,"i-hXNscPM8c":12,"Omiq0_Cpp6Q":16,"RfAuRfmFyb8":20,"tp4PZNbT75U":16,"uBlo4OiKeHY":8,"3J4phJqVET8":16,"LWS-bKcOEPM":0,"nBpeJ-Nt_S8":10,"sSJz7xnKGjE":36,"3YRjLmURCyc":0,"KV4ciZdc9Yw":25,"sBVca5KOpkM":0,"GdNbfXqcOJ8":3,"jxyVnTjUDTQ":10,"tYkOXrKViDk":23,"GaR7hwuBgeA":8,"1i9ZhJJufiM":99,"XNtUcZbYsew":12,"WjYcpJKJ6MA":10,"idcu7iLQAIw":18,"EM06XSULpgc":14,"vUOXl5bgK7I":16,"ZRLmAc3VNa4":11,"I6c_Gjvruz8":9,"TRTquokWSCw":10,"3ZtUl06trDc":9,"g-ytapKNCMM":15,"xb3F_YlAb7k":0,"zFcvAO5eZwE":38,"N_E6Jnt4zss":19,"y5YmTj8KDWM":14,"jqhjFszlsdc":6,"hiUPJaHjuUk":9,"7n9D8ZeOQv0":1,"4x7BrWTUmZo":12,"ULhVF6UeRtA":7,"Ah6V8_bFIjU":17,"GHu39FEFIks":26,"1YZzSkP6KZo":20};
+function fmtStart(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2);}
 function setNowPlaying(s){
-  var g=groupOfSong(s);now.textContent=(shuffleOn?'🔀 隨機播放中：':'正在播放：')+s.name+(s.ko?'（'+s.ko+'）':'')+' · '+g.label+'（'+g.date+'）';
+  var g=groupOfSong(s),st=SONG_START[s.id]||0;
+  now.textContent=(shuffleOn?'🔀 隨機播放中：':'正在播放：')+s.name+(s.ko?'（'+s.ko+'）':'')+' · '+g.label+'（'+g.date+'）'+(st>0?' · 已跳過前奏，從開唱處 '+fmtStart(st)+' 播放':' · 從開頭開唱');
 }
 function ytHandshake(iframe){
   function send(){
@@ -1938,24 +2029,40 @@ function ytHandshake(iframe){
   }
   iframe.addEventListener('load',function(){send();setTimeout(send,800);});
 }
+var playQueue=[],queueAdvanceLock=false;
 function playSong(s,scrollPage,startAt,queueSongs){
   if(activeVideo)activeVideo.stop();
-  currentSongId=s.id;lastPlayTime=startAt||0;
+  currentSongId=s.id;
+  var start=(typeof startAt==='number')?startAt:(SONG_START[s.id]||0);
+  lastPlayTime=start;
   recentSongIds.push(s.id);if(recentSongIds.length>8)recentSongIds.shift();
-  var src=embed(s.id,false)+'&enablejsapi=1';
+  /* 佇列自己管理（不用 YouTube playlist），這樣自動接的每一首也能用各自的 start 跳過前奏 */
   if(queueSongs&&queueSongs.length){
-    src+='&playlist='+queueSongs.map(function(x){return x.id;}).join(',');
+    playQueue=queueSongs.slice();
   }else if(shuffleOn){
-    /* 其餘歌曲洗牌排進播放清單，播完 YouTube 自動接下一首，不重複直到整輪播完 */
-    var queue=shuffled(DATA.songs.filter(function(x){return x.id!==s.id;})).map(function(x){return x.id;});
-    src+='&playlist='+queue.join(',');
+    playQueue=shuffled(DATA.songs.filter(function(x){return x.id!==s.id;}));
+  }else{
+    playQueue=[];
   }
-  if(startAt&&startAt>2)src+='&start='+Math.floor(startAt);
+  queueAdvanceLock=false;
+  var src=embed(s.id,false)+'&enablejsapi=1';
+  if(start>0)src+='&start='+Math.floor(start);
   player.innerHTML='<iframe src="'+src+'" title="IU '+s.name+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   ytHandshake(player.querySelector('iframe'));
   setNowPlaying(s);
   markCurrentSong(true);
   if(scrollPage)player.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function advanceQueue(){
+  if(queueAdvanceLock||!playQueue.length)return;
+  queueAdvanceLock=true;
+  var next=playQueue.shift();
+  var rest=playQueue.slice();
+  playSong(next,false,undefined,rest.length?rest:null);
+  if(!rest.length&&shuffleOn){
+    /* 整輪播完再洗一輪 */
+    playQueue=shuffled(DATA.songs.filter(function(x){return x.id!==next.id;}));
+  }
 }
 function pickRandomSong(){
   var pool=DATA.songs.filter(function(x){return recentSongIds.indexOf(x.id)<0;});
@@ -1988,10 +2095,14 @@ window.addEventListener('message',function(e){
   var host='';
   try{host=new URL(e.origin).hostname;}catch(err){return;}
   if(!/(^|\.)youtube(-nocookie)?\.com$/.test(host))return;
+  var songFrame=player.querySelector('iframe');
+  if(!songFrame||e.source!==songFrame.contentWindow)return;
   var data=e.data;
   if(typeof data==='string'){try{data=JSON.parse(data);}catch(err){return;}}
   if(!data||!data.info)return;
   if(typeof data.info.currentTime==='number')lastPlayTime=data.info.currentTime;
+  if(data.info.playerState===0)advanceQueue();
+  else if(typeof data.info.duration==='number'&&data.info.duration>0&&typeof data.info.currentTime==='number'&&data.info.currentTime>=data.info.duration-0.8&&data.info.playerState===1)advanceQueue();
   var vd=data.info.videoData;
   if(vd&&vd.video_id&&vd.video_id!==currentSongId){
     var s=songById(vd.video_id);
@@ -3180,6 +3291,664 @@ document.addEventListener('keydown',function(e){
   document.addEventListener('visibilitychange',function(){
     if(!userPaused)cmd(document.hidden||!inView?'pauseVideo':'playVideo');
   });
+})();
+</script>
+<script>
+/* 同步應援練習器：12 首應援歌曲，影片時間驅動歌詞高亮；金色=喊應援。時間軸對齊官方影片，±0.5 秒可微調；中文為 AI 翻譯、空耳為連音近似唸法，僅供練習。 */
+(function(){
+var SYNC=[
+{id:'istanu',title:'I stan U 成為觀眾',vid:'O-1FpjPP6_c',bpm:96,src:'影片：官方 Live Clip（이지금 [IU Official]）；應援段落參考官方 Fanchants Guide 與 IU Fanchants 應援詞網站。',lines:[
+[0,'前奏 · 準備成為她的觀眾','前奏先深呼吸','等一下一起喊',2],
+[3.4,'사소한 틈새의 one milli','撒所韓 退母塞欸 one milli','那一點小小的縫隙，one milli'],
+[6.4,'그게 널 다르게 만들지','可給 弄兒 搭勒給 慢得兒知','正是它讓你與眾不同'],
+[9.5,'잔뜩 찡그려 웃는 버릇이나','沾得 親可廖 兀嫩 波勒西那','你皺著臉大笑的習慣'],
+[12.4,'자주 고르는 단어 하나하나','恰主 摳勒嫩 搭訥 哈那哈那','還有你常選的每一個詞'],
+[15.6,'모두 바라보게 만들어','摸讀 啪拉波給 慢得兒喔','讓所有人都目不轉睛'],
+[19,'널 숨기지 마, don\'t be silly','弄兒 速米知 馬, don\'t be silly','別把自己藏起來，別傻了'],
+[21.6,'때때로 넌 자신 없어 하지만','爹爹羅 弄 恰信 喔波 哈知慢','你偶爾會沒有自信'],
+[24.4,'그 수줍음조차 그저 좋아 난','可 速啾撲母 啾恰 可啾 揪哈 難','但連那份害羞我都喜歡'],
+[27.5,'흐리거나, 시리도록 맑을','黑里摳那，系里都錄 馬兒個兒','無論陰天，還是冷得清澈的日子'],
+[30.5,'손에 닿거나, 아득히 멀어질','搜內 搭摳那，阿得黑 摸廖知兒','無論觸手可及，還是遙不可及'],
+[33.2,'네 모든 날들의 어느 열렬한','內 摸得恩 拿兒得勒欸 喔訥 約兒約兒韓','在你所有的日子裡'],
+[36,'아이유의!','阿以由欸!','IU 的——!',1],
+[37.7,'관객이 될게','寬給給 退兒給','我會成為你的觀眾',1],
+[39.5,'난 나의 너를 믿어','難 那欸 訥勒 米都','我相信屬於我的你'],
+[42.2,'You\'re stunning, so stunning','You\'re stunning, so stunning','你耀眼奪目，如此耀眼'],
+[45.5,'Go on, 이 느낌 이어가 (아이유!)','Go on, 以 呢給母 以喔嘎 (阿以由!)','繼續吧，延續這份感覺 (IU!)',1],
+[51.2,'Ballad, disco, hip-hop','Ballad, disco, hip-hop','抒情、迪斯可、嘻哈'],
+[53.2,'상관없어 너 끌리는 대로 해','桑寬喔波 訥 可兒里嫩 爹羅 海','都沒關係，照你心動的方向去做'],
+[57.4,'좋아 그건 또 그대로','揪哈 可供 都 可爹羅','很好，那就保持原樣'],
+[60.6,'I\'m stanning, just stanning you','I\'m stanning, just stanning you','我支持你，就是支持你'],
+[63,'I trust my you','I trust my you','我相信我的你'],
+[65,'아이유!','阿以由!','IU!',1],
+[68.9,'가, 너만의 승리를 이뤄','嘎，訥慢欸 僧里勒 以羅','去吧，實現只屬於你的勝利'],
+[72.4,'I\'m stanning, just stanning you','I\'m stanning, just stanning you','我支持你，就是支持你'],
+[75,'영원히! 유애나!','永喔尼! 由愛那!','永遠! Uaena!',1],
+[78.5,'오늘도 스치듯 그 말이 날 쉬게 하는 걸 아는지','喔訥兒都 速七得 可 媽里 拿兒 水給 哈嫩 夠兒 阿嫩知','你知道嗎，今天那句話也讓我得以喘息'],
+[84.5,'스르르 기분 좋은 웃음이 나','速勒勒 起噴 揪恩 兀速米 那','不知不覺露出好心情的笑'],
+[87.4,'또 어떻게든 파고들어 와 넌','都 喔都給得恩 啪摳得廖 瓦 弄','你又想盡辦法鑽進我心裡'],
+[90.6,'어둡거나, 눈부시게 밝을','喔讀摳那，嫩不系給 吧兒個兒','無論黑暗，還是耀眼明亮'],
+[93.6,'소란하거나, 아득히 고요할','所蘭哈摳那，阿得黑 摳唷哈兒','無論喧鬧，還是遙遠的寂靜'],
+[96.3,'그 모든 날들의 어느 열렬한 (아이유의!)','可 摸得恩 拿兒得勒欸 喔訥 約兒約兒韓 (阿以由欸!)','在那所有的日子裡 (IU 的——!)',1],
+[100.5,'관객이 될게','寬給給 退兒給','我會成為你的觀眾',1],
+[105.3,'난 나의 너를 믿어','難 那欸 訥勒 米都','我相信屬於我的你'],
+[108.4,'You\'re stunning, so stunning','You\'re stunning, so stunning','你耀眼奪目，如此耀眼'],
+[111.6,'Go on, 이 느낌 이어가 (아이유!)','Go on, 以 呢給母 以喔嘎 (阿以由!)','繼續吧，延續這份感覺 (IU!)',1],
+[117.1,'Ballad, disco, hip-hop, 상관없어 너 끌리는 대로 해','Ballad, disco, hip-hop, 桑寬喔波 訥 可兒里嫩 爹羅 海','抒情、迪斯可、嘻哈，都沒關係照心動去做'],
+[123.3,'좋아 그건 또 그대로, I\'m stanning, just stanning you','揪哈 可供 都 可爹羅, I\'m stanning you','很好保持原樣，我支持你'],
+[130.3,'막이 오르는 순간, 조금 철이 없길 바라','媽給 喔勒嫩 速干，啾共 抽里 喔給兒 啪拉','幕升起的那一刻，希望你有點孩子氣'],
+[136.1,'놀아 어린아이처럼, 다 숨죽인 무대 한가운데서','諾拉 喔里那以抽隆，搭 速母啾給恩 舞爹 韓嘎溫爹所','像孩子一樣玩吧，在屏息的舞台中央'],
+[144.2,'그저 넌 너답게 웃어줘, 날아줘','可啾 弄 訥搭給 兀所啾，拿拉啾','你只要像自己一樣笑、飛翔就好'],
+[153.4,'넌 너의 나를 믿어','弄 訥欸 那勒 米都','你也相信屬於你的我'],
+[156.5,'You\'re stunning, so stunning','You\'re stunning, so stunning','你耀眼奪目，如此耀眼'],
+[159.5,'Go on, 노래를 이어가 (아이유!)','Go on, 諾來勒 以喔嘎 (阿以由!)','繼續吧，把歌唱下去 (IU!)',1],
+[165.1,'Country, classic, lo-fi, 상관없어 너 끌리는 대로 해','Country, classic, lo-fi, 桑寬喔波 訥 可兒里嫩 爹羅 海','鄉村、古典、Lo-fi，都沒關係照心動去做'],
+[171.3,'좋아 그건 또 그대로','揪哈 可供 都 可爹羅','很好，那就保持原樣'],
+[174.8,'I\'m stanning, just stanning you, I trust my you','I\'m stanning you, I trust my you','我支持你，我相信我的你'],
+[180,'아이유!','阿以由!','IU!',1],
+[182.9,'가, 너만의 승리를 이뤄','嘎，訥慢欸 僧里勒 以羅','去吧，實現只屬於你的勝利'],
+[186.5,'I\'m stanning, just stanning you','I\'m stanning, just stanning you','我支持你，就是支持你'],
+[190,'아! 이! 유!','阿! 以! 由!','啊! IU!',1]]},
+{id:'shopper',title:'Shopper',vid:'kHW-UVXOcLU',bpm:150,src:'影片：官方 MV（이지금 [IU Official]）；黃色跟唱、藍色喊詞的區分參考官方 Fanchants Guide。',lines:[
+[0,'前奏 · 大聲歡呼準備','先歡呼起來','等一下黃色跟唱、金色喊詞',2],
+[9.8,'아직도 난 더 가지고 싶어','阿知都 難 都 嘎知摳 系波','我至今仍想要更多'],
+[14.7,'Yeah I want more, I\'ll get it more, more','Yeah I want more, I\'ll get it more, more','對，我想要更多，我會得到更多',1],
+[18.9,'설레는 게 이렇게나 많은 걸','搜兒來嫩 給 以勒給那 慢恩 夠兒','原來讓人心動的事有這麼多'],
+[23.7,'Oh I want all, I must have all, all','Oh I want all, I must have all, all','喔，我全都想要，我必須全都擁有',1],
+[28,'저녁 일곱 시, 노을의 팔레트','啾紐克 以兒共 系，諾額勒欸 啪來特','晚上七點，晚霞的調色盤'],
+[32.6,'I need it, course, I\'ll take it, course, course','I need it, course, I\'ll take it, course','我需要它，當然，我會拿下它',1],
+[36.7,'가슴 터질 듯 내 이름을 외치는 목소리 (아이유!)','嘎速母 抽知兒 得 內 以勒母兒 喔欸七嫩 摸搜里 (阿以由!)','彷彿心要炸開般呼喊我名字的聲音 (IU!)',1],
+[41.8,'Oh it\'s so worth, it\'s more than what, what','Oh it\'s so worth, it\'s more than what','喔，太值得了，超越一切',1],
+[45.7,'빼곡히 적은 wish list, 빠짐없이 가질 때까지','唄摳黑 啾根 wish list, 怕知母喔系 嘎知兒 爹嘎知','密密麻麻的願望清單，直到全部擁有'],
+[51.3,'Take what you want, no matter who calls you a freak','Take what you want, no matter who calls you a freak','拿你想要的，不管誰說你是怪胎'],
+[54.8,'설명할 필요 없어, 나 그때와는 다른 걸 원해, 원해','搜兒明哈兒 皮廖 喔波，那 可爹瓦嫩 搭訥 夠兒 喔內，喔內','不需要解釋，我想要和那時不同的，渴望、渴望'],
+[62.8,'Let\'s go haul, 더 미어터질 만큼 다 채워 (아이유!)','Let\'s go haul, 都 米喔抽知兒 慢坑 搭 彩喔 (阿以由!)','來掃貨吧，裝到快要溢出來 (IU!)',1],
+[71.6,'Look around, 시간은 짧아 더 빨리 가져','Look around, 系嘎嫩 恰兒吧 都 怕兒里 嘎啾','看看四周，時間短暫，快點拿走'],
+[79.7,'Shop all day, ay · Greed is free, ay','Shop all day, ay · Greed is free, ay','整天購物，貪心是免費的',1],
+[89.5,'Go make your own, 가지러 태어난 것처럼','Go make your own, 嘎知廖 太喔難 夠抽隆','去創造你的，彷彿生來就是為了擁有'],
+[95.9,'이 샵은 문 닫지 않아 늘, 영원히 (우리가 가질게 아! 이! 유!)','以 恰噴 門 搭知 阿那 訥兒，永喔尼 (屋里嘎 嘎知兒給 阿! 以! 由!)','這間店永遠不關門 (我們會擁有的! IU!)',1],
+[104.2,'마지막 소절 숨의 첫 모금','媽知媽克 所啾兒 速母欸 抽 摸根','最後一小節的第一口呼吸'],
+[109.2,'It\'s time to show, go make it sure, sure','It\'s time to show, go make it sure','是時候展現了，去確定它',1],
+[112.9,'승리를 앞둔 마음이 달릴 때 내는 소리','僧里勒 阿不頓 媽額米 搭兒里兒 爹 內嫩 所里','勝利在望、心跳加速時的聲音'],
+[118,'It\'s time to go, I\'ll make my goal, goal','It\'s time to go, I\'ll make my goal','是時候出發了，我會達成目標',1],
+[122.2,'내게는 없어 plan B, 모조리 내 것이 될 때까지','內給嫩 喔波 plan B, 摸啾里 內 夠系 退兒 爹嘎知','我沒有 B 計畫，直到全部屬於我'],
+[127.5,'Take what you want, no matter who puts down your greed','Take what you want, no matter who puts down your greed','拿你想要的，不管誰貶低你的貪心'],
+[131.1,'적당히로는 안돼, 난 훨씬 더 대담한 걸 원해, 원해','啾克搭黑羅嫩 安對，難 火兒信 都 爹搭慢 夠兒 喔內，喔內','適可而止不行，我想要更大膽的，渴望、渴望'],
+[139,'Let\'s go haul, 더 미어터질 만큼 다 채워 (아이유!)','Let\'s go haul, 都 米喔抽知兒 慢坑 搭 彩喔 (阿以由!)','來掃貨吧，裝到快要溢出來 (IU!)',1],
+[147.8,'Look around, 시간은 짧아 더 빨리 가져','Look around, 系嘎嫩 恰兒吧 都 怕兒里 嘎啾','看看四周，時間短暫，快點拿走'],
+[154.4,'이 샵은 문 닫지 않아, 봐','以 恰噴 門 搭知 阿那，吧','這間店不會關門，看吧'],
+[158.4,'필요 없는 건 없어, for my victory, even your jealousy','皮廖 喔嫩 供 喔波, for my victory, even your jealousy','沒有不需要的東西，為了我的勝利，連你的嫉妒也是'],
+[167.2,'나 이제껏 모르던 세상을 욕심 내볼래','那 以接夠 摸勒頓 塞桑額兒 唷克信 內波兒來','我要貪心地擁有至今未知的世界'],
+[174.8,'Let\'s go haul, 더 미어터질 만큼 다 채워 (아이유!)','Let\'s go haul, 都 米喔抽知兒 慢坑 搭 彩喔 (阿以由!)','來掃貨吧，裝到快要溢出來 (IU!)',1],
+[183.9,'Look around, 시간은 짧아 더 빨리 가져','Look around, 系嘎嫩 恰兒吧 都 怕兒里 嘎啾','看看四周，時間短暫，快點拿走'],
+[192.2,'Shop all day, ay · Greed is free, ay','Shop all day, ay · Greed is free, ay','整天購物，貪心是免費的',1],
+[201.7,'Go make your own, 가지러 태어난 것처럼 (다 가져!)','Go make your own, 嘎知廖 太喔難 夠抽隆 (搭 嘎啾!)','去創造你的，彷彿生來為了擁有 (全部拿走!)',1],
+[208,'이 샵은 문 닫지 않아 늘, 영원히 (아! 이! 유!)','以 恰噴 門 搭知 阿那 訥兒，永喔尼 (阿! 以! 由!)','這間店永遠不關門 (IU!)',1]]},
+{id:'youandi',title:'YOU & I',vid:'f_iQRO5BdCM',bpm:128,src:'影片：官方 MV（이지금 [IU Official]）；應援段落參考 IU Fanchants 應援詞網站。',lines:[
+[0,'前奏 · 時光機啟動','跟著節拍','準備喊 너랑 나랑',2],
+[15,'너! 랑! 나! 랑!','訥! 浪! 那! 浪!','你! 和! 我! 和!',1],
+[17.9,'시곌 보며 속삭이는 비밀들','息給兒 波謬 速撒給嫩 秘米兒得兒','看著時鐘低語的秘密'],
+[25.2,'간절한 내 맘속 이야기','干啾蘭 內 媽母搜克 以啞給','我心中懇切的故事'],
+[32.1,'지금 내 모습을 해쳐도 좋아','知根 內 摸速噴 海抽都 揪哈','即使傷害現在的我也沒關係'],
+[35.6,'나를 재촉하면 할수록 좋아','那勒 再抽哈謬 哈兒速錄 揪哈','越催促我越好'],
+[40.2,'내 이름 불러줘','內 以勒母 不兒廖啾','呼喚我的名字吧'],
+[44,'아! 이! 유!','阿! 以! 由!','IU!',1],
+[44.8,'손 틈새로 비치는 내 맘 들킬까 두려워','搜恩 退母塞羅 逼七嫩 內 媽母 得兒給兒嘎 讀廖喔','怕指縫間透出的心意被發現'],
+[50.7,'가슴이 막 벅차 서러워','嘎速米 媽克 波克恰 搜廖喔','胸口滿溢、委屈得想哭'],
+[54.5,'조금만 꼭 참고 날 기다려줘','啾根慢 夠克 參摳 拿兒 起搭廖啾','再忍耐一下，等我'],
+[59.2,'너랑 나랑은 지금 안 되지','訥浪 那浪恩 知根 安 退知','你和我現在還不行'],
+[62.5,'시계를 더 보채고 싶지만','息給勒 都 波彩摳 系知慢','雖然想再催促時鐘'],
+[68.3,'네가 있던 미래에서','內嘎 以頓 米來欸所','在有你的未來裡'],
+[71.7,'내 이름을 불러줘 (아! 이! 유!)','內 以勒母額兒 不兒廖啾 (阿! 以! 由!)','呼喚我的名字吧 (IU!)',1],
+[84,'아이유! 아이유! 아이유! 너랑 나!','阿以由! 阿以由! 阿以由! 訥浪 那!','IU! IU! IU! 你和我!',1],
+[92.5,'내가 먼저 엿보고 온 시간들','內嘎 門啾 約克波摳 喔恩 系干得兒','我先偷看過的那些時光'],
+[99.4,'너와 내가 함께였었지','訥瓦 內嘎 含給約所知','你和我曾在一起'],
+[106.6,'나랑 놀아주는 그대가 좋아','那浪 諾拉啾嫩 可爹嘎 揪哈','喜歡陪我玩的你'],
+[110,'내가 물어보면 그대도 좋아','內嘎 母廖波謬 可爹都 揪哈','我問你，你也說好'],
+[114.4,'내 이름이 뭐야?','內 以勒米 摸啞?','我的名字是什麼?'],
+[118,'아! 이! 유!','阿! 以! 由!','IU!',1],
+[118.9,'손 틈새로 비치는 내 맘 들킬까 두려워','搜恩 退母塞羅 逼七嫩 內 媽母 得兒給兒嘎 讀廖喔','怕指縫間透出的心意被發現'],
+[128.7,'조금만 꼭 참고 날 기다려줘','啾根慢 夠克 參摳 拿兒 起搭廖啾','再忍耐一下，等我'],
+[133.6,'너랑 나랑은 지금 안 되지','訥浪 那浪恩 知根 安 退知','你和我現在還不行'],
+[142.7,'네가 있던 미래에서','內嘎 以頓 米來欸所','在有你的未來裡'],
+[146.1,'내 이름을 불러줘 (아! 이! 유!)','內 以勒母額兒 不兒廖啾 (阿! 以! 由!)','呼喚我的名字吧 (IU!)',1],
+[154,'아이유를 불러줘!','阿以由勒 不兒廖啾!','呼喚 IU 吧!',1],
+[158.5,'눈 깜박하면 어른이 될 거예요','嫩 甘吧哈謬 喔勒尼 退兒 夠欸唷','眨眼間就會長大成人'],
+[163.9,'날 알아보겠죠, 그댄 기억하겠죠','拿兒 阿拉波給啾，可爹恩 起喔卡給啾','你會認出我、記得我吧'],
+[167.1,'그래, 기묘했던 아이','可來，起謬海頓 阿以','是啊，那個奇妙的孩子'],
+[171.1,'손 틈새로 비치는 네 모습 참 좋다','搜恩 退母塞羅 逼七嫩 內 摸速 參 揪搭','指縫間透出的你的模樣，真好'],
+[178,'아이유 참 좋다!','阿以由 參 揪搭!','IU 真的很棒!',1],
+[183.5,'손끝으로 돌리며 시곗바늘아 달려봐','搜恩給特羅 都兒里謬 息給吧訥拉 搭兒廖吧','用指尖轉動，時針啊奔跑吧'],
+[189.7,'조금만 더 빨리 날아','啾根慢 都 怕兒里 拿拉','再快一點飛翔'],
+[193.4,'두 눈을 꼭 감고 마법을 건다','讀 嫩額兒 夠克 嘎母摳 媽波噴 供搭','緊閉雙眼，施下魔法'],
+[197.9,'너랑 나랑은 조금 남았지','訥浪 那浪恩 啾根 拿媽知','你和我只剩一點點了'],
+[201.7,'몇 날 몇 실진 모르겠지만','謬 拿兒 謬 系兒知 摸勒給知慢','不知還要幾天幾夜'],
+[207,'네가 있을 미래에서','內嘎 以速兒 米來欸所','在將有你的未來'],
+[210.5,'혹시 내가 헤맨다면','火克系 內嘎 海慢搭謬','如果我迷了路'],
+[214,'너를 알아볼 수 있게','訥勒 阿拉波兒 速 以給','為了能認出你'],
+[217.8,'내 이름을 불러줘 (아! 이! 유!)','內 以勒母額兒 不兒廖啾 (阿! 以! 由!)','呼喚我的名字吧 (IU!)',1],
+[226,'Last! Fantasy!','Last! Fantasy!','Last Fantasy!',1]]},
+{id:'holssi',title:'Holssi',vid:'mFbILexYSQg',bpm:122,src:'影片：官方 MV（이지금 [IU Official]）；應援段落參考官方 Fanchants Guide。',lines:[
+[0,'前奏 · 蒲公英種子準備起飛','跟著節拍','準備喊 hoo',2],
+[10.9,'내가 누울 자린 아마도 한참 더 위로 (위로!)','內嘎 訥屋兒 恰里 阿媽都 韓參 都 屋以羅 (屋以羅!)','我躺下的地方，大概在更高處 (更高!)',1],
+[16.2,'아니 적당히 미끈한 곳에 뿌리내리긴 싫어 (싫어!)','阿尼 啾克搭黑 米根韓 摳塞 不里內里給 系廖 (系廖!)','不，我不想在平庸的地方扎根 (不要!)',1],
+[21.7,'내 뒤로 착착 따라붙어 다 예쁘게 줄지어 (줄지어!)','內 對羅 恰克恰克 搭拉不抽 搭 欸不給 啾兒知喔 (啾兒知喔!)','在我身後整齊跟隨、排成一列 (排好!)',1],
+[27.2,'난 기어코 하늘에 필래','難 起喔摳 哈訥來 皮兒來','我偏要在天空綻放'],
+[29.9,'음, What a tiny leader (leader!)','嗯, What a tiny leader (leader!)','嗯，多麼渺小的領袖 (leader!)',1],
+[33.7,'아슬아슬히 나는 홀씨 하나 또 다른 길을 향해서','阿速兒阿速黑 拿嫩 火兒系 哈那 都 搭訥 起勒 香海所','搖搖欲墜飛著的一顆種子，朝向另一條路'],
+[42.2,'Fly high to bloom','Fly high to bloom','高飛去綻放'],
+[45.1,'혹시 나의 안부를 묻는 누군가 있거든 전해줘','火克系 那欸 安不勒 母嫩 訥根嘎 以夠得恩 傳海啾','若有人問起我，請轉告他'],
+[53.7,'걔는 홀씨가 됐다구','給嫩 火兒系嘎 對搭句','她已經變成蒲公英種子了',1],
+[55.8,'날 따라, gonna go to win','拿兒 搭拉, gonna go to win','跟著我，將要去獲勝'],
+[58.4,'날 따라, 날아가 꼭대기로','拿兒 搭拉，拿拉嘎 夠克爹起羅','跟著我，飛向頂端'],
+[60.8,'You say \'hoo\', I may fly','You say \'hoo\', I may fly','你說「hoo」，我就能飛',1],
+[63.4,'You say \'hoo\', then I fly','You say \'hoo\', then I fly','你說「hoo」，然後我飛翔',1],
+[66.6,'날 따라, even without wings','拿兒 搭拉, even without wings','跟著我，即使沒有翅膀'],
+[69.4,'날 따라, 떠올라 공중으로','拿兒 搭拉，都喔兒拉 共啾額羅','跟著我，升上空中'],
+[71.9,'You say \'hoo\', I may fly','You say \'hoo\', I may fly','你說「hoo」，我就能飛',1],
+[74.5,'You say \'hoo\', then I fly','You say \'hoo\', then I fly','你說「hoo」，然後我飛翔',1],
+[77.9,'다 날 볼 수 있게 날아줄게 한가운데','搭 拿兒 波兒 速 以給 拿拉啾兒給 韓嘎溫爹','飛到正中央，讓大家都能看見我'],
+[83.8,'시력을 위해 꼭 지참해 네 sunglass','系廖克額兒 屋以海 夠克 知參海 內 sunglass','為了視力，記得帶上你的墨鏡'],
+[88.9,'따가운 태양과 무지 가까운 거리까지 올라가','搭嘎溫 太陽瓜 舞知 嘎嘎溫 夠里嘎知 喔兒拉嘎','上升到離炙熱太陽很近的地方'],
+[100.1,'빙글빙그르 나는 홀씨 하나 가파른 바람을 타고','冰給兒冰給勒 拿嫩 火兒系 哈那 嘎怕訥 吧拉母額兒 搭摳','乘著陡峭的風，旋轉飛著的一顆種子'],
+[108.2,'Fly high to bloom','Fly high to bloom','高飛去綻放'],
+[111,'혹시 나의 안부를 묻는 누군가 있거든 전해줘','火克系 那欸 安不勒 母嫩 訥根嘎 以夠得恩 傳海啾','若有人問起我，請轉告他'],
+[119.9,'걔는 홀씨가 됐다구','給嫩 火兒系嘎 對搭句','她已經變成蒲公英種子了',1],
+[121.9,'날 따라, gonna go to win','拿兒 搭拉, gonna go to win','跟著我，將要去獲勝'],
+[124.4,'날 따라, 날아가 꼭대기로','拿兒 搭拉，拿拉嘎 夠克爹起羅','跟著我，飛向頂端'],
+[127,'You say \'hoo\', I may fly','You say \'hoo\', I may fly','你說「hoo」，我就能飛',1],
+[129.7,'You say \'hoo\', then I fly','You say \'hoo\', then I fly','你說「hoo」，然後我飛翔',1],
+[132.9,'날 따라, even without wings','拿兒 搭拉, even without wings','跟著我，即使沒有翅膀'],
+[135.6,'날 따라, 떠올라 공중으로','拿兒 搭拉，都喔兒拉 共啾額羅','跟著我，升上空中'],
+[138.1,'You say \'hoo\', I may fly','You say \'hoo\', I may fly','你說「hoo」，我就能飛',1],
+[140.7,'You say \'hoo\', then I fly','You say \'hoo\', then I fly','你說「hoo」，然後我飛翔',1],
+[145.2,'앞길이 만만치 않아도 엄살은 뒤로 (뒤로!)','阿不給里 慢慢七 阿那都 喔母撒訥 對羅 (對羅!)','前路不易，也不誇張訴苦 (退後!)',1],
+[150.5,'내 선택이야 늘 그랬듯이 쉬울 확률은 zero (zero!)','內 搜恩太給啞 訥兒 可來得系 水屋兒 火克廖恩 zero (zero!)','這是我的選擇，一如既往，輕鬆的機率是零 (zero!)',1],
+[156,'남은 거 탈탈 털어줄게 모두 행운을 빌어 (빌어!)','拿門 夠 搭兒搭兒 抽廖啾兒給 摸讀 海恩屋訥 逼廖 (逼廖!)','剩下的都抖給你，祝大家好運 (祝福!)',1],
+[161.6,'구태여 인사하고 갈래, May god be with ya, see ya','句太約 引撒哈摳 嘎兒來, May god be with ya, see ya','特意道別再走，願神與你同在，再見']]},
+{id:'celebrity',title:'Celebrity',vid:'0-q1KafFCLU',bpm:112,src:'影片：官方 MV（이지금 [IU Official]）；副歌跟唱即應援。',lines:[
+[0,'세상의 모서리 구부정하게 커버린','塞桑欸 摸搜里 句不啾哈給 抽波里恩','在世界邊角彎曲長大的'],
+[5.8,'골칫거리 outsider','夠兒七夠里 outsider','令人頭痛的局外人'],
+[10.3,'걸음걸이, 옷차림, 이어폰 너머 playlist','夠勒母夠里，喔恰里母，以喔噴 訥摸 playlist','步伐、穿著、耳機那頭的歌單'],
+[15.5,'음악까지 다 minor','額媽克嘎知 搭 minor','連音樂都是小調'],
+[20.1,'넌 모르지 떨군 고개 위 환한 빛 조명이','弄 摸勒知 都兒根 摳給 屋以 換韓 逼 啾明以','你不知道吧，低垂的頭上那道亮光'],
+[24.6,'어딜 비추는지','喔得兒 逼抽嫩知','正照向何方'],
+[29.7,'느려도 좋으니 결국 알게 되길','訥廖都 揪額尼 夠兒句 阿兒給 對給兒','慢一點也好，願你終會明白'],
+[34.3,'The one and only','The one and only','那獨一無二的'],
+[37.2,'You are my celebrity','You are my celebrity','你是我的名人',1],
+[40.1,'잊지마 넌 흐린 어둠 사이','以知媽 弄 黑里恩 喔讀母 撒以','別忘了，在昏暗之中'],
+[44.8,'왼손으로 그린 별 하나','喔恩搜恩額羅 可里恩 別兒 哈那','你是左手畫出的一顆星'],
+[49.4,'보이니 그 유일함이 아름다운지 말야','波以尼 可 屋以拉米 阿勒搭溫知 媽兒啞','看見了嗎，那份獨一無二有多美'],
+[56.8,'You are my celebrity','You are my celebrity','你是我的名人',1],
+[66.7,'Celebrity','Celebrity','名人',1],
+[75.9,'You are my celebrity','You are my celebrity','你是我的名人',1],
+[78.1,'지쳐버린 표정 마치 전원을 꺼놓은 듯이','知抽波里恩 皮喔啾 媽七 啾恩喔訥 夠諾恩 得系','疲憊的表情像被關掉電源'],
+[82.6,'심장소린 too quiet','信將所里恩 too quiet','心跳聲太安靜'],
+[87.4,'니가 가진 반짝거림, 상상력, identity','尼嘎 嘎知恩 吧恩恰克夠里母，桑桑廖克, identity','你擁有的閃耀、想像力與個性'],
+[92.3,'까지 모조리 diet','嘎知 摸啾里 diet','全都節食掉了'],
+[97.2,'넌 모르지 아직 못다 핀 널 위해 쓰여진','弄 摸勒知 阿知克 摸搭 皮恩 訥兒 屋以海 速約知恩','你不知道，為尚未綻放的你寫下的'],
+[101.5,'오래된 사랑시','喔來對恩 撒浪系','那首古老的情詩'],
+[106.5,'헤매도 좋으니 웃음 짓게 되길','海賣都 揪額尼 兀速母 知給 對給兒','迷路也好，願你能微笑'],
+[111.4,'The one and only','The one and only','那獨一無二的'],
+[114.4,'You are my celebrity','You are my celebrity','你是我的名人',1],
+[117.3,'잊지마 넌 흐린 어둠 사이 왼손으로 그린 별 하나','以知媽 弄 黑里恩 喔讀母 撒以 喔恩搜恩額羅 可里恩 別兒 哈那','別忘了昏暗中左手畫的那顆星'],
+[126.7,'보이니 그 유일함이 아름다운지 말야','波以尼 可 屋以拉米 阿勒搭溫知 媽兒啞','看見了嗎，那份獨一無二有多美'],
+[133.8,'You are my celebrity','You are my celebrity','你是我的名人',1],
+[136.8,'발자국마다 이어진 별자리','吧兒恰句媽搭 以喔知恩 別兒恰里','每個腳步連成的星座'],
+[140.2,'그 서투른 걸음이 새겨놓은 밑그림','可 搜投訥 夠勒米 塞給諾恩 米可里母','那笨拙步伐刻下的草圖'],
+[145.8,'오롯이 너를 만나러 가면 돼 점선을 따라','喔羅系 訥勒 慢那廖 嘎謬 對 啾母搜恩額兒 搭拉','沿著虛線走，就能遇見完整的你'],
+[155.4,'잊지마 이 오랜 겨울 사이','以知媽 以 喔來恩 夠屋兒 撒以','別忘了，在漫長寒冬之中'],
+[160.2,'언 틈으로 피울 꽃 하나','喔恩 退母額羅 皮屋兒 夠 哈那','有一朵將在冰縫中綻放的花'],
+[165,'보이니 하루 뒤 봄이 아름다울지 말야','波以尼 哈勒 對 波米 阿勒搭屋兒知 媽兒啞','看見了嗎，一天後春天有多美'],
+[172.2,'You are my celebrity','You are my celebrity','你是我的名人',1],
+[182.1,'Celebrity','Celebrity','名人',1],
+[191.4,'You are my celebrity','You are my celebrity','你是我的名人',1]]},
+{id:'bbibbi',title:'BBIBBI',vid:'nM0xDI5R50E',bpm:100,src:'影片：官方 MV（이지금 [IU Official]）；應援段落參考 IU Fanchants 應援詞網站。',lines:[
+[1.9,'Hi there, 인사해 호들갑 없이','Hi there, 引撒海 呼得兒嘎 喔系','嗨，打招呼不用大驚小怪'],
+[5.8,'시작해요 서론 없이','系恰給唷 搜論 喔系','開始吧，沒有序論'],
+[8.2,'스킨십은 사양할게요 back off, back off','速給恩系噴 撒養哈兒給唷 back off','肢體接觸就免了，退後、退後'],
+[11.5,'이대로 좋아요 balance, balance','以爹羅 揪哈唷 balance','這樣就好，平衡、平衡'],
+[15.2,'It\'s me, 나예요 다를 거 없이','It\'s me, 那欸唷 搭訥 夠 喔系','是我，和平常沒什麼不同'],
+[19,'요즘엔 뭔가요 내 gossip','唷知母欸 摸恩嘎唷 內 gossip','最近我的八卦是什麼'],
+[21.7,'탐색하는 불빛 scanner, scanner','探塞卡嫩 不兒逼 scanner','探照的燈光，掃描器'],
+[24.7,'오늘은 몇 점인가요? jealous, jealous','喔訥訥 謬 啾母引嘎唷? jealous','今天是幾分呢? 嫉妒、嫉妒'],
+[28.1,'쟤는 대체 왜 저런 옷을 좋아한담?','接嫩 爹彩 喔欸 啾論 喔速兒 揪哈韓搭母?','她到底為什麼喜歡那種衣服?'],
+[31.2,'기분을 알 수 없는 저 표정은 뭐람?','起不訥 阿兒 速 喔嫩 啾 皮喔啾恩 摸拉母?','看不懂心情的那個表情是什麼?'],
+[34.5,'태가 달라진 건 아마 stress 때문인가?','太嘎 搭兒拉知恩 供 阿媽 stress 爹門引嘎?','樣子變了大概是壓力吧?'],
+[37.7,'걱정이야 쟤도 참 (아이유!)','夠克啾額尼啞 接都 參 (阿以由!)','真令人擔心，她也真是 (IU!)',1],
+[40.4,'Yellow C-A-R-D (beep beep)','Yellow C-A-R-D (beep beep)','黃牌 (嗶嗶)',1],
+[42.8,'이 선 넘으면 침범이야 beep (beep beep)','以 搜恩 訥母謬 七母波米啞 beep (beep beep)','越過這條線就是侵犯，嗶 (嗶嗶)',1],
+[46.2,'매너는 여기까지 it\'s ma-ma-ma-mine','賣訥嫩 約起嘎知 it\'s ma-ma-ma-mine','禮貌到此為止，這是我的'],
+[50.6,'Please keep the la-la-la line','Please keep the la-la-la line','請守住那條線'],
+[53.7,'Hello stu-P-I-D (beep beep)','Hello stu-P-I-D (beep beep)','你好，笨蛋 (嗶嗶)',1],
+[56.2,'그 선 넘으면 정색이야 beep (beep beep)','可 搜恩 訥母謬 啾恩塞給啞 beep (beep beep)','越過那條線我會翻臉，嗶 (嗶嗶)',1],
+[59.4,'Stop it, 거리 유지해 cause we don\'t know, know, know','Stop it, 夠里 屋知海 cause we don\'t know','停下，保持距離，因為我們不熟'],
+[63.9,'Comma, we don\'t owe, owe, owe (anything)','Comma, we don\'t owe (anything)','逗號，我們互不相欠'],
+[67,'아! 이! 유! 삐! 삐!','阿! 以! 由! 逼! 逼!','IU! BBIBBI!',1],
+[71.7,'I don\'t care, 당신의 비밀이 뭔지','I don\'t care, 搭恩系欸 秘米里 摸恩知','我不在乎你的秘密是什麼'],
+[75.8,'저마다의 사정 역시 정중히 사양할게요','啾媽搭欸 撒啾恩 約克系 啾恩啾黑 撒養哈兒給唷','各自的苦衷也鄭重謝絕'],
+[81.6,'이대로 좋아요 talk-talkless, not my business','以爹羅 揪哈唷 talk-talkless','這樣就好，少說話，不關我的事'],
+[85,'Still me, 또예요 놀랄 거 없이','Still me, 都欸唷 諾兒拉兒 夠 喔系','還是我，沒什麼好驚訝'],
+[88.9,'I\'m sure you\'re gonna say "my gosh"','I\'m sure you\'re gonna say "my gosh"','我確定你會說「天啊」'],
+[91.5,'바빠지는 눈빛 checki-checking','吧怕知嫩 嫩逼 checki-checking','忙碌的眼神，檢查再檢查'],
+[94.7,'매일 틀린 그림 찾기 hash tagging','賣以兒 特里恩 可里母 恰給 hash tagging','每天找不同、加標籤'],
+[98,'꼿꼿하게 걷다가 삐끗 넘어질라','夠克夠卡給 夠搭嘎 逼根 訥摸知兒拉','挺直走路，小心跌倒'],
+[101.2,'다들 수군대는 걸 자긴 아나 몰라','搭得兒 速根爹嫩 夠兒 恰給恩 阿那 摸兒拉','大家竊竊私語，她知道嗎'],
+[104.3,'요새 말이 많은 걔랑 어울린다나?','唷塞 媽里 慢恩 給浪 喔屋兒里恩搭那?','聽說她和最近話很多的那傢伙很配?'],
+[107.9,'문제야 쟤도 참 (아이유!)','門接啞 接都 參 (阿以由!)','真是問題，她也真是 (IU!)',1],
+[110.4,'Yellow C-A-R-D (beep beep)','Yellow C-A-R-D (beep beep)','黃牌 (嗶嗶)',1],
+[112.8,'이 선 넘으면 침범이야 beep (beep beep)','以 搜恩 訥母謬 七母波米啞 beep','越過這條線就是侵犯，嗶',1],
+[116.3,'매너는 여기까지 it\'s ma-ma-ma-mine','賣訥嫩 約起嘎知 it\'s ma-ma-ma-mine','禮貌到此為止，這是我的'],
+[120.7,'Please keep the la-la-la line','Please keep the la-la-la line','請守住那條線'],
+[123.7,'Hello stu-P-I-D (beep beep)','Hello stu-P-I-D (beep beep)','你好，笨蛋 (嗶嗶)',1],
+[126.1,'그 선 넘으면 정색이야 beep (beep beep)','可 搜恩 訥母謬 啾恩塞給啞 beep','越過那條線我會翻臉，嗶',1],
+[129.5,'Stop it, 거리 유지해 cause we don\'t know, know, know','Stop it, 夠里 屋知海 cause we don\'t know','停下，保持距離，因為我們不熟'],
+[134,'Comma, we don\'t owe, owe, owe (anything)','Comma, we don\'t owe (anything)','逗號，我們互不相欠'],
+[137.7,'편하게 하지 뭐, 어 거기 너 내 말 알아들어?','皮喔那給 哈知 摸，喔 夠起 訥 內 媽兒 阿拉得廖?','輕鬆點吧，喂，你聽懂我的話嗎?'],
+[142.5,'I don\'t believe it','I don\'t believe it','我不相信'],
+[144.1,'에이 아직 모를 걸, 내 말 틀려? 또 나만 나뻐?','欸以 阿知克 摸訥 夠兒，內 媽兒 特廖? 都 那慢 那波?','唉，你還不懂，我說錯了嗎? 又只有我壞?'],
+[149.2,'I don\'t believe it','I don\'t believe it','我不相信'],
+[150.8,'깜빡이 켜 교양이 없어 너 knock, knock, knock','甘吧給 抽 叫養以 喔波 訥 knock','打方向燈，沒教養，敲敲敲'],
+[155.1,'Enough, 더 상대 안 해 block, block, block','Enough, 都 桑爹 安 海 block','夠了，不再理你，封鎖'],
+[158.3,'잘 모르겠으면 이젠 좀 외워 babe','恰兒 摸勒給速謬 以接恩 啾母 喔屋 babe','不懂的話現在背起來吧，寶貝'],
+[161.1,'Repeat, repeat, 참 쉽지 right','Repeat, repeat, 參 水知 right','重複、重複，很簡單對吧'],
+[165.3,'Yellow C-A-R-D (beep beep beep)','Yellow C-A-R-D (beep beep beep)','黃牌 (嗶嗶嗶)',1],
+[167.9,'이 선 넘으면 침범이야 beep (beep beep)','以 搜恩 訥母謬 七母波米啞 beep','越過這條線就是侵犯，嗶',1],
+[171.4,'매너는 여기까지 it\'s ma-ma-ma-mine','賣訥嫩 約起嘎知 it\'s ma-ma-ma-mine','禮貌到此為止，這是我的'],
+[175.6,'Please keep the la-la-la line','Please keep the la-la-la line','請守住那條線'],
+[178.8,'Hello stu-P-I-D (beep beep beep)','Hello stu-P-I-D (beep beep beep)','你好，笨蛋 (嗶嗶嗶)',1],
+[181.2,'그 선 넘으면 정색이야 beep (beep beep)','可 搜恩 訥母謬 啾恩塞給啞 beep','越過那條線我會翻臉，嗶',1],
+[184.6,'Stop it, 거리 유지해 cause we don\'t know, know, know','Stop it, 夠里 屋知海 cause we don\'t know','停下，保持距離，因為我們不熟'],
+[189,'Comma, we don\'t owe, owe, owe (anything)','Comma, we don\'t owe (anything)','逗號，我們互不相欠']]},
+{id:'twentythree',title:'二十三',vid:'42Gtm4-Ax2U',bpm:103,src:'影片：官方 MV（이지금 [IU Official]）；間奏應援參考 IU Fanchants 應援詞網站。',lines:[
+[3.2,'I\'m twenty-three, 난 수수께끼 question (아이유!)','I\'m twenty-three, 難 速速給給 question (阿以由!)','我二十三歲，是個謎語 (IU!)',1],
+[7.1,'뭐게요 맞혀봐요','摸給唷 媽抽吧唷','猜猜看是什麼'],
+[10.9,'I\'m twenty-three, 틀리지 말기 because','I\'m twenty-three, 特里知 媽兒起 because','我二十三歲，別猜錯，因為'],
+[14.7,'난 몹시 예민해요 맞혀봐','難 摸系 欸米內唷 媽抽吧','我非常敏感，猜猜看'],
+[17.8,'한 떨기 스물셋 좀 아가씨 티가 나네','韓 都兒起 速母兒塞 啾母 阿嘎系 提嘎 那內','一朵二十三歲的花，有點小姐的樣子'],
+[21.6,'다 큰 척해도 적당히 믿어줘요','搭 坑 抽給都 啾克搭黑 米都啾唷','裝成熟也請適度相信我'],
+[25.6,'얄미운 스물셋 아직 한참 멀었다 얘','啞兒米溫 速母兒塞 阿知克 韓參 摸廖搭 欸','討厭的二十三歲，還差得遠呢'],
+[29.4,'덜 자란 척해도 대충 속아줘요','都兒 恰蘭 抽給都 爹抽恩 搜嘎啾唷','裝沒長大也請隨便被我騙'],
+[32.9,'난, 그래 확실히 지금이 좋아요 (아이유 좋아요)','難，可來 火克系里 知根以 揪哈唷 (阿以由 揪哈唷)','我，沒錯，確實喜歡現在 (喜歡 IU)',1],
+[36.8,'아냐 아냐 사실은 때려치고 싶어요','阿尼啞 阿尼啞 撒系訥 爹廖七摳 系波唷','不不，其實想甩手不幹'],
+[40.7,'아 알겠어요 나는 사랑이 하고 싶어','阿 阿兒給所唷 那嫩 撒浪以 哈摳 系波','啊我懂了，我想談戀愛'],
+[44.6,'아니 돈이나 많이 벌래 맞혀봐','阿尼 都尼那 慢以 波兒來 媽抽吧','不，我要賺很多錢，猜猜看'],
+[47.5,'어느 쪽이게? 얼굴만 보면 몰라','喔訥 啾給給? 喔兒句兒慢 波謬 摸兒拉','是哪一邊? 只看臉看不出來'],
+[50.9,'속마음과 다른 표정을 짓는 일','搜克媽額母瓜 搭訥 皮喔啾額兒 知嫩 以兒','做出和內心不同的表情'],
+[55.3,'어느 쪽이게? 사실은 나도 몰라','喔訥 啾給給? 撒系訥 那都 摸兒拉','是哪一邊? 其實我也不知道'],
+[58.6,'애초에 나는 단 한 줄의 거짓말도 쓴 적 없거든','欸抽欸 那嫩 搭恩 韓 啾欸 夠知媽兒都 速恩 啾克 喔夠得恩','我從沒寫過一句謊言'],
+[63.7,'여우인 척, 하는 곰인 척, 하는 여우 아니면','約屋引 抽，哈嫩 共引 抽，哈嫩 約屋 阿尼謬','裝狐狸的熊、裝熊的狐狸，不然就是'],
+[67,'아예 다른 거','阿欸 搭訥 夠','完全不同的東西'],
+[71,'어느 쪽이게? 뭐든 한 쪽을 골라','喔訥 啾給給? 摸得恩 韓 啾額兒 摳拉','是哪一邊? 隨便選一邊'],
+[74.3,'색안경 안에 비춰지는 거 뭐 이제 익숙하거든','塞甘景 阿內 逼抽知嫩 夠 摸 以接 以克速卡夠得恩','有色眼鏡裡映出的樣子，我早就習慣了'],
+[80,'아이유의 스물셋!','阿以由欸 速母兒塞!','IU 的二十三歲!',1],
+[82.2,'겁나는 게 없어요 엉망으로 굴어도','夠克那嫩 給 喔波唷 喔恩媽額羅 句廖都','沒什麼好怕的，就算亂來'],
+[86,'사람들은 내게 매일 친절해요','撒拉母得訥 內給 賣以兒 七恩啾兒海唷','人們每天都對我很親切'],
+[89.9,'인사하는 저 여자 모퉁이를 돌고도','引撒哈嫩 啾 約恰 摸通以勒 都兒摳都','打招呼的那個女人，轉過街角後'],
+[93.7,'아직 웃고 있을까 늘 불안해요','阿知克 兀摳 以速兒嘎 訥兒 不蘭海唷','還在笑嗎，我總是不安'],
+[97.1,'난, 영원히 아이로 남고 싶어요','難，永喔尼 阿以羅 拿母摳 系波唷','我想永遠當個孩子'],
+[101.2,'아니 아니 물기 있는 여자가 될래요','阿尼 阿尼 母兒起 以嫩 約恰嘎 對兒來唷','不不，我要成為有魅力的女人'],
+[105,'아 정했어요 난 죽은 듯이 살래요','阿 啾恩海所唷 難 啾根 得系 撒兒來唷','啊決定了，我要像死了一樣活著'],
+[109,'아냐, 다 뒤집어 볼래 맞혀봐','阿尼啞，搭 對知波 波兒來 媽抽吧','不，我要全部翻盤，猜猜看'],
+[111.9,'어느 쪽이게? 얼굴만 보면 몰라','喔訥 啾給給? 喔兒句兒慢 波謬 摸兒拉','是哪一邊? 只看臉看不出來'],
+[119.8,'어느 쪽이게? 사실은 나도 몰라','喔訥 啾給給? 撒系訥 那都 摸兒拉','是哪一邊? 其實我也不知道'],
+[127.9,'여우인 척, 하는 곰인 척, 하는 여우 아니면 아예 다른 거','約屋引 抽，哈嫩 共引 抽，哈嫩 約屋 阿尼謬 阿欸 搭訥 夠','裝狐狸的熊、裝熊的狐狸，不然完全不同'],
+[135.2,'어느 쪽이게? 뭐든 한 쪽을 골라','喔訥 啾給給? 摸得恩 韓 啾額兒 摳拉','是哪一邊? 隨便選一邊'],
+[138.7,'색안경 안에 비춰지는 거 뭐 이제 익숙하거든','塞甘景 阿內 逼抽知嫩 夠 摸 以接 以克速卡夠得恩','有色眼鏡裡映出的樣子，我早就習慣了'],
+[144.7,'난 당신 맘에 들고 싶어요 (아이유!)','難 搭恩信 媽母欸 得兒摳 系波唷 (阿以由!)','我想討你喜歡 (IU!)',1],
+[147.8,'아주 살짝만 얄밉게 해도 돼요? (스물셋!)','阿啾 撒兒恰克慢 啞兒米給 海都 對唷? (速母兒塞!)','可以稍微討厭一點嗎? (二十三!)',1],
+[152.1,'난 당신 맘에 들고 싶어요','難 搭恩信 媽母欸 得兒摳 系波唷','我想討你喜歡'],
+[155.5,'자기 머리 꼭대기 위에서 놀아도 돼요?','恰起 摸里 夠克爹起 屋以欸所 諾拉都 對唷?','可以在你頭頂上玩嗎?'],
+[158.7,'어느 쪽이게? 얼굴만 보면 몰라','喔訥 啾給給? 喔兒句兒慢 波謬 摸兒拉','是哪一邊? 只看臉看不出來'],
+[166.8,'어느 쪽이게? 사실은 나도 몰라','喔訥 啾給給? 撒系訥 那都 摸兒拉','是哪一邊? 其實我也不知道'],
+[174.7,'여우인 척, 하는 곰인 척, 하는 여우 아니면 아예 다른 거','約屋引 抽，哈嫩 共引 抽，哈嫩 約屋 阿尼謬 阿欸 搭訥 夠','裝狐狸的熊、裝熊的狐狸，不然完全不同'],
+[182.2,'어느 쪽이게? 뭐든 한 쪽을 골라','喔訥 啾給給? 摸得恩 韓 啾額兒 摳拉','是哪一邊? 隨便選一邊'],
+[185.4,'색안경 안에 비춰지는 거 뭐 이제 익숙하거든','塞甘景 阿內 逼抽知嫩 夠 摸 以接 以克速卡夠得恩','有色眼鏡裡映出的樣子，我早就習慣了']]},
+{id:'palette',title:'Palette',vid:'d9IxdwEFk1c',bpm:103,src:'影片：官方 MV（이지금 [IU Official]）；應援段落參考 IU Fanchants 應援詞網站。',lines:[
+[0,'前奏 · 調色盤打開','跟著節拍','準備喊 팔레트',2],
+[20,'이상하게도 요즘엔 그냥 쉬운 게 좋아 (좋아해)','以桑哈給都 唷知母欸 可尼揚 水溫 給 揪哈 (揪哈海)','奇怪的是最近就喜歡簡單的 (喜歡)',1],
+[29.4,'하긴 그래도 여전히 코린 음악은 좋더라 (아이유)','哈給恩 可來都 約啾尼 摳里恩 額媽根 揪都拉 (阿以由)','不過依然喜歡 Corinne 的音樂 (IU)',1],
+[38.5,'Hot pink보다 진한 보라색을 더 좋아해 (좋아해)','Hot pink波搭 知韓 波拉塞根 都 揪哈海 (揪哈海)','比桃紅更喜歡深紫色 (喜歡)',1],
+[48,'또 뭐더라 단추 있는 pajamas, lipstick, 좀 짓궂은 장난들','都 摸都拉 搭恩抽 以嫩 pajamas, lipstick, 啾母 知句恩 將難得兒','還有鈕扣睡衣、口紅、有點壞的玩笑'],
+[56.9,'I like it, I\'m twenty-five (팔레트!)','I like it, I\'m twenty-five (啪來特!)','我喜歡，我二十五歲 (Palette!)',1],
+[61.4,'날 좋아하는 거 알아','拿兒 揪哈哈嫩 夠 阿拉','我知道你喜歡我'],
+[65.1,'I got this, I\'m truly fine','I got this, I\'m truly fine','我沒問題，我真的很好'],
+[70.7,'이제 조금 알 것 같아 날 (아이유!)','以接 啾根 阿兒 夠 嘎搭 拿兒 (阿以由!)','現在好像有點懂我了 (IU!)',1],
+[76.5,'긴 머리보다 반듯이 자른 단발이 좋아 (좋아해)','給恩 摸里波搭 吧恩得系 恰訥 搭恩吧里 揪哈 (揪哈海)','比長髮更喜歡齊剪的短髮 (喜歡)',1],
+[85.7,'하긴 그래도 좋은 날 부를 땐 참 예뻤더라 (예쁘다!)','哈給恩 可來都 揪恩 拿兒 不訥 爹恩 參 欸波都拉 (欸不搭!)','不過唱〈Good Day〉時真的很美 (好美!)',1],
+[95.1,'오 왜 그럴까 조금 촌스러운 걸 좋아해 (좋아해)','喔 喔欸 可訥兒嘎 啾根 村速勒溫 夠兒 揪哈海 (揪哈海)','喔為什麼呢，喜歡有點土氣的 (喜歡)',1],
+[104.4,'그림보다 빼곡히 채운 palette, 일기, 잠들었던 시간들','可里母波搭 唄摳黑 彩溫 palette, 以兒起，恰母得廖頓 系干得兒','比畫更密密填滿的調色盤、日記、沉睡的時光'],
+[113.3,'I like it, I\'m twenty-five (팔레트!)','I like it, I\'m twenty-five (啪來特!)','我喜歡，我二十五歲 (Palette!)',1],
+[117.7,'날 미워하는 거 알아','拿兒 米喔哈嫩 夠 阿拉','我知道你討厭我'],
+[121.5,'I got this, I\'m truly fine','I got this, I\'m truly fine','我沒問題，我真的很好'],
+[127,'이제 조금 알 것 같아 날 (아이유!)','以接 啾根 阿兒 夠 嘎搭 拿兒 (阿以由!)','現在好像有點懂我了 (IU!)',1],
+[132,'G-Dragon 랩 구간 · 跟著節拍點頭','跟著拍子','等副歌回來',2],
+[150.8,'스물 위 서른 아래, 고맘때 right there','速母兒 屋以 搜訥 阿來，摳媽母爹 right there','二十之上、三十之下，正是那時候'],
+[157,'애도 어른도 아닌 나이 때, 그저 나일 때','欸都 喔訥都 阿尼恩 那以 爹，可啾 那以兒 爹','不是孩子也不是大人的年紀，只是我的時候'],
+[164.9,'Palette, 일기, 잠들었던 시간들','Palette, 以兒起，恰母得廖頓 系干得兒','調色盤、日記、沉睡的時光'],
+[169.8,'I like it, I\'m twenty-five (팔레트!)','I like it, I\'m twenty-five (啪來特!)','我喜歡，我二十五歲 (Palette!)',1],
+[174.2,'날 좋아하는 거 알아','拿兒 揪哈哈嫩 夠 阿拉','我知道你喜歡我'],
+[178.1,'I got this, I\'m truly fine','I got this, I\'m truly fine','我沒問題，我真的很好'],
+[183.7,'이제 조금 알 것 같아 날 (아이유!)','以接 啾根 阿兒 夠 嘎搭 拿兒 (阿以由!)','現在好像有點懂我了 (IU!)',1],
+[188.5,'아직 할 말이 많아, I like it, I\'m twenty-five (팔레트!)','阿知克 哈兒 媽里 慢那, I like it (啪來特!)','還有好多話想說，我喜歡，我二十五歲 (Palette!)',1],
+[193,'날 미워하는 거 알아','拿兒 米喔哈嫩 夠 阿拉','我知道你討厭我'],
+[196.7,'I got this, I\'m truly fine','I got this, I\'m truly fine','我沒問題，我真的很好'],
+[202.4,'이제 조금 알 것 같아 날 (아이유!)','以接 啾根 阿兒 夠 嘎搭 拿兒 (阿以由!)','現在好像有點懂我了 (IU!)',1],
+[212,'스물다섯 아이유의 팔레트!','速母兒搭所 阿以由欸 啪來特!','二十五歲 IU 的 Palette!',1]]},
+{id:'goodday',title:'Good Day',vid:'jeqdYqsrsA0',bpm:128,src:'影片：官方 MV（이지금 [IU Official]）；應援段落參考 IU Fanchants 應援詞網站。',lines:[
+[8,'아이유의 좋은 날, Real 대박 아이유!','阿以由欸 揪恩 拿兒, Real 爹吧克 阿以由!','IU 的好日子，Real 大發 IU!',1],
+[16.3,'어쩜 이렇게 하늘은 더 파란 건지 (Real 대박 아이유)','喔啾母 以勒給 哈訥訥 都 怕蘭 供知 (Real 爹吧克 阿以由)','天空怎麼如此更藍 (Real 大發 IU)',1],
+[23.6,'오늘따라 왜 바람은 또 완벽한지 (Real 대박 아이유)','喔訥兒搭拉 喔欸 吧拉母恩 都 完別卡恩知 (Real 爹吧克 阿以由)','今天的風怎麼又如此完美 (Real 大發 IU)',1],
+[31.3,'그냥 모르는 척 하나 못 들은 척','可尼揚 摸訥嫩 抽 哈那 摸 得訥 抽','就裝不知道、裝沒聽見'],
+[35.2,'지워버린 척 딴 얘길 시작할까','知喔波里恩 抽 搭恩 欸給兒 系恰卡兒嘎','裝作擦掉，開始別的話題吧'],
+[38.9,'아무 말 못하게 입맞출까 (좋은 날!)','阿母 媽兒 摸搭給 以媽抽兒嘎 (揪恩 拿兒!)','吻到說不出話吧 (好日子!)',1],
+[44.7,'눈물이 차올라서 고갤 들어','嫩母里 恰喔兒拉所 摳給兒 得廖','眼淚湧上來，抬起頭'],
+[48.5,'흐르지 못하게 또 살짝 웃어 (아이유!)','黑勒知 摸搭給 都 撒兒恰克 兀所 (阿以由!)','為了不讓它流下，又輕輕一笑 (IU!)',1],
+[52.3,'내게 왜 이러는지 무슨 말을 하는지','內給 喔欸 以廖嫩知 舞速恩 媽勒 哈嫩知','為什麼對我這樣、在說什麼'],
+[55.8,'오늘 했던 모든 말 저 하늘 위로 (아이유!)','喔訥兒 海頓 摸得恩 媽兒 啾 哈訥 屋以羅 (阿以由!)','今天說的所有話，飛向天空 (IU!)',1],
+[59.7,'한 번도 못했던 말 울면서 할 줄은 나 몰랐던 말','韓 波恩都 摸海頓 媽兒 屋兒謬所 哈兒 啾訥 那 摸兒拉頓 媽兒','從沒說過的話，沒想到會哭著說'],
+[67.4,'나는요 오빠가 좋은 걸 어떡해 (우리는 아이유가 좋은 걸!)','那訥唷 喔怕嘎 揪恩 夠兒 喔都給 (屋里嫩 阿以由嘎 揪恩 夠兒!)','我就是喜歡歐巴怎麼辦 (我們就是喜歡 IU!)',1],
+[80,'아이유의 좋은 날, 너와 나의 좋은 날!','阿以由欸 揪恩 拿兒，訥瓦 那欸 揪恩 拿兒!','IU 的好日子，你和我的好日子!',1],
+[92.8,'새로 바뀐 내 머리가 별로였는지 (미소천사 아이유)','塞羅 吧貴恩 內 摸里嘎 別兒廖約嫩知 (米所千撒 阿以由)','新換的髮型是不是不好看 (微笑天使 IU)',1],
+[100.4,'입고 나왔던 옷이 실수였는지 (Real 대박 아이유)','以摳 那瓦頓 喔系 系兒速約嫩知 (Real 爹吧克 阿以由)','穿出來的衣服是不是失誤 (Real 大發 IU)',1],
+[107.9,'아직 모르는 척 기억 안 나는 척','阿知克 摸訥嫩 抽 起喔克 安 那嫩 抽','還裝不知道、裝不記得'],
+[112,'아무 일 없던 것처럼 굴어볼까','阿母 以兒 喔頓 夠抽隆 句廖波兒嘎','裝作什麼事都沒發生吧'],
+[115.8,'그냥 나가자고 얘기할까 (좋은 날!)','可尼揚 那嘎恰摳 欸起哈兒嘎 (揪恩 拿兒!)','就說我們出去吧 (好日子!)',1],
+[121.6,'눈물이 차올라서 고갤 들어','嫩母里 恰喔兒拉所 摳給兒 得廖','眼淚湧上來，抬起頭'],
+[125.3,'흐르지 못하게 또 살짝 웃어 (아이유!)','黑勒知 摸搭給 都 撒兒恰克 兀所 (阿以由!)','為了不讓它流下，又輕輕一笑 (IU!)',1],
+[129.1,'내게 왜 이러는지 무슨 말을 하는지','內給 喔欸 以廖嫩知 舞速恩 媽勒 哈嫩知','為什麼對我這樣、在說什麼'],
+[132.7,'오늘 했던 모든 말 저 하늘 위로 (아이유!)','喔訥兒 海頓 摸得恩 媽兒 啾 哈訥 屋以羅 (阿以由!)','今天說的所有話，飛向天空 (IU!)',1],
+[136.6,'한 번도 못했던 말 울면서 할 줄은 나 몰랐던 말','韓 波恩都 摸海頓 媽兒 屋兒謬所 哈兒 啾訥 那 摸兒拉頓 媽兒','從沒說過的話，沒想到會哭著說'],
+[144.4,'나는요 오빠가 좋은 걸 어떡해 (우리는 아이유가 좋은 걸!)','那訥唷 喔怕嘎 揪恩 夠兒 喔都給 (屋里嫩 阿以由嘎 揪恩 夠兒!)','我就是喜歡歐巴怎麼辦 (我們就是喜歡 IU!)',1],
+[154,'間奏 · 三段高音準備','深呼吸','等一下一起屏息',2],
+[160.7,'이런 나를 보고 그런 슬픈 말은 하지 말아요','以論 那勒 波摳 可論 速兒噴 媽訥 哈知 媽拉唷','看著這樣的我，別說那麼悲傷的話'],
+[167.9,'철없는 건지 조금 둔한 건지 믿을 수가 없는 걸요','抽喔嫩 供知 啾根 讀韓 供知 米得兒 速嘎 喔嫩 夠兒唷','是不懂事還是遲鈍，令人難以置信'],
+[174.1,'눈물은 나오는데 활짝 웃어','嫩母訥 那喔嫩爹 活兒恰克 兀所','眼淚流出來，卻燦爛地笑'],
+[177.9,'네 앞을 막고서 막 크게 웃어','內 阿噴 媽克摳所 媽克 可給 兀所','擋在你面前，大聲地笑'],
+[181.7,'내가 왜 이러는지 부끄러움도 없는지','內嘎 喔欸 以廖嫩知 不可廖屋母都 喔嫩知','我為什麼這樣，一點也不害羞'],
+[185.3,'자존심은 곱게 접어 하늘 위로 (아이유!)','恰啾恩系母恩 摳給 啾波 哈訥 屋以羅 (阿以由!)','把自尊心好好折起，飛向天空 (IU!)',1],
+[189,'한 번도 못했던 말','韓 波恩都 摸海頓 媽兒','從沒說過的話'],
+[196.8,'나는요 오빠가 좋은 걸','那訥唷 喔怕嘎 揪恩 夠兒','我就是喜歡歐巴'],
+[206.1,'하나 둘, I\'m in my dream','哈那 讀兒, I\'m in my dream','一、二，我在夢裡',1],
+[207.7,'It\'s too beautiful, beautiful day','It\'s too beautiful, beautiful day','這是太美麗、美麗的一天'],
+[211.7,'Make it a good day, just don\'t make me cry','Make it a good day, just don\'t make me cry','讓它成為好日子，別讓我哭'],
+[221,'이렇게 좋은 날!','以勒給 揪恩 拿兒!','這樣的好日子!',1]]},
+{id:'blueming',title:'Blueming',vid:'D1PvIWdJ8xo',bpm:106,src:'影片：官方 MV（이지금 [IU Official]）；應援段落參考官方 Fanchants Guide。',lines:[
+[5,'지은이! 아이유의 블루밍!','知恩尼! 阿以由欸 不兒魯明!','知恩啊! IU 的 Blueming!',1],
+[8.7,'\'뭐해?\'라는 두 글자에','\'摸海?\'拉嫩 讀 可兒恰欸','「在幹嘛?」這兩個字'],
+[11.3,'\'네가 보고 싶어\' 나의 속마음을 담아','\'內嘎 波摳 系波\' 那欸 搜克媽額母額兒 搭媽','裝著「我想你」的我的真心'],
+[18.1,'이모티콘 하나하나 속에 달라지는 내 미묘한 심리를 알까','以摸提摳恩 哈那哈那 搜給 搭兒拉知嫩 內 米謬韓 信米勒 阿兒嘎','你知道每個表情符號裡我微妙的心情嗎'],
+[26.7,'\'아니, 바쁘지 않아\' nothing, no, no','\'阿尼，吧不知 阿那\' nothing, no, no','「不，不忙」沒什麼，真的'],
+[31.2,'\'잠들어 있지 않아\' insomnia-nia-nia','\'恰母得廖 以知 阿那\' insomnia-nia-nia','「還沒睡」失眠、失眠',1],
+[36.4,'\'지금 다른 사람과 함께이지 않아\'','\'知根 搭訥 撒拉母瓜 含給以知 阿那\'','「現在沒和別人在一起」'],
+[40.6,'\'응, 나도 너를 생각 중\' (응, 아이유를 생각 중!)','\'嗯，那都 訥勒 僧嘎克 啾恩\' (嗯，阿以由勒 僧嘎克 啾恩!)','「嗯，我也在想你」(嗯，正在想 IU!)',1],
+[45,'우리의 네모 칸은 bloom','屋里欸 內摸 堪恩 bloom','我們的方框綻放'],
+[49.3,'엄지손가락으로 장미꽃을 피워','喔母知搜恩嘎拉根額羅 將米夠額兒 皮喔','用大拇指讓玫瑰綻放',1],
+[54.2,'향기에 취할 것 같아','香起欸 取哈兒 夠 嘎搭','彷彿要醉在香氣裡'],
+[58.5,'오직 둘만의 비밀의 정원','喔知克 讀兒慢欸 秘米欸 啾恩喔恩','只屬於兩人的秘密花園'],
+[62.9,'I feel bloom','I feel bloom','我感到綻放',1],
+[67.8,'I feel bloom','I feel bloom','我感到綻放',1],
+[72.1,'I feel bloom','I feel bloom','我感到綻放',1],
+[76.7,'너에게 한 송이를 더 보내','訥欸給 韓 搜額以勒 都 波內','再送一朵給你'],
+[85.8,'밤샘 작업으로 업데이트, 흥미로운 이 작품의 지은이 that\'s me','吧母塞母 恰夠額羅 喔不爹以特，興米羅溫 以 恰克噴欸 知恩尼 that\'s me','熬夜更新，這部有趣作品的知恩就是我'],
+[94.9,'어쩜 이 관계의 클라이맥스, 2막으로 넘어가기엔 지금이 good timing','喔啾母 以 關給欸 可兒拉以賣克速，讀媽根額羅 訥摸嘎起欸 知根以 good timing','這段關係的高潮，進入第二幕現在正是好時機'],
+[103.6,'\'같은 맘인 걸 알아\' realize-la-lize','\'嘎特恩 媽米恩 夠兒 阿拉\' realize','「我知道心意相同」察覺'],
+[108.3,'\'말을 고르지 말아\' just reply-la-la-ly','\'媽勒 摳勒知 媽拉\' just reply','「別斟酌用詞」直接回覆吧'],
+[113.6,'조금 장난스러운 나의 은유에 네 해석이 궁금해','啾根 將難速勒溫 那欸 額紐欸 內 海搜給 句恩根海','好奇你對我有點調皮的隱喻的解讀'],
+[122.2,'우리의 색은 gray and blue','屋里欸 塞根 gray and blue','我們的顏色是灰與藍'],
+[126.4,'엄지손가락으로 말풍선을 띄워','喔母知搜恩嘎拉根額羅 媽兒噴搜恩額兒 對喔','用大拇指讓對話框浮起',1],
+[131,'금세 터질 것 같아, 호흡이 가빠져 어지러워','根塞 抽知兒 夠 嘎搭，呼黑比 嘎怕啾 喔知廖喔','彷彿馬上要爆開，呼吸急促、頭暈'],
+[140.1,'I feel blue','I feel blue','我感到憂鬱',1],
+[144.7,'I feel blue','I feel blue','我感到憂鬱',1],
+[149.1,'I feel blue','I feel blue','我感到憂鬱',1],
+[153.8,'너에게 가득히 채워','訥欸給 嘎得黑 彩喔','滿滿地填給你'],
+[158.5,'띄어쓰기 없이 보낼게, 사랑인 것 같애','對喔速起 喔系 波內兒給，撒浪引 夠 嘎太','不加空格傳給你，好像是愛情'],
+[162.7,'백만 송이 장미꽃을 나랑 피워볼래?','唄克慢 搜額以 將米夠額兒 那浪 皮喔波兒來?','要和我一起讓百萬朵玫瑰綻放嗎?'],
+[167.2,'꽃잎의 색은 우리 마음 가는 대로 칠해','夠替欸 塞根 屋里 媽額母 嘎嫩 爹羅 七海','花瓣的顏色隨我們的心塗上'],
+[172,'시들 때도 예쁘게 (예쁘다!)','系得兒 爹都 欸不給 (欸不搭!)','凋謝時也美麗 (好美!)',1],
+[176.2,'우리의 네모 칸은 bloom','屋里欸 內摸 堪恩 bloom','我們的方框綻放'],
+[180.6,'엄지손가락으로 장미꽃을 피워','喔母知搜恩嘎拉根額羅 將米夠額兒 皮喔','用大拇指讓玫瑰綻放',1],
+[185.4,'향기에 취할 것 같아','香起欸 取哈兒 夠 嘎搭','彷彿要醉在香氣裡'],
+[189.7,'오직 둘만의 비밀의 정원','喔知克 讀兒慢欸 秘米欸 啾恩喔恩','只屬於兩人的秘密花園'],
+[194.4,'I feel bloom','I feel bloom','我感到綻放',1],
+[199.2,'I feel bloom','I feel bloom','我感到綻放',1],
+[203.6,'I feel bloom','I feel bloom','我感到綻放',1],
+[208.2,'너에게 한 송이를 더 보내','訥欸給 韓 搜額以勒 都 波內','再送一朵給你']]},
+{id:'lilac',title:'LILAC',vid:'v7bnOxV4jAc',bpm:112,src:'影片：官方 MV（이지금 [IU Official]）；應援段落參考官方 Fanchants Guide。',lines:[
+[7,'안녕 라일락, 우리의 라일락!','安寧 拉以兒拉克，屋里欸 拉以兒拉克!','再見了紫丁香，我們的紫丁香!',1],
+[7.6,'나리는 꽃가루에 눈이 따끔해 (아야!)','那里嫩 夠嘎勒欸 嫩以 搭根海 (阿啞!)','飄落的花粉讓眼睛刺痛 (哎呀!)',1],
+[12.4,'눈물이 고여도 꾹 참을래 (아! 이! 유!)','嫩母里 摳約都 句克 參額兒來 (阿! 以! 由!)','眼淚積著也要忍住 (IU!)',1],
+[16,'내 마음 한켠 비밀스런 오르골에 넣어두고서','內 媽額母 韓皮喔恩 秘米兒速論 喔勒夠來 訥喔讀摳所','放進我心一角秘密的音樂盒'],
+[21.4,'영원히 되감을 순간이니까 (소중해!)','永喔尼 對嘎根 速干以尼嘎 (所啾恩海!)','因為是會永遠倒帶的瞬間 (珍貴!)',1],
+[25.6,'우리 둘의 마지막 페이지를 잘 부탁해','屋里 讀欸 媽知媽克 陪以知勒 恰兒 不搭給','請好好珍藏我們最後一頁'],
+[33.8,'어느 작별이 이보다 완벽할까 (라일락!)','喔訥 恰克別里 以波搭 完別卡兒嘎 (拉以兒拉克!)','哪種告別比這更完美 (紫丁香!)',1],
+[39.6,'Love me only \'till this spring','Love me only \'till this spring','只愛我到這個春天'],
+[41.6,'오, 라일락 꽃이 지는 날 good bye','喔，拉以兒拉克 夠七 知嫩 拿兒 good bye','喔，紫丁香花落之日，再見'],
+[45.8,'이런 결말이 어울려, 안녕 꽃잎 같은 안녕','以論 夠兒媽里 喔屋兒廖，安寧 夠替 嘎特恩 安寧','這樣的結局很相配，再見如花瓣般的再見'],
+[50.1,'하이얀 우리 봄날의 climax','哈以顏 屋里 波母拿欸 climax','潔白的我們春日的高潮'],
+[54.1,'아, 얼마나 기쁜 일이야','阿，喔兒媽那 起噴 以里啞','啊，多麼令人高興的事'],
+[59.3,'우우우우, 우우우우','屋屋屋屋，屋屋屋屋','嗚嗚嗚嗚'],
+[62.6,'Love me only \'till this spring, 봄바람처럼','Love me only \'till this spring, 波母吧拉母抽隆','只愛我到這個春天，像春風一樣'],
+[70.8,'Love me only \'till this spring, 봄바람처럼','Love me only \'till this spring, 波母吧拉母抽隆','只愛我到這個春天，像春風一樣'],
+[76.8,'기분이 달아 콧노래 부르네 (랄라!)','起不尼 搭拉 摳諾來 不勒內 (拉兒拉!)','心情甜甜的哼著歌 (啦啦!)',1],
+[81,'입꼬리는 살짝 올린 채','以夠里嫩 撒兒恰克 喔兒里恩 彩','嘴角輕輕上揚'],
+[85,'어쩜 이렇게 하늘은 완벽한 건지','喔啾母 以勒給 哈訥訥 完別韓 供知','天空怎麼如此完美'],
+[89.9,'오늘따라 내 모습 맘에 들어 (오늘따라 아이유 맘에 들어!)','喔訥兒搭拉 內 摸速 媽母欸 得廖 (喔訥兒搭拉 阿以由 媽母欸 得廖!)','今天特別喜歡自己的樣子 (今天特別喜歡 IU!)',1],
+[94.1,'처음 만난 그날처럼 예쁘다고 말해줄래 (말해줄게!)','抽額母 慢難 可拿兒抽隆 欸不搭摳 媽兒海啾兒來 (媽兒海啾兒給!)','能像初次見面那天說我漂亮嗎 (會說的!)',1],
+[102.6,'어느 이별이 이토록 달콤할까 (라일락!)','喔訥 以別里 以投錄 搭兒摳媽兒嘎 (拉以兒拉克!)','哪種離別如此甜蜜 (紫丁香!)',1],
+[108.6,'Love resembles misty dream','Love resembles misty dream','愛像朦朧的夢'],
+[110.5,'오, 라일락 꽃이 지는 날 good bye','喔，拉以兒拉克 夠七 知嫩 拿兒 good bye','喔，紫丁香花落之日，再見'],
+[114.7,'이런 결말이 어울려, 안녕 꽃잎 같은 안녕','以論 夠兒媽里 喔屋兒廖，安寧 夠替 嘎特恩 安寧','這樣的結局很相配，再見如花瓣般的再見'],
+[118.9,'하이얀 우리 봄날의 climax','哈以顏 屋里 波母拿欸 climax','潔白的我們春日的高潮'],
+[122.9,'아, 얼마나 기쁜 일이야','阿，喔兒媽那 起噴 以里啞','啊，多麼令人高興的事'],
+[131.4,'Love resembles misty dream, 뜬구름처럼','Love resembles misty dream, 根句勒母抽隆','愛像朦朧的夢，像浮雲一樣'],
+[139.7,'Love resembles misty dream, 뜬구름처럼','Love resembles misty dream, 根句勒母抽隆','愛像朦朧的夢，像浮雲一樣'],
+[145.4,'너도 언젠가 날 잊게 될까','訥都 喔恩接恩嘎 拿兒 以給 對兒嘎','你有一天也會忘記我嗎'],
+[150,'지금 표정과 오늘의 향기도','知根 皮喔啾恩瓜 喔訥欸 香起都','現在的表情和今天的香氣'],
+[153.7,'단잠 사이에 스쳐간 꿈처럼','搭恩恰母 撒以欸 速抽干 句母抽隆','像淺眠間掠過的夢'],
+[158,'내 청춘은 아이유!','內 抽恩抽恩 阿以由!','我的青春是 IU!',1],
+[160.5,'오, 라일락 꽃이 지는 날 good bye','喔，拉以兒拉克 夠七 知嫩 拿兒 good bye','喔，紫丁香花落之日，再見'],
+[164.7,'너의 대답이 날 울려','訥欸 爹搭比 拿兒 屋兒廖','你的回答讓我落淚'],
+[168.8,'하이얀 우리 봄날의 climax','哈以顏 屋里 波母拿欸 climax','潔白的我們春日的高潮'],
+[172.7,'아, 얼마나 기쁜 일이야','阿，喔兒媽那 起噴 以里啞','啊，多麼令人高興的事'],
+[181.4,'Love me only \'till this spring, 봄바람처럼','Love me only \'till this spring, 波母吧拉母抽隆','只愛我到這個春天，像春風一樣'],
+[189.7,'Love me only \'till this spring, 봄바람처럼','Love me only \'till this spring, 波母吧拉母抽隆','只愛我到這個春天，像春風一樣'],
+[198,'Love resembles misty dream, 뜬구름처럼','Love resembles misty dream, 根句勒母抽隆','愛像朦朧的夢，像浮雲一樣'],
+[206.5,'Love resembles misty dream, 뜬구름처럼','Love resembles misty dream, 根句勒母抽隆','愛像朦朧的夢，像浮雲一樣']]},
+{id:'lovepoem',title:'Love Poem',vid:'OcVmaIlHZ1o',bpm:72,src:'影片：官方 Live Clip（이지금 [IU Official]）；慢歌應援輕聲、準時。',lines:[
+[5,'지은이! 아이유의 러브포엠!','知恩尼! 阿以由欸 勒不波欸母!','知恩啊! IU 的 Love Poem!',1],
+[16.4,'누구를 위해 누군가 기도하고 있나 봐','訥句勒 屋以海 訥根嘎 起都哈摳 以那 吧','好像有人在為某人祈禱'],
+[32.1,'숨죽여 쓴 사랑시가 낮게 들리는 듯해','速母啾約 速恩 撒浪系嘎 那給 得兒里嫩 得太','屏息寫下的情詩，低低地傳來'],
+[45.7,'너에게로 선명히 날아가','訥欸給羅 搜恩明黑 拿拉嘎','清晰地飛向你'],
+[53.6,'늦지 않게 자리에 닿기를','訥知 安給 恰里欸 搭起勒','願它及時抵達'],
+[63.7,'I\'ll be there, 홀로 걷는 너의 뒤에','I\'ll be there, 火兒羅 夠嫩 訥欸 對欸','我會在那裡，在獨自走著的你身後'],
+[71.1,'Singing \'till the end, 그치지 않을 이 노래','Singing \'till the end, 可七知 阿訥 以 諾來','唱到最後，這首不會停的歌'],
+[78.5,'아주 잠시만 귀 기울여봐','阿啾 恰母系慢 句以 起屋兒廖吧','就側耳聽一小會兒吧'],
+[86.5,'유난히 긴 밤을 걷는 널 위해 부를게 (예쁘다)','紐難黑 給恩 吧母額兒 夠嫩 訥兒 屋以海 不訥兒給 (欸不搭)','為走過漫長夜晚的你而唱 (好美)',1],
+[111.4,'또 한 번 너의 세상에 별이 지고 있나 봐','都 韓 波恩 訥欸 塞桑欸 別里 知摳 以那 吧','你的世界好像又有星星墜落'],
+[126.9,'숨죽여 삼킨 눈물이 여기 흐르는 듯해','速母啾約 撒母給恩 嫩母里 約起 黑勒嫩 得太','屏息吞下的眼淚，好像在此流淌'],
+[140.5,'할 말을 잃어 고요한 마음에 기억처럼 들려오는 목소리','哈兒 媽勒 以廖 摳唷韓 媽額母欸 起喔克抽隆 得兒廖喔嫩 摸搜里','在無言寂靜的心中，如記憶般傳來的聲音'],
+[157.2,'I\'ll be there, 홀로 걷는 너의 뒤에','I\'ll be there, 火兒羅 夠嫩 訥欸 對欸','我會在那裡，在獨自走著的你身後'],
+[164.1,'Singing \'till the end, 그치지 않을 이 노래','Singing \'till the end, 可七知 阿訥 以 諾來','唱到最後，這首不會停的歌'],
+[171.6,'아주 커다란 숨을 쉬어봐','阿啾 抽搭蘭 速母額兒 水喔吧','深深吸一口氣吧'],
+[179.2,'소리 내 우는 법을 잊은 널 위해 부를게','所里 內 屋嫩 波噴 恰根 訥兒 屋以海 不訥兒給','為忘記如何哭出聲的你而唱'],
+[189.1,'다시 걸어갈 수 있도록, 부를게','搭系 夠廖嘎兒 速 以都錄，不訥兒給','為了能再次走下去，我會唱'],
+[197,'다시 사랑할 수 있도록','搭系 撒浪哈兒 速 以都錄','為了能再次去愛'],
+[203.9,'Here I am, 지켜봐 나를','Here I am, 知句喔吧 那勒','我在這裡，看著我'],
+[210.2,'Singing \'till the end, 그치지 않을 이 노래','Singing \'till the end, 可七知 阿訥 以 諾來','唱到最後，這首不會停的歌'],
+[217.8,'너의 긴 밤이 끝나는 그날까지','訥欸 給恩 吧米 根那嫩 可拿兒嘎知','直到你漫長的夜結束那天'],
+[226.1,'고개를 들어 바라본 그곳에 있을게','摳給勒 得廖 吧拉波恩 可摳塞 以速兒給','我會在你抬頭望見的地方']]}
+];
+var songsEl=document.getElementById('syncsongs'),videoEl=document.getElementById('syncvideo'),
+lyricsEl=document.getElementById('synclyrics'),nextEl=document.getElementById('syncnext'),
+playBtn=document.getElementById('syncplay'),srcEl=document.getElementById('syncsrc'),
+offsetEl=document.getElementById('syncoffset'),dots=document.querySelectorAll('#beatdots i');
+if(!songsEl||!videoEl||!lyricsEl)return;
+var cur=SYNC[0],rate=1,offset=0,playing=false,lineEls=[],curIdx=-1;
+var baseTime=0,baseStamp=0,ytTime=-1,ytStamp=0,iframe=null,rafId=0,lastBeat=-1;
+function fmt(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function cmd(func,args){
+  if(iframe&&iframe.contentWindow){
+    try{iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:args||[],id:'syncplayer',channel:'widget'}),'*');}catch(e){}
+  }
+}
+function handshake(){
+  if(!iframe||!iframe.contentWindow)return;
+  try{
+    iframe.contentWindow.postMessage(JSON.stringify({event:'listening',id:'syncplayer',channel:'widget'}),'*');
+    iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onStateChange'],id:'syncplayer',channel:'widget'}),'*');
+    iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:'addEventListener',args:['onPlaybackRateChange'],id:'syncplayer',channel:'widget'}),'*');
+  }catch(e){}
+}
+function nowSec(){
+  var now=performance.now();
+  if(ytTime>=0&&now-ytStamp<1800){
+    return ytTime+(playing?(now-ytStamp)/1000*rate:0);
+  }
+  return baseTime+(playing?(now-baseStamp)/1000*rate:0);
+}
+function setLocal(t){baseTime=t;baseStamp=performance.now();}
+function loadSong(song,autoplay){
+  cur=song;curIdx=-1;lastBeat=-1;ytTime=-1;setLocal(0);playing=false;
+  playBtn.textContent='▶ 播放';
+  songsEl.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-id')===song.id);});
+  videoEl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+song.vid+'?rel=0&playsinline=1&enablejsapi=1'+(autoplay?'&autoplay=1':'')+'" title="IU '+esc(song.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  iframe=videoEl.querySelector('iframe');
+  iframe.addEventListener('load',function(){handshake();setTimeout(handshake,700);setTimeout(function(){cmd('setPlaybackRate',[rate]);},900);});
+  srcEl.innerHTML=esc(song.src)+' 歌詞版權歸原作者與權利人，本站非官方、非營利，僅供粉絲練習；完整歌詞請以官方影片字幕為準。 <a href="https://www.youtube.com/watch?v='+song.vid+'" target="_blank" rel="noopener">在 YouTube 開啟原始影片 ↗</a>';
+  lyricsEl.innerHTML='';
+  lineEls=song.lines.map(function(L,i){
+    var d=document.createElement('div');
+    d.className='syncline'+(L[4]===1?' chant':(L[4]===2?' sec':''));
+    d.setAttribute('role','button');d.setAttribute('tabindex','0');
+    d.setAttribute('aria-label','跳到 '+fmt(L[0])+' '+L[1]);
+    d.innerHTML='<span class="t">'+fmt(L[0])+'</span><div class="ko">'+(L[4]===1?'<span class="chantbadge">喊</span>':'')+esc(L[1])+'</div><div class="ear">'+esc(L[2])+'</div><div class="zh">'+esc(L[3])+'</div>';
+    function seek(){seekTo(L[0]);}
+    d.addEventListener('click',seek);
+    d.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();seek();}});
+    lyricsEl.appendChild(d);
+    return d;
+  });
+  lyricsEl.scrollTop=0;
+  nextEl.innerHTML='已選 <b>'+esc(song.title)+'</b>，點影片或按播放開始';
+  update(0,true);
+}
+function seekTo(t){
+  setLocal(t);ytTime=t;ytStamp=performance.now();
+  cmd('seekTo',[t,true]);cmd('playVideo');cmd('setPlaybackRate',[rate]);
+  playing=true;playBtn.textContent='⏸ 暫停';
+  update(t,true);
+}
+function setPlaying(on){
+  if(on===playing&&on)return;
+  setLocal(nowSec());
+  playing=on;
+  cmd(on?'playVideo':'pauseVideo');
+  if(on)cmd('setPlaybackRate',[rate]);
+  playBtn.textContent=on?'⏸ 暫停':'▶ 播放';
+}
+playBtn.addEventListener('click',function(){setPlaying(!playing);});
+document.getElementById('syncrestart').addEventListener('click',function(){seekTo(0);});
+document.querySelectorAll('#syncspeed button').forEach(function(b){
+  b.addEventListener('click',function(){
+    setLocal(nowSec());
+    rate=parseFloat(b.getAttribute('data-rate'));
+    document.querySelectorAll('#syncspeed button').forEach(function(x){x.classList.toggle('on',x===b);});
+    cmd('setPlaybackRate',[rate]);
+  });
+});
+document.querySelectorAll('.synctoggle[data-show]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on?'true':'false');
+    lyricsEl.classList.toggle('hide-'+b.getAttribute('data-show'),!on);
+  });
+});
+function setOffset(d){
+  offset=Math.round((offset+d)*10)/10;
+  offsetEl.textContent=(offset>0?'+':'')+offset.toFixed(1)+' 秒';
+  update(nowSec(),true);
+}
+document.getElementById('syncoffminus').addEventListener('click',function(){setOffset(-0.5);});
+document.getElementById('syncoffplus').addEventListener('click',function(){setOffset(0.5);});
+SYNC.forEach(function(song){
+  var b=document.createElement('button');
+  b.type='button';b.textContent=song.title;b.setAttribute('data-id',song.id);
+  b.setAttribute('aria-label','同步練習 '+song.title);
+  b.addEventListener('click',function(){loadSong(song,false);});
+  songsEl.appendChild(b);
+});
+/* 接收 YouTube 播放器時間／狀態：倍速改變時同步跟著走 */
+window.addEventListener('message',function(e){
+  var host='';
+  try{host=new URL(e.origin).hostname;}catch(err){return;}
+  if(!/(^|\.)youtube(-nocookie)?\.com$/.test(host))return;
+  if(!iframe||e.source!==iframe.contentWindow)return;
+  var data=e.data;
+  if(typeof data==='string'){try{data=JSON.parse(data);}catch(err){return;}}
+  if(!data||!data.info)return;
+  var vd=data.info.videoData;
+  if(vd&&vd.video_id&&vd.video_id!==cur.vid)return;
+  if(typeof data.info.currentTime==='number'){
+    ytTime=data.info.currentTime;ytStamp=performance.now();
+    if(!playing)setLocal(ytTime);
+  }
+  if(typeof data.info.playbackRate==='number'&&data.info.playbackRate>0){
+    rate=data.info.playbackRate;
+    document.querySelectorAll('#syncspeed button').forEach(function(x){
+      x.classList.toggle('on',Math.abs(parseFloat(x.getAttribute('data-rate'))-rate)<0.01);
+    });
+  }
+  if(typeof data.info.playerState==='number'){
+    if(data.info.playerState===1&&!playing){setLocal(nowSec());playing=true;playBtn.textContent='⏸ 暫停';}
+    if((data.info.playerState===2||data.info.playerState===0)&&playing){
+      setLocal(nowSec());playing=false;playBtn.textContent='▶ 播放';
+    }
+  }
+});
+function update(t,force){
+  var lt=t+offset,idx=-1,i;
+  for(i=0;i<cur.lines.length;i++){if(lt>=cur.lines[i][0])idx=i;else break;}
+  if(idx!==curIdx||force){
+    curIdx=idx;
+    lineEls.forEach(function(el,j){el.classList.toggle('now',j===idx);});
+    if(idx>=0&&lineEls[idx]){
+      var el=lineEls[idx];
+      lyricsEl.scrollTo({top:Math.max(0,el.offsetTop-lyricsEl.clientHeight/2+el.clientHeight/2),behavior:'smooth'});
+    }
+  }
+  /* 拍點閃爍：以 BPM 推算四拍循環，第一拍粉色重拍 */
+  var beatFloat=lt*cur.bpm/60,beat=Math.floor(beatFloat);
+  if(beat!==lastBeat){
+    lastBeat=beat;
+    var pos=((beat%4)+4)%4;
+    dots.forEach(function(d,j){d.classList.toggle('on',playing&&j===pos);});
+  }
+  /* 下一句應援倒數 */
+  var nextChant=null;
+  for(i=Math.max(0,idx);i<cur.lines.length;i++){
+    if(cur.lines[i][4]===1&&cur.lines[i][0]>lt+0.05){nextChant=cur.lines[i];break;}
+  }
+  if(idx>=0&&cur.lines[idx]&&cur.lines[idx][4]===1&&lt<cur.lines[idx][0]+3){
+    nextEl.innerHTML='現在喊：<b>'+esc(cur.lines[idx][1])+'</b>';
+  }else if(nextChant){
+    var remain=(nextChant[0]-lt)/rate;
+    if(remain<=3.2&&playing){
+      nextEl.innerHTML='應援倒數 <span class="countnum">'+Math.max(1,Math.ceil(remain))+'</span> 準備喊 <b>'+esc(nextChant[1])+'</b>';
+    }else{
+      nextEl.innerHTML='下一句應援 '+fmt(nextChant[0])+'：<b>'+esc(nextChant[1])+'</b>（還有 '+Math.ceil(remain)+' 秒）';
+    }
+  }else if(playing){
+    nextEl.innerHTML='跟著唱，拍點在左邊閃爍';
+  }
+}
+function loop(){
+  if(playing)update(nowSec(),false);
+  rafId=requestAnimationFrame(loop);
+}
+loadSong(SYNC[0],false);
+loop();
 })();
 </script>
 </body>
