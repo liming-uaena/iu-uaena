@@ -1438,6 +1438,52 @@ h2{font-size:22px}
 .srcmore{background:rgba(36,26,48,.65);color:var(--dim);border:1px solid var(--border);border-radius:999px;padding:7px 16px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:38px;transition:border-color .15s,color .15s}
 .srcmore:hover{color:var(--text);border-color:var(--accent)}
 .disclaimer .srclist[hidden]{display:none}
+
+/* ===== 圖卡牆改橫滑列＋演員時間軸交錯（2026-12-20）：不再多排併排鋪滿 ===== */
+.railwrap{position:relative}
+.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.salechips,.grid{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:6px;padding:14px 6px 18px;scrollbar-width:thin;scrollbar-color:rgba(242,200,121,.55) transparent;-webkit-overflow-scrolling:touch}
+.cards:not(.actor-tl)::-webkit-scrollbar,.albums::-webkit-scrollbar,.stats::-webkit-scrollbar,.count::-webkit-scrollbar,.citygroups::-webkit-scrollbar,.lessons::-webkit-scrollbar,.salechips::-webkit-scrollbar,.grid::-webkit-scrollbar{height:8px}
+.cards:not(.actor-tl)::-webkit-scrollbar-thumb,.albums::-webkit-scrollbar-thumb,.stats::-webkit-scrollbar-thumb,.count::-webkit-scrollbar-thumb,.citygroups::-webkit-scrollbar-thumb,.lessons::-webkit-scrollbar-thumb,.salechips::-webkit-scrollbar-thumb,.grid::-webkit-scrollbar-thumb{background:rgba(242,200,121,.55);border-radius:999px}
+.cards:not(.actor-tl)::-webkit-scrollbar-track,.albums::-webkit-scrollbar-track,.stats::-webkit-scrollbar-track,.count::-webkit-scrollbar-track,.citygroups::-webkit-scrollbar-track,.lessons::-webkit-scrollbar-track,.salechips::-webkit-scrollbar-track,.grid::-webkit-scrollbar-track{background:rgba(255,255,255,.06);border-radius:999px}
+.cards:not(.actor-tl)>.card{flex:0 0 min(340px,82vw);scroll-snap-align:start}
+.albums>.album{flex:0 0 min(272px,70vw);scroll-snap-align:start}
+.albums.studio>.album{flex-basis:min(308px,76vw)}
+.stats>.stat{flex:0 0 min(262px,74vw);scroll-snap-align:start}
+.count>.stat{flex:0 0 min(368px,86vw);scroll-snap-align:start}
+.citygroups>.citygroup{flex:0 0 min(300px,80vw);scroll-snap-align:start}
+.lessons{align-items:flex-start}
+.lessons>.lesson{flex:0 0 min(430px,88vw);scroll-snap-align:start}
+.salechips>.salechip{flex:0 0 min(384px,86vw);scroll-snap-align:start}
+.grid>.vcard{flex:0 0 min(430px,86vw);scroll-snap-align:start}
+.cards:not(.actor-tl):focus-visible,.albums:focus-visible,.stats:focus-visible,.count:focus-visible,.citygroups:focus-visible,.lessons:focus-visible,.salechips:focus-visible,.grid:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:16px}
+.railbtn{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(56,42,74,.94);border:1px solid rgba(242,200,121,.55);color:var(--glow);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s ease,background .2s ease}
+.railbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.railbtn.prev{left:-8px}
+.railbtn.next{right:-8px}
+.railbtn:hover{background:rgba(74,56,98,.97)}
+.railbtn[disabled]{opacity:0!important;pointer-events:none!important}
+@media(hover:hover){.railwrap:hover .railbtn,.railwrap:focus-within .railbtn{opacity:1;pointer-events:auto}}
+@media(hover:none){.railbtn{display:none}}
+/* 演員李知恩：左右交錯時間軸，不再 3x3 圖卡牆 */
+.cards.actor-tl{display:flex;flex-direction:column;gap:26px;position:relative;padding:12px 0 8px}
+.cards.actor-tl::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(242,200,121,.55) 7%,rgba(242,200,121,.55) 93%,transparent)}
+.cards.actor-tl>.card{position:relative;width:calc(50% - 40px);padding:18px 22px}
+.cards.actor-tl>.card:nth-child(odd){align-self:flex-start;text-align:right}
+.cards.actor-tl>.card:nth-child(even){align-self:flex-end}
+.cards.actor-tl>.card::after{content:"";position:absolute;top:24px;width:13px;height:13px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 4px rgba(242,200,121,.22),0 0 14px rgba(242,200,121,.6)}
+.cards.actor-tl>.card:nth-child(odd)::after{right:-47px}
+.cards.actor-tl>.card:nth-child(even)::after{left:-47px}
+.cards.actor-tl>.card:last-child{border-color:rgba(242,200,121,.85);box-shadow:0 0 24px rgba(242,200,121,.28)}
+.cards.actor-tl>.card:last-child b{color:var(--glow)}
+@media(max-width:760px){
+.cards.actor-tl{gap:18px}
+.cards.actor-tl::before{left:9px}
+.cards.actor-tl>.card{width:auto;margin-left:34px;padding:16px 18px}
+.cards.actor-tl>.card:nth-child(odd){align-self:stretch;text-align:left}
+.cards.actor-tl>.card:nth-child(even){align-self:stretch}
+.cards.actor-tl>.card:nth-child(odd)::after,.cards.actor-tl>.card:nth-child(even)::after{left:-32px;right:auto}
+}
+@media(prefers-reduced-motion:reduce){.railbtn{transition:none}}
 </style>
 </head>
 <body>
@@ -1858,7 +1904,7 @@ h2{font-size:22px}
 <h2>更多知恩：演員、創作與 Uaena</h2>
 <p class="sub">除了歌手身分，她還是演員、詞曲作者，和 Uaena 最親近的朋友。</p>
 <h3 class="cheersub">演員李知恩</h3>
-<div class="cards">
+<div class="cards actor-tl" aria-label="演員李知恩作品時間軸，2011 到 2026">
 <div class="card"><b>《Dream High》（2011）</b><p>首度演出電視劇，飾演金必淑，演員之路的起點。</p></div>
 <div class="card"><b>《最佳李順心》（2013）</b><p>首度主演，收視峰值 30.8%，國民度再上一層。</p></div>
 <div class="card"><b>《製作人》（2015）</b><p>飾演大明星 Cindy，和舞台上的自己形成有趣對照。</p></div>
@@ -5877,6 +5923,42 @@ loop();
 </script>
 <script>
 (function(){var b=document.getElementById('srcmore'),l=document.getElementById('srclist');if(!b||!l)return;b.addEventListener('click',function(){var open=l.hidden;l.hidden=!open;b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'收合':'查看更多…';});})();
+</script>
+<script>
+(function(){
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var sel='.cards:not(.actor-tl),.albums,.stats,.count,.citygroups,.lessons,.salechips,.grid';
+document.querySelectorAll(sel).forEach(function(rail){
+  if(!rail.parentNode||rail.closest('.railwrap'))return;
+  var wrap=document.createElement('div');wrap.className='railwrap';
+  rail.parentNode.insertBefore(wrap,rail);wrap.appendChild(rail);
+  if(!rail.hasAttribute('tabindex'))rail.setAttribute('tabindex','0');
+  if(!rail.hasAttribute('aria-label'))rail.setAttribute('aria-label','卡片列，可左右滑動');
+  function btn(dir,label,path){
+    var b=document.createElement('button');b.type='button';
+    b.className='railbtn '+(dir<0?'prev':'next');b.setAttribute('aria-label',label);
+    b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+    b.addEventListener('click',function(){
+      var max=rail.scrollWidth-rail.clientWidth;
+      var target=rail.scrollLeft+dir*Math.max(300,rail.clientWidth*0.8);
+      if(dir>0&&rail.scrollLeft>=max-4)target=0;
+      if(dir<0&&rail.scrollLeft<=4)target=max;
+      rail.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:reduce?'auto':'smooth'});
+    });
+    wrap.appendChild(b);return b;
+  }
+  var prev=btn(-1,'上一組卡片','M14.5 5.5 8 12l6.5 6.5');
+  var next=btn(1,'下一組卡片','M9.5 5.5 16 12l-6.5 6.5');
+  function sync(){
+    var max=rail.scrollWidth-rail.clientWidth;
+    prev.disabled=max<=4||rail.scrollLeft<=4;
+    next.disabled=max<=4||rail.scrollLeft>=max-4;
+  }
+  rail.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('resize',sync);
+  sync();setTimeout(sync,600);
+});
+})();
 </script>
 </body>
 </html>
