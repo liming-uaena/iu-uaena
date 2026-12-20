@@ -1700,6 +1700,184 @@ h2{font-size:22px}
 .cards.actor-tl>.card:nth-child(even){align-self:stretch}
 .cards.actor-tl>.card:nth-child(odd)::after,.cards.actor-tl>.card:nth-child(even)::after{left:-32px;right:auto}
 }
+/* ===== 全螢幕：只有兩個區塊整塊進全螢幕 =====
+   「應援歌清單＋同步應援練習器」與「點歌來聽」：標題＋清單＋舞台＋播放列一起滿版，
+   不是只有影片。原生 Fullscreen API，iPhone Safari 等不支援元素全螢幕時用偽全螢幕備援。 */
+.fshead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fshead h2,.fshead .cheersub{min-width:0}
+#cheerfsblock .fshead{margin-top:38px}
+.fshead .cheersub{margin:0}
+.fsbtn{flex:none;display:inline-flex;align-items:center;gap:7px;background:rgba(56,42,74,.92);border:1px solid rgba(242,200,121,.55);color:var(--glow);font:inherit;font-size:13.5px;font-weight:800;border-radius:999px;padding:9px 16px;min-height:42px;cursor:pointer;white-space:nowrap}
+.fsbtn:hover{border-color:var(--glow);color:#ffe9b8;background:rgba(122,58,138,.55)}
+.fsbtn:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.fsbtn[aria-pressed="true"]{background:linear-gradient(135deg,#f6d47c,#e9b84f 55%,#c9932b);color:#2a1c00;border-color:transparent}
+@media(max-width:640px){#cheerfsblock .fshead{margin-top:30px}.fsbtn{padding:8px 13px;font-size:12.5px;min-height:40px}}
+html.fs-lock{overflow:hidden}
+.fsblock.fs-fallback{position:fixed;inset:0;z-index:200;height:100dvh}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback){width:100%;height:100%;margin:0;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,rgba(139,107,184,.5),transparent 55%),radial-gradient(100% 80% at 0% 100%,rgba(242,200,121,.16),transparent 50%),#1d1429;color:var(--text);padding:14px 18px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .fshead{margin:0 0 10px;flex:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .fshead h2{font-size:21px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .fshead .cheersub{font-size:20px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback)>.sub{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-bar,:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-bar{position:relative;bottom:auto;flex:none}
+/* 點歌：選歌清單／舞台＋底部播放列填滿 */
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-app{flex:1;min-height:0;align-items:stretch;align-content:stretch;grid-template-rows:minmax(0,1fr) auto}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-picker{height:auto;align-self:stretch;min-height:0}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-side,:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-main{max-height:none;height:100%;min-height:0}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-tracklist{max-height:none;min-height:0}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage{height:auto;align-self:stretch;min-height:0;overflow:hidden;align-content:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:10px 18px;padding:14px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .songback{grid-column:1;grid-row:1;justify-self:start}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .player{grid-column:1;grid-row:2;aspect-ratio:16/9;width:100%}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .synclyrics.songlyrics{grid-column:1;grid-row:3;height:auto;align-self:stretch;min-height:0;padding-bottom:42dvh}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage #nowplaying{grid-column:1;grid-row:4;font-size:14px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .songlyricbar{grid-column:1;grid-row:5}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .songcredits{display:none}
+/* 應援：清單／練習舞台＋底部播放列填滿 */
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-app{flex:1;min-height:0;width:100%;margin:0;grid-template-rows:minmax(0,1fr) auto}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-body{height:auto;min-height:0}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-side{max-height:none;min-height:0;position:static}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-list{max-height:none;min-height:0}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stagehead{flex:none;margin-bottom:10px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-mode{flex:none;margin-bottom:10px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-grid{flex:1;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-grid>div:first-child{min-height:0}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncvideo{aspect-ratio:16/9;width:100%}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncbeat{margin-top:10px;min-height:0;padding:10px 14px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synccontrols{margin-top:10px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .srccredit{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synclyrics{height:auto;align-self:stretch;min-height:0;padding-bottom:42dvh}
+/* 全螢幕裡清單／舞台切換照舊，不被上面的 flex 蓋掉 */
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songpicker[hidden],:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage[hidden]{display:none}
+@media(max-width:900px){
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-app[data-view="list"] .chsp-stage{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-app[data-view="stage"] .chsp-side{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-picker{grid-template-rows:auto minmax(0,1fr)}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-side{height:auto}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-goldbadge{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-modenote{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stagehead h4{font-size:22px}
+}
+/* 桌面與手機橫式：左清單／影片、右歌詞，影片與歌詞同高滿版 */
+@media(min-width:900px),(orientation:landscape) and (min-width:640px){
+:is(.fsblock:fullscreen,.fsblock.fs-fallback){padding:16px 20px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-picker{grid-template-columns:272px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-side{height:100%;padding:14px 10px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-sidelabel{display:block}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) #spalbums{display:block;overflow-y:auto;overflow-x:hidden;padding:0 2px 0 0}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-album{flex:none;flex-direction:row;align-items:center;text-align:left;gap:12px;padding:7px 10px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-album img{width:44px;height:44px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-album .sp-aname{font-size:14px;display:block}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-album .sp-ameta{display:block}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-bar{grid-template-columns:minmax(170px,1fr) minmax(260px,1.4fr) auto}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-barcenter{grid-column:auto;order:0}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-bar{grid-template-columns:minmax(170px,1fr) minmax(260px,1.4fr) auto}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-barcenter{grid-column:auto;order:0}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage{grid-template-columns:minmax(0,1.18fr) minmax(300px,.82fr);grid-template-rows:auto minmax(0,1fr) auto auto;padding:18px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .songback{grid-column:1/-1;grid-row:1}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .player{grid-column:1;grid-row:2;height:100%;min-height:0;aspect-ratio:auto}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .synclyrics.songlyrics{grid-column:2;grid-row:2/5;padding-bottom:52dvh}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage #nowplaying{grid-column:1;grid-row:3}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .songlyricbar{grid-column:1;grid-row:4}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-grid{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);grid-template-rows:minmax(0,1fr);gap:16px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-grid>div:first-child{display:flex;flex-direction:column}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncvideo{flex:1;min-height:0;aspect-ratio:auto}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synclyrics{padding-bottom:52dvh}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncline .ko{font-size:19px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncline.now .ko{font-size:22px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncline .ear{font-size:16px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncline .zh{font-size:15px}
+}
+/* 手機橫式高度有限：標題與控制列壓扁，高度全給影片＋歌詞 */
+@media(orientation:landscape) and (max-height:560px){
+:is(.fsblock:fullscreen,.fsblock.fs-fallback){padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .fshead{margin-bottom:6px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .fshead h2,:is(.fsblock:fullscreen,.fsblock.fs-fallback) .fshead .cheersub{font-size:17px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .fsbtn{min-height:36px;padding:6px 13px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-mainhead{padding:12px 16px 10px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-mainhead #search{margin-bottom:8px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-mainhead h3{font-size:24px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-viewmeta{margin-bottom:8px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-bar,:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-bar{padding-top:6px;padding-bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) #shufflestatus{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage{padding:12px;gap:8px 14px;grid-template-rows:auto minmax(0,1fr) auto}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage #nowplaying{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .synclyrics.songlyrics{grid-row:2/4}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .songlyricbar{grid-row:3}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songback{min-height:36px;padding:6px 14px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage{padding:12px 14px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stagehead{margin-bottom:6px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-kind,:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stagemeta,:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-goldbadge{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stagehead h4{font-size:20px;margin:0}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-mode{margin-bottom:6px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-modenote{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncseg button{min-height:36px;padding:6px 14px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncbeat{margin-top:8px;padding:7px 12px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synccontrols{margin-top:8px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synccontrols+.synccontrols{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncbtn{min-height:38px;padding:7px 16px}
+}
+/* 手機直式全螢幕：壓扁標題與控制列，高度全給影片＋歌詞＋播放列 */
+@media(max-width:900px) and (orientation:portrait){
+:is(.fsblock:fullscreen,.fsblock.fs-fallback){padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .fshead{margin-bottom:6px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .fshead h2,:is(.fsblock:fullscreen,.fsblock.fs-fallback) .fshead .cheersub{font-size:17px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .fsbtn{min-height:36px;padding:6px 13px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-bar,:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-bar{padding-top:8px;padding-bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-barleft img,:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-barleft img{width:42px;height:42px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage{padding:12px;gap:8px;grid-template-rows:auto auto minmax(0,1fr) auto}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songback{min-height:36px;padding:6px 14px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage #nowplaying{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .songlyricbar{grid-row:4;gap:6px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) #songoffminus5,:is(.fsblock:fullscreen,.fsblock.fs-fallback) #songoffplus5{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .synctoggle{min-height:36px;padding:6px 11px;font-size:12.5px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage{padding:12px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stagehead{margin-bottom:6px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-kind,:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stagemeta{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stagehead h4{font-size:20px;margin:0}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-mode{margin-bottom:6px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncseg button{min-height:36px;padding:6px 14px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-grid{gap:10px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncbeat{margin-top:8px;padding:7px 12px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncnext{font-size:14px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synccontrols{margin-top:8px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synccontrols+.synccontrols{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncbtn{min-height:38px;padding:7px 16px}
+}
+@media(max-width:900px) and (orientation:portrait){
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-side{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;height:auto}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-side h3{grid-column:1/-1;margin:0;font-size:14px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-navbtn{min-height:46px;padding:6px 8px;gap:8px;font-size:13.5px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-navbtn img{width:32px;height:32px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) #spalbums{grid-column:1/-1;padding:2px 2px 4px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-album{flex-basis:64px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-album img{width:48px;height:48px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-mainhead{padding:12px 14px 10px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-mainhead #search{margin-bottom:8px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-viewkind{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-mainhead h3{font-size:24px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-viewmeta{margin-bottom:8px;font-size:12.5px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-playall{min-height:42px;padding:8px 20px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .sp-mainactions>span{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synccontrols{flex-wrap:nowrap;gap:6px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synccontrols .syncseglabel{display:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncbtn{padding:7px 13px;font-size:13.5px;white-space:nowrap}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncseg button{padding:6px 11px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .beatdots{gap:6px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .beatdots i{width:12px;height:12px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncnext{font-size:13.5px}
+}
+@media(max-width:900px) and (orientation:portrait){
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage{display:flex;flex-direction:column}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .songback{align-self:flex-start;flex:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .player{flex:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .synclyrics.songlyrics{flex:none;min-height:0;height:max(90px,calc(100dvh - 389px - (100vw - 48px)*0.5625));padding-bottom:max(18px,calc(100dvh - 461px - (100vw - 48px)*0.5625))}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .synclyrics{padding-bottom:120px}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .chsp-stage .syncbeat{flex-wrap:nowrap}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .beatdots{flex:none}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .syncnext{min-width:0}
+:is(.fsblock:fullscreen,.fsblock.fs-fallback) .songstage .songlyricbar{flex:none}
+}
 </style>
 </head>
 <body>
@@ -1816,7 +1994,8 @@ h2{font-size:22px}
 <div class="cheerprogress" aria-hidden="true"><i id="cheerprogress"></i></div>
 <button type="button" class="cheerpause" id="cheerpause" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.4" y="5" width="3.9" height="14" rx="1.3"/><rect x="13.7" y="5" width="3.9" height="14" rx="1.3"/></svg>暫停自動翻頁</button>
 </div>
-<h3 class="cheersub" id="sync-trainer">應援歌清單＋同步應援練習器 · 19 首全部同步</h3>
+<div class="fsblock" id="cheerfsblock">
+<div class="fshead"><h3 class="cheersub" id="sync-trainer">應援歌清單＋同步應援練習器 · 19 首全部同步</h3><button type="button" class="fsbtn" data-fs-target="cheerfsblock" aria-pressed="false" aria-label="應援歌清單與同步應援練習器全螢幕"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>全螢幕</span></button></div>
 <p class="sub">點任一首直接播放，點底部歌名進練習舞台（左影片、右同步歌詞，韓文／空耳／中文三行對照）。<b style="color:var(--glow)">金色「喊」</b>到時大聲喊出來，「跟唱」跟著旋律唱。有官方教學的 4 首（Blueming、LILAC、Shopper、I stan U）可切換「MV 模式／應援影片模式」；速度太快就切 0.5／0.75 倍速慢慢練。應援段落依官方 Fanchants Guide 與粉絲咖啡應援法核對，出處標在舞台下方。</p>
 <div class="chsp-app" id="chspapp" data-view="list">
 <div class="chsp-body">
@@ -1882,6 +2061,7 @@ h2{font-size:22px}
 <div class="chsp-barright"><span class="chsp-barstatus" id="chspbarstatus"></span><button type="button" class="chsp-stagebtn" id="chspstagebtn">練習舞台</button></div>
 </div>
 </div>
+</div>
 <h3 class="cheersub">IU 官方應援教學</h3>
 <p class="sub">官方頻道親自示範的 Fanchants Guide，加上 I stan U 練習預覽，一共五支。出處：官方 YouTube 이지금 [IU Official]，縮圖為 YouTube 官方縮圖。</p>
 <div class="grid" id="cheergrid"></div>
@@ -1891,7 +2071,7 @@ h2{font-size:22px}
 <p class="sub" style="margin-top:16px">想練更多：<a href="http://www.youtube.com/playlist?list=PLXn6HNEn0xis" target="_blank" rel="noopener">粉絲整理的 IU 應援影片清單 ↗</a> · <a href="https://fanchants.iutsc.com/" target="_blank" rel="noopener">IU Fanchants 應援詞網站（逐句時間軸）↗</a></p>
 </section>
 
-<section id="songs"><h2>點歌來聽，每首直接播放</h2><p class="sub">128 首照發行日排好，左邊選專輯、右邊點歌就播，並自動跳過前奏從開唱處開始。點底部歌名看影片＋同步歌詞；搜尋可用英文、韓文或中文名。少數 OST 與合作曲沒有官方上傳版本，不在清單裡。</p>
+<section id="songs" class="fsblock"><div class="fshead"><h2>點歌來聽，每首直接播放</h2><button type="button" class="fsbtn" data-fs-target="songs" aria-pressed="false" aria-label="點歌來聽全螢幕"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>全螢幕</span></button></div><p class="sub">128 首照發行日排好，左邊選專輯、右邊點歌就播，並自動跳過前奏從開唱處開始。點底部歌名看影片＋同步歌詞；搜尋可用英文、韓文或中文名。少數 OST 與合作曲沒有官方上傳版本，不在清單裡。</p>
 <div class="songwrap sp-app">
 <div class="songpicker sp-picker" id="songpicker">
 <aside class="sp-side" aria-label="專輯與歌單">
@@ -6250,6 +6430,90 @@ setInterval(function(){
     cities.forEach(function(c){
       var chip=document.createElement('span');chip.className='citychip';chip.textContent=c;
       p.appendChild(chip);
+    });
+  });
+})();
+</script>
+<script>
+/* 全螢幕：只有「應援歌清單＋同步應援練習器」與「點歌來聽」兩個區塊整塊進全螢幕
+   （標題＋清單＋舞台＋播放列），Esc 退出。原生 Fullscreen API 優先；
+   iPhone Safari 等不支援元素全螢幕、或內嵌環境拒絕時，改用偽全螢幕（fixed 滿版）備援。 */
+(function(){
+  var EXPAND='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5';
+  var COMPRESS='M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5';
+  var btns=Array.prototype.slice.call(document.querySelectorAll('[data-fs-target]'));
+  if(!btns.length)return;
+  function targetOf(btn){return document.getElementById(btn.getAttribute('data-fs-target'));}
+  function isFs(el){
+    return !!el&&(document.fullscreenElement===el||document.webkitFullscreenElement===el||el.classList.contains('fs-fallback'));
+  }
+  function recenterLyrics(){
+    /* 版面高度變了，把目前歌詞句重新置頂，免得全螢幕後歌詞跑掉 */
+    ['songlyrics','synclyrics'].forEach(function(id){
+      var box=document.getElementById(id);
+      if(!box)return;
+      var now=box.querySelector('.syncline.now');
+      if(now)box.scrollTo({top:Math.max(0,now.offsetTop-18),behavior:'auto'});
+    });
+  }
+  function syncBtns(){
+    btns.forEach(function(btn){
+      var on=isFs(targetOf(btn));
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      var label=btn.querySelector('span');
+      if(label)label.textContent=on?'退出全螢幕':'全螢幕';
+      var path=btn.querySelector('svg path');
+      if(path)path.setAttribute('d',on?COMPRESS:EXPAND);
+    });
+    var anyFallback=btns.some(function(btn){
+      var el=targetOf(btn);
+      return el&&el.classList.contains('fs-fallback');
+    });
+    document.documentElement.classList.toggle('fs-lock',anyFallback);
+    setTimeout(recenterLyrics,380);
+  }
+  function enterFallback(el){
+    el.classList.add('fs-fallback');
+    syncBtns();
+  }
+  function exitFs(el){
+    if(el&&el.classList.contains('fs-fallback')){
+      el.classList.remove('fs-fallback');
+      syncBtns();
+      return;
+    }
+    if(document.exitFullscreen)document.exitFullscreen();
+    else if(document.webkitExitFullscreen)document.webkitExitFullscreen();
+  }
+  function enterFs(el){
+    var req=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(!req){enterFallback(el);return;}
+    try{
+      var p=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):el.webkitRequestFullscreen();
+      if(p&&typeof p.catch==='function')p.catch(function(){enterFallback(el);});
+    }catch(e){
+      /* 部分瀏覽器不接受 options，退回無參數再試一次 */
+      try{
+        var p2=el.requestFullscreen();
+        if(p2&&typeof p2.catch==='function')p2.catch(function(){enterFallback(el);});
+      }catch(e2){enterFallback(el);}
+    }
+  }
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=targetOf(btn);
+      if(!el)return;
+      if(isFs(el))exitFs(el);
+      else enterFs(el);
+    });
+  });
+  document.addEventListener('fullscreenchange',syncBtns);
+  document.addEventListener('webkitfullscreenchange',syncBtns);
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape'&&e.key!=='Esc')return;
+    btns.forEach(function(btn){
+      var el=targetOf(btn);
+      if(el&&el.classList.contains('fs-fallback'))exitFs(el);
     });
   });
 })();
