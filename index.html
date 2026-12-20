@@ -1162,21 +1162,91 @@ form.note.shake{animation:noteshake .5s ease}
 .cheerpause,.newspause{border-color:rgba(167,139,202,.55);background:linear-gradient(120deg,rgba(139,107,184,.5),rgba(122,58,138,.42));color:#f3eaff}
 .cheerpause:hover,.newspause:hover{border-color:var(--glow);color:#fff;background:linear-gradient(120deg,rgba(167,139,202,.65),rgba(147,80,168,.55))}
 
-/* 應援 TOP 10 精選卡＋全部應援歌清單 */
+/* 應援 TOP 10 精選卡（保留上方）＋應援歌清單/同步練習器 Spotify 模式：
+   左側應援歌清單（封面/歌名）＋主區練習舞台（左影片右同步歌詞）＋底部播放列；
+   桌面加寬到 1240px 避免影片與歌詞擠在一起，手機切換清單/舞台兩種畫面 */
 .cheerpage.solo{grid-template-columns:minmax(0,1fr)}
-.cheerall{margin:18px 0 6px}
-.cheerall h3{margin:0 0 4px;font-size:19px}
-.cheerall .sub{margin:0 0 12px}
-.cheerallgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.cheerallgrid a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--text);background:linear-gradient(135deg,rgba(139,107,184,.34),rgba(56,42,74,.72));border:1px solid rgba(167,139,202,.45);border-radius:16px;padding:12px 14px;min-height:64px;transition:border-color .15s,background .15s,transform .15s}
-.cheerallgrid a:hover{border-color:var(--glow);background:linear-gradient(135deg,rgba(167,139,202,.5),rgba(122,58,138,.5));transform:translateY(-2px)}
-.cheerallgrid a:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
-.cheerallgrid b{font-size:15px}
-.cheerallgrid span{color:var(--glow);font-size:13px;font-weight:700}
-.cheerallgrid small{color:var(--dim);font-size:12px}
-@media(max-width:760px){.cheerallgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cheerpage.solo{grid-template-rows:1fr}}
-@media(max-width:460px){.cheerallgrid{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.cheerallgrid a{transition:none}.cheerallgrid a:hover{transform:none}}
+.chsp-app{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:min(1240px,calc(100vw - 32px));margin:14px 0 6px;margin-left:calc((100% - min(1240px,calc(100vw - 32px)))/2)}
+.chsp-body{display:grid;grid-template-columns:264px minmax(0,1fr);gap:12px;align-items:stretch}
+.chsp-side{background:rgba(24,17,36,.94);border:1px solid var(--border);border-radius:20px;padding:14px 10px 10px;display:flex;flex-direction:column;min-height:0;min-width:0}
+.chsp-sidehead{padding:2px 8px 10px;border-bottom:1px solid rgba(245,239,232,.12)}
+.chsp-sidehead h4{margin:0;font-size:16px;color:#fff;display:flex;align-items:center;gap:8px}
+.chsp-sidehead h4 .sp-libico{color:var(--glow)}
+.chsp-sidehead p{margin:4px 0 0;font-size:12.5px;line-height:1.55;color:var(--dim)}
+.chsp-list{overflow-y:auto;min-height:0;flex:1;padding:6px 2px 4px;scrollbar-width:thin;scrollbar-color:#8b6bb8 transparent}
+.chsp-track{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:var(--text);font:inherit;padding:7px 8px;border-radius:12px;cursor:pointer;min-height:58px}
+.chsp-track:hover{background:rgba(68,51,90,.7)}
+.chsp-track.on{background:rgba(139,107,184,.4)}
+.chsp-track:focus-visible,.chsp-bar button:focus-visible,.chsp-back:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.chsp-track .chsp-idx{flex:none;width:20px;text-align:center;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.chsp-track.on .chsp-idx{color:var(--glow)}
+.chsp-track img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:#000}
+.chsp-track .chsp-tmeta{min-width:0;flex:1}
+.chsp-track .chsp-tname{display:block;font-size:14.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chsp-track.on .chsp-tname{color:var(--glow)}
+.chsp-track .chsp-tsub{display:block;font-size:12px;color:var(--glow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.chsp-track .chsp-ttag{display:block;font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.chsp-track .sp-eq{flex:none;width:20px}
+.chsp-track.playing .chsp-idxnum{display:none}
+.chsp-track.playing .sp-eq{display:flex}
+.chsp-stage{background:rgba(24,17,36,.94);border:1px solid var(--border);border-radius:20px;padding:16px 18px 18px;min-width:0;scroll-margin-top:132px}
+.chsp-stagehead{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.chsp-stagehead .chsp-kind{font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#e9dcff}
+.chsp-stagehead h4{margin:2px 0 2px;font-family:"Noto Serif TC",serif;font-size:clamp(24px,3vw,34px);line-height:1.2;color:#fff}
+.chsp-stagehead .chsp-stagemeta{margin:0;font-size:13.5px;color:var(--glow);font-weight:700}
+.chsp-goldbadge{margin-left:auto;background:linear-gradient(135deg,#f2c879,#e8a94e);color:#43301f;font-size:12.5px;font-weight:900;border-radius:999px;padding:6px 13px;white-space:nowrap}
+.chsp-back{display:none;align-items:center;gap:6px;background:rgba(56,42,74,.92);border:1px solid var(--border);color:var(--text);font:inherit;font-size:13.5px;font-weight:800;border-radius:999px;padding:9px 15px;min-height:42px;cursor:pointer}
+.chsp-back:hover{border-color:var(--glow);color:var(--glow)}
+.chsp-grid{gap:16px}
+@media(min-width:1101px){.chsp-body{height:902px}.chsp-grid{grid-template-columns:1.12fr .88fr;align-items:start}.chsp-stage .synclyrics{height:560px}}
+@media(min-width:901px) and (max-width:1100px){.chsp-side{max-height:902px;align-self:start;position:sticky;top:132px}}
+@media(max-width:1100px){.chsp-stage .synclyrics{height:min(46dvh,420px);padding-bottom:calc(min(46dvh,420px) - 72px)}}
+.chsp-mode{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+.chsp-mode .syncseg button{padding:9px 16px}
+.chsp-modenote{font-size:12.5px;color:var(--dim);font-weight:700}
+.chsp-modenote.has-guide{color:var(--glow)}
+.chsp-stage .syncvideo{border-radius:18px}
+.chsp-stage .srccredit{margin:12px 0 0}
+/* 底部播放列：白色圓形播放鈕＋SVG 上下首，點歌名進舞台 */
+.chsp-bar{position:sticky;bottom:10px;z-index:30;display:grid;grid-template-columns:minmax(190px,1fr) minmax(300px,1.4fr) auto;gap:6px 18px;align-items:center;background:rgba(18,12,28,.97);border:1px solid rgba(242,200,121,.35);border-radius:18px;padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.chsp-barleft{display:flex;align-items:center;gap:12px;min-width:0;background:none;border:0;color:var(--text);font:inherit;text-align:left;padding:0;cursor:pointer;border-radius:12px}
+.chsp-barleft img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none;background:#000}
+.chsp-barleft .chsp-bartitle{display:block;font-size:14.5px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chsp-barleft:hover .chsp-bartitle{color:var(--glow);text-decoration:underline}
+.chsp-barleft .chsp-barmeta{display:block;font-size:12.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.chsp-barcenter{display:grid;gap:4px;justify-items:center;min-width:0}
+.chsp-barbtns{display:flex;align-items:center;gap:6px}
+.chsp-barbtns button{background:none;border:0;color:#b9aacd;font:inherit;width:42px;height:42px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,color .15s,background .15s}
+.chsp-barbtns button svg{width:21px;height:21px;fill:currentColor;flex:none}
+.chsp-barbtns button:hover{color:#fff;transform:scale(1.12)}
+.chsp-barbtns .chsp-play{background:#fff;color:#1c1228;width:48px;height:48px;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+.chsp-barbtns .chsp-play svg{width:24px;height:24px;margin-left:2px}
+.chsp-barbtns .chsp-play.is-pause svg{margin-left:0}
+.chsp-barbtns .chsp-play:hover{background:#e9dcff;color:#3d2560;transform:scale(1.07)}
+.chsp-progress{display:flex;align-items:center;gap:10px;width:100%;max-width:560px}
+.chsp-progress span{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:34px;text-align:center}
+.chsp-progress input[type=range]{flex:1;min-width:0;appearance:none;-webkit-appearance:none;height:5px;border-radius:99px;background:linear-gradient(90deg,#f2c879 var(--fill,0%),rgba(245,239,232,.25) var(--fill,0%));cursor:pointer}
+.chsp-progress input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.chsp-progress input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+.chsp-barright{display:flex;align-items:center;gap:10px}
+.chsp-barstatus{max-width:170px;font-size:12px;line-height:1.45;color:var(--dim)}
+.chsp-stagebtn{background:rgba(56,42,74,.92);border:1px solid var(--border);color:var(--text);font:inherit;font-size:13.5px;font-weight:800;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.chsp-stagebtn:hover{border-color:var(--glow);color:var(--glow)}
+@media(prefers-reduced-motion:reduce){.chsp-barbtns button{transition:none}.chsp-barbtns button:hover{transform:none}}
+@media(max-width:900px){
+.chsp-body{grid-template-columns:minmax(0,1fr)}
+.chsp-app[data-view="list"] .chsp-stage{display:none}
+.chsp-app[data-view="stage"] .chsp-side{display:none}
+.chsp-app[data-view="stage"] .chsp-back{display:inline-flex}
+.chsp-list{flex:none;max-height:min(64dvh,600px)}
+.chsp-stage{padding:14px 12px 16px;scroll-margin-top:182px}
+.chsp-goldbadge{margin-left:0}
+.chsp-bar{grid-template-columns:minmax(0,1fr) auto;bottom:8px;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.chsp-barcenter{grid-column:1/-1;order:3}
+.chsp-barstatus{display:none}
+.chsp-barleft img{width:46px;height:46px}
+.chsp-stagebtn{padding:9px 12px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -1255,7 +1325,7 @@ form.note.shake{animation:noteshake .5s ease}
 
 <section id="cheer">
 <div class="cheerhead"><h2>應援練起來</h2><span class="cheerbadge">아이유 참 좋다</span></div>
-<p class="sub">2027 巡演前先練起來：IU 官方親自拍的應援教學，加上經典歌曲的粉絲應援練習影片。滑鼠移上去預覽，點下去開啟聲音，滑鼠移開也會繼續播，點 ✕ 才關閉。上方是應援 TOP 10 精選卡片，跟最新消息一樣每頁 3 首、每 5 秒自動翻頁（第 10 名單獨一頁），每張卡片背景就是該首歌的影片縮圖，滑鼠移上去顯示詳細說明並暫停翻頁，點卡片直接跳到下方同步應援練習器對應歌曲並自動播放。TOP 10 下面補齊全部應援歌清單：官方應援法 17 首（나무위키「아이유/응원법」與 IU Fanchants 清單）加 2 首副歌跟唱，一共 19 首，全部可以點影片同步歌詞練習，韓文、空耳、中文三行對照，應援段落金色標示，還能調倍速慢慢練。</p>
+<p class="sub">2027 巡演前先練起來：IU 官方親自拍的應援教學，加上經典歌曲的粉絲應援練習影片。滑鼠移上去預覽，點下去開啟聲音，滑鼠移開也會繼續播，點 ✕ 才關閉。上方是應援 TOP 10 精選卡片，跟最新消息一樣每頁 3 首、每 5 秒自動翻頁（第 10 名單獨一頁），每張卡片背景就是該首歌的影片縮圖，滑鼠移上去顯示詳細說明並暫停翻頁，點卡片直接跳到下方同步應援練習器對應歌曲並自動播放。TOP 10 下面是 Spotify 模式的應援歌清單＋同步應援練習器：左邊清單補齊全部 19 首（官方應援法 17 首，나무위키「아이유/응원법」與 IU Fanchants 清單，加 2 首副歌跟唱），點歌直接播放、不用點開也能聽，點底部播放列的歌名就進練習舞台看影片＋同步歌詞，韓文、空耳、中文三行對照，應援段落金色標示，還能調倍速慢慢練。</p>
 <div class="cheerhead2"><span class="top10badge">應援 TOP 10 精選</span><span class="newshint cheerhint">每 5 秒自動翻頁 · 每頁 3 首 · 滑鼠移上去看詳細並暫停 · 點卡片同步練習</span><span class="cheerarrows"><button type="button" class="cheerarrow" data-dir="-1" aria-label="應援字卡上一頁"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5.5-6 6.5 6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="cheerarrow" data-dir="1" aria-label="應援字卡下一頁"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5.5 6 6.5-6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
 <div class="cheerrail" id="cheerrail" aria-label="應援字卡，每頁 3 首、每 5 秒自動翻頁">
 <div class="cheertrack" id="cheertrack">
@@ -1290,36 +1360,29 @@ form.note.shake{animation:noteshake .5s ease}
 <div class="cheerprogress" aria-hidden="true"><i id="cheerprogress"></i></div>
 <button type="button" class="cheerpause" id="cheerpause" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.4" y="5" width="3.9" height="14" rx="1.3"/><rect x="13.7" y="5" width="3.9" height="14" rx="1.3"/></svg>暫停自動翻頁</button>
 </div>
-<div class="cheerall">
-<h3>全部應援歌清單 · 19 首</h3>
-<p class="sub">官方應援法 17 首全部補齊（나무위키「아이유/응원법」＋ IU Fanchants 清單），再加 Celebrity、Love Poem 兩首副歌跟唱。點任一首就進下方同步練習器，同步歌詞、獨立應援事件、倍速控制都有。</p>
-<div class="cheerallgrid">
-<a href="#sync-trainer" data-sync-song="boo" aria-label="同步練習〈Boo〉，跳到下方同步應援練習器並自動播放"><b>Boo</b><span>아.이.유.짱</span><small>官方應援法 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="youknow" aria-label="同步練習〈You Know 있잖아〉，跳到下方同步應援練習器並自動播放"><b>You Know 있잖아</b><span>있잖아! · Baby one, two, three!</span><small>官方應援法 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="marshmallow" aria-label="同步練習〈Marshmallow 마쉬멜로우〉，跳到下方同步應援練習器並自動播放"><b>Marshmallow 마쉬멜로우</b><span>미소천사 아이유! · 마.쉬.멜.로.우.대.박</span><small>官方應援法 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="loveattack" aria-label="同步練習〈Love Attack 러브어택〉，跳到下方同步應援練習器並自動播放"><b>Love Attack 러브어택</b><span>아이유! 러.브.어.택!</span><small>官方應援法 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="goodday" aria-label="同步練習〈Good Day 좋은 날〉，跳到下方同步應援練習器並自動播放"><b>Good Day 좋은 날</b><span>아이유의 좋은 날 · 미소천사 아이유</span><small>官方應援法 · TOP 10 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="youandi" aria-label="同步練習〈YOU & I 너랑 나〉，跳到下方同步應援練習器並自動播放"><b>YOU & I 너랑 나</b><span>아이유 참 좋다!</span><small>官方應援法 · TOP 10 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="harukkeut" aria-label="同步練習〈하루 끝 Every End of the Day〉，跳到下方同步應援練習器並自動播放"><b>하루 끝 Every End of the Day</b><span>하루 끝엔 아이유! · 함.께.가.자.아.이.유</span><small>官方應援法 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="redshoes" aria-label="同步練習〈분홍신 The Red Shoes〉，跳到下方同步應援練習器並自動播放"><b>분홍신 The Red Shoes</b><span>아이유의 분홍신! · 모! 던! 타임! 즈!</span><small>官方應援法 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="twentythree" aria-label="同步練習〈二十三 스물셋〉，跳到下方同步應援練習器並自動播放"><b>二十三 스물셋</b><span>아.이.유.의.스.물.셋</span><small>官方應援法 · TOP 10 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="palette" aria-label="同步練習〈Palette 팔레트〉，跳到下方同步應援練習器並自動播放"><b>Palette 팔레트</b><span>스물다섯 아이유의 팔레트!</span><small>官方應援法 · TOP 10 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="dlwlrma" aria-label="同步練習〈이 지금 dlwlrma〉，跳到下方同步應援練習器並自動播放"><b>이 지금 dlwlrma</b><span>아.이.유.의 이.지.금!</span><small>官方應援法 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="bbibbi" aria-label="同步練習〈BBIBBI 삐삐〉，跳到下方同步應援練習器並自動播放"><b>BBIBBI 삐삐</b><span>beep beep · 아.이.유.삐.삐</span><small>官方應援法 · TOP 10 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="blueming" aria-label="同步練習〈Blueming 블루밍〉，跳到下方同步應援練習器並自動播放"><b>Blueming 블루밍</b><span>지.은.이.아.이.유.의.블.루.밍</span><small>官方應援法 · TOP 10 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="lilac" aria-label="同步練習〈LILAC 라일락〉，跳到下方同步應援練習器並自動播放"><b>LILAC 라일락</b><span>안녕 라일락 · 함께해서 좋은 날</span><small>官方應援法 · TOP 10 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="shopper" aria-label="同步練習〈Shopper〉，跳到下方同步應援練習器並自動播放"><b>Shopper</b><span>우리가 가질게 아! 이! 유!</span><small>官方應援法 · TOP 10 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="holssi" aria-label="同步練習〈Holssi 홀씨〉，跳到下方同步應援練習器並自動播放"><b>Holssi 홀씨</b><span>걔는 홀씨가 됐다구 · You say 'hoo'</span><small>官方應援法 · TOP 10 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="istanu" aria-label="同步練習〈I stan U 成為觀眾〉，跳到下方同步應援練習器並自動播放"><b>I stan U 成為觀眾</b><span>영원히! 유애나! · 아! 이! 유!</span><small>官方應援法 · TOP 10 · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="celebrity" aria-label="同步練習〈Celebrity〉，跳到下方同步應援練習器並自動播放"><b>Celebrity</b><span>You are my celebrity</span><small>副歌跟唱（查無官方應援法） · 點我同步練習</small></a>
-<a href="#sync-trainer" data-sync-song="lovepoem" aria-label="同步練習〈Love Poem〉，跳到下方同步應援練習器並自動播放"><b>Love Poem</b><span>지은이! 아이유의 러브포엠!</span><small>副歌跟唱（查無官方應援法） · 點我同步練習</small></a>
+<h3 class="cheersub" id="sync-trainer">應援歌清單＋同步應援練習器 · 19 首全部同步</h3>
+<p class="sub">Spotify 模式：左邊是應援歌清單（封面＋歌名＋應援句，官方應援法 17 首加 Celebrity、Love Poem 兩首副歌跟唱），點任一首直接播放，底部播放列隨時可播放／暫停、上一首／下一首、拉進度；點底部歌名（或「練習舞台」）進主區舞台——左影片、右同步歌詞，逐句高亮、目前句永遠滾到歌詞框最上方，韓文、空耳、中文三行可分別開關，點任一句可跳到該位置。<b style="color:var(--glow)">金色「喊」</b>是獨立應援事件（不綁歌詞行，時間可與歌詞重疊），插在歌詞之間、到時置頂高亮，要大聲喊出來；金色「跟唱」是跟著旋律唱的段落。19 首應援段落已逐首對照官方 Fanchants Guide／官方粉絲咖啡應援法整理核對，出處標在舞台下方。有官方應援教學影片的 4 首（Blueming、LILAC、Shopper、I stan U）舞台上方有「原本模式／應援影片模式」切換，應援影片模式播官方 Fanchants Guide 教學影片、同步歌詞與金色應援照常對齊（切換時保留目前進度，教學開頭講解跳過至歌曲開始處）；沒有官方教學的歌不顯示切換、標示「無官方應援教學影片」。節拍點會跟著拍子閃爍，下一句應援快到時會倒數 3、2、1 提醒；速度太快就切 0.5／0.75 倍速慢慢練，歌詞同步會跟著倍速走，時間差一點點可用 ±0.5 秒微調。空耳以連音唸法盡量貼近韓文發音，僅供跟喊參考。</p>
+<div class="chsp-app" id="chspapp" data-view="list">
+<div class="chsp-body">
+<aside class="chsp-side" aria-label="應援歌清單">
+<div class="chsp-sidehead"><h4><span class="sp-libico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg></span>應援歌清單</h4>
+<p>19 首 · 官方應援法 17 首＋副歌跟唱 2 首<br>點歌直接播放，點底部歌名進練習舞台</p></div>
+<div class="chsp-list" id="syncsongs" role="group" aria-label="選擇應援練習歌曲，點歌直接播放"></div>
+</aside>
+<div class="chsp-stage" id="chspstage" aria-label="同步應援練習舞台">
+<div class="chsp-stagehead">
+<button type="button" class="chsp-back" id="chspback"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6.5L4.5 12 11 18.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>返回清單</button>
+<div style="min-width:0"><div class="chsp-kind">同步應援練習舞台</div><h4 id="chspstagetitle">I stan U 成為觀眾</h4><p class="chsp-stagemeta" id="chspstagemeta">영원히! 유애나! · 아! 이! 유!</p></div>
+<span class="chsp-goldbadge">金色＝喊／跟唱</span>
 </div>
+<div class="chsp-mode" id="chspmode">
+<span class="syncseglabel">影片模式</span>
+<span class="syncseg" id="chspmodeseg" role="group" aria-label="影片模式切換：原本模式或應援影片模式">
+<button type="button" data-mode="orig" class="on" aria-pressed="true">原本模式</button><button type="button" data-mode="guide" aria-pressed="false">應援影片模式</button>
+</span>
+<span class="chsp-modenote" id="chspmodenote">官方 Fanchants Guide 教學影片，同步歌詞照常</span>
 </div>
-<h3 class="cheersub" id="sync-trainer">同步應援練習器 · 19 首全部同步</h3>
-<p class="sub">選一首歌，點左邊影片（或按播放）就開始：右邊歌詞逐句同步高亮、自動滾動，每句三行——韓文原詞、空耳唸法、中文翻譯（AI 翻譯，僅供練習理解），上方按鈕可分別開關。<b style="color:var(--glow)">金色「喊」</b>是獨立應援事件（不綁歌詞行，時間可與歌詞重疊），插在歌詞之間、到時置頂高亮，要大聲喊出來；金色「跟唱」是跟著旋律唱的段落。19 首應援段落已逐首對照官方 Fanchants Guide／官方粉絲咖啡應援法整理核對（官方 17 首；Celebrity、Love Poem 查無官方教學，僅標副歌跟唱），出處標在練習器下方。節拍點會跟著拍子閃爍，下一句應援快到時會倒數 3、2、1 提醒。速度太快就切 0.5／0.75 倍速慢慢練，歌詞同步會跟著倍速走；點任一句歌詞可跳到那個位置，時間差一點點可用 ±0.5 秒微調。空耳以連音唸法盡量貼近韓文發音，僅供跟喊參考。</p>
-<div class="syncbox">
-<div class="syncsongs" id="syncsongs" role="group" aria-label="選擇同步練習歌曲"></div>
-<div class="syncgrid">
+<div class="syncgrid chsp-grid">
 <div>
 <div class="syncvideo" id="syncvideo"></div>
 <div class="syncbeat" aria-live="polite">
@@ -1346,7 +1409,21 @@ form.note.shake{animation:noteshake .5s ease}
 </div>
 <p class="srccredit" id="syncsrc"></p>
 </div>
-<div class="synclyrics" id="synclyrics" tabindex="0" aria-label="同步歌詞，點一句跳到該位置"></div>
+<div class="synclyrics" id="synclyrics" tabindex="0" aria-label="同步歌詞與金色應援，點一句跳到該位置"></div>
+</div>
+</div>
+</div>
+<div class="chsp-bar" id="chspbar" aria-label="應援練習播放列">
+<button type="button" class="chsp-barleft" id="chspbarleft" aria-label="點歌名進練習舞台，看影片與同步歌詞"><img id="chspbarcover" src="assets/0ee8cb44fad59b47.jpg" alt=""><span style="min-width:0"><span class="chsp-bartitle" id="chspbartitle">I stan U 成為觀眾</span><span class="chsp-barmeta" id="chspbarmeta">IU · 官方應援法 · 點歌名進舞台</span></span></button>
+<div class="chsp-barcenter">
+<div class="chsp-barbtns">
+<button type="button" id="chspprev" aria-label="上一首應援歌"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM20 6.9v10.2c0 .83-.9 1.34-1.6.91L9.6 12.9a1.06 1.06 0 0 1 0-1.8l8.8-5.11c.7-.43 1.6.08 1.6.91Z"/></svg></button>
+<button type="button" class="chsp-play" id="chspplay" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></button>
+<button type="button" id="chspnext" aria-label="下一首應援歌"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM4 6.9v10.2c0 .83.9 1.34 1.6.91l8.8-5.11a1.06 1.06 0 0 0 0-1.8L5.6 5.99C4.9 5.56 4 6.07 4 6.9Z"/></svg></button>
+</div>
+<div class="chsp-progress"><span id="chspcur">0:00</span><input type="range" id="chspseek" min="0" max="210" step="1" value="0" aria-label="應援練習播放進度"><span id="chspdur">3:30</span></div>
+</div>
+<div class="chsp-barright"><span class="chsp-barstatus" id="chspbarstatus">19 首應援歌，播完自動接下一首</span><button type="button" class="chsp-stagebtn" id="chspstagebtn">練習舞台</button></div>
 </div>
 </div>
 <h3 class="cheersub">IU 官方應援教學</h3>
@@ -4717,10 +4794,78 @@ lyricsEl=document.getElementById('synclyrics'),nextEl=document.getElementById('s
 playBtn=document.getElementById('syncplay'),srcEl=document.getElementById('syncsrc'),
 offsetEl=document.getElementById('syncoffset'),dots=document.querySelectorAll('#beatdots i');
 if(!songsEl||!videoEl||!lyricsEl)return;
+/* Spotify 模式：左側應援歌清單順序（照全部清單的年代順序）＋每首應援句/標籤 */
+var CHSP_ORDER=['boo','youknow','marshmallow','loveattack','goodday','youandi','harukkeut','redshoes','twentythree','palette','dlwlrma','bbibbi','blueming','lilac','shopper','holssi','istanu','celebrity','lovepoem'];
+var CHSP_META={
+boo:['아.이.유.짱','官方應援法'],youknow:['있잖아! · Baby one, two, three!','官方應援法'],
+marshmallow:['미소천사 아이유! · 마.쉬.멜.로.우.대.박','官方應援法'],loveattack:['아이유! 러.브.어.택!','官方應援法'],
+goodday:['아이유의 좋은 날 · 미소천사 아이유','官方應援法 · TOP 10'],youandi:['아이유 참 좋다!','官方應援法 · TOP 10'],
+harukkeut:['하루 끝엔 아이유! · 함.께.가.자.아.이.유','官方應援法'],redshoes:['아이유의 분홍신! · 모! 던! 타임! 즈!','官方應援法'],
+twentythree:['아.이.유.의.스.물.셋','官方應援法 · TOP 10'],palette:['스물다섯 아이유의 팔레트!','官方應援法 · TOP 10'],
+dlwlrma:['아.이.유.의 이.지.금!','官方應援法'],bbibbi:['beep beep · 아.이.유.삐.삐','官方應援法 · TOP 10'],
+blueming:['지.은.이.아.이.유.의.블.루.밍','官方應援法 · TOP 10'],lilac:['안녕 라일락 · 함께해서 좋은 날','官方應援法 · TOP 10'],
+shopper:['우리가 가질게 아! 이! 유!','官方應援法 · TOP 10'],holssi:["걔는 홀씨가 됐다구 · You say 'hoo'",'官方應援法 · TOP 10'],
+istanu:['영원히! 유애나! · 아! 이! 유!','官方應援法 · TOP 10'],celebrity:['You are my celebrity','副歌跟唱（查無官方應援法）'],
+lovepoem:['지은이! 아이유의 러브포엠!','副歌跟唱（查無官方應援法）']};
+function songById(id){var f=null;SYNC.forEach(function(x){if(x.id===id)f=x;});return f;}
+/* 官方應援教學影片（이지금 [IU Official] Fanchants Guide）：只有這 4 首有。
+   off/scale 為教學影片時間軸對原本影片時間軸的對齊（音訊交叉比對量測）：
+   教學時間 = off + 原本時間 × scale；I stan U 原本為 Live 版、教學為錄音室版，速度略有漂移故用線性校正 */
+var GUIDE={
+blueming:{vid:'REcKDqT4uhQ',off:86.4,scale:1,label:'〈Blueming〉應援法教學'},
+lilac:{vid:'LqfimuFAFJ8',off:-8.44,scale:1,label:'〈LILAC〉應援法教學'},
+shopper:{vid:'FGLQ4PyhrNY',off:-45.08,scale:1,label:'〈Shopper〉應援法教學'},
+istanu:{vid:'6ElB5I2r-U8',off:9.84,scale:0.9765,label:'〈I stan U 成為觀眾〉應援法教學'}};
+var mode='orig';
+function guideInfo(){return mode==='guide'?(GUIDE[cur.id]||null):null;}
+function vidNow(){var g=guideInfo();return g?g.vid:cur.vid;}
+function toVideoTime(t){var g=guideInfo();return g?Math.max(0,g.off+t*g.scale):t;}
+function toSongTime(vt){var g=guideInfo();return g?(vt-g.off)/g.scale:vt;}
+function minSongTime(){var g=guideInfo();return g?Math.max(0,-g.off/g.scale):0;}
+var CHSP_LIST=CHSP_ORDER.map(songById).filter(Boolean);
+var appEl=document.getElementById('chspapp'),stageTitleEl=document.getElementById('chspstagetitle'),
+stageMetaEl=document.getElementById('chspstagemeta'),barCoverEl=document.getElementById('chspbarcover'),
+barTitleEl=document.getElementById('chspbartitle'),barMetaEl=document.getElementById('chspbarmeta'),
+barPlayBtn=document.getElementById('chspplay'),seekEl=document.getElementById('chspseek'),
+curTimeEl=document.getElementById('chspcur'),durEl=document.getElementById('chspdur'),
+modeSegEl=document.getElementById('chspmodeseg'),modeNoteEl=document.getElementById('chspmodenote');
 var cur=SYNC[0],rate=1,offset=0,playing=false,lineEls=[],curIdx=-1,itemEls=[],curChantIdx=-1,curChants=[];
+var duration=0,seeking=false,lastShownSec=-1;
 var baseTime=0,baseStamp=0,ytTime=-1,ytStamp=0,iframe=null,rafId=0,lastBeat=-1;
 function fmt(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2);}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+var SVG_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg>';
+var SVG_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></svg>';
+/* 舞台播放鈕＋底部白色圓形播放鈕＋清單播放中動畫，三處同步 */
+function setPlayUI(on){
+  setIcoBtn(playBtn,on?'pause':'play',on?'暫停':'播放');
+  if(barPlayBtn){barPlayBtn.innerHTML=on?SVG_PAUSE:SVG_PLAY;barPlayBtn.classList.toggle('is-pause',on);barPlayBtn.setAttribute('aria-label',on?'暫停':'播放');}
+  songsEl.querySelectorAll('button').forEach(function(b){b.classList.toggle('playing',on&&b.getAttribute('data-id')===cur.id);});
+}
+function estDuration(song){
+  var m=0;song.lines.forEach(function(L){if(L[0]>m)m=L[0];});
+  (SYNC_CHANTS[song.id]||[]).forEach(function(C){if(C[0]>m)m=C[0];});
+  return Math.round(m+18);
+}
+function paintProgress(t){
+  if(!seekEl)return;
+  var d=duration>0?duration:estDuration(cur);
+  if(Math.round(d)!==Math.round(parseFloat(seekEl.max)||0)){seekEl.max=Math.round(d);if(durEl)durEl.textContent=fmt(d);}
+  if(!seeking)seekEl.value=Math.min(Math.round(t),Math.round(d));
+  seekEl.style.setProperty('--fill',(d>0?Math.min(100,Math.max(0,t/d*100)):0)+'%');
+  var sec=Math.floor(t);
+  if(sec!==lastShownSec){lastShownSec=sec;if(curTimeEl)curTimeEl.textContent=fmt(t);}
+}
+/* 進練習舞台：手機切換到舞台畫面，桌面舞台本來就在右邊、捲過去 */
+function enterStage(scroll){
+  if(appEl)appEl.setAttribute('data-view','stage');
+  if(scroll===false)return;
+  var target=document.getElementById('sync-trainer');
+  if(!target)return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var go=function(){target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});};
+  requestAnimationFrame(go);setTimeout(go,450);
+}
 function cmd(func,args){
   if(iframe&&iframe.contentWindow){
     try{iframe.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:args||[],id:'syncplayer',channel:'widget'}),'*');}catch(e){}
@@ -4735,21 +4880,41 @@ function handshake(){
   }catch(e){}
 }
 function nowSec(){
-  var now=performance.now();
+  var now=performance.now(),g=guideInfo(),sp=rate/(g?g.scale:1);
   if(ytTime>=0&&now-ytStamp<1800){
-    return ytTime+(playing?(now-ytStamp)/1000*rate:0);
+    return ytTime+(playing?(now-ytStamp)/1000*sp:0);
   }
-  return baseTime+(playing?(now-baseStamp)/1000*rate:0);
+  return baseTime+(playing?(now-baseStamp)/1000*sp:0);
 }
 function setLocal(t){baseTime=t;baseStamp=performance.now();}
-function loadSong(song,autoplay){
-  cur=song;curIdx=-1;lastBeat=-1;ytTime=-1;setLocal(0);playing=false;
-  setIcoBtn(playBtn,'play','播放');
+function loadSong(song,autoplay,startAt){
+  cur=song;curIdx=-1;lastBeat=-1;ytTime=-1;playing=false;duration=0;lastShownSec=-1;
+  if(mode==='guide'&&!GUIDE[song.id])mode='orig';
+  startAt=Math.max(minSongTime(),startAt||0);setLocal(startAt);
+  setPlayUI(false);
   songsEl.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-id')===song.id);});
-  videoEl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+song.vid+'?rel=0&playsinline=1&enablejsapi=1'+(autoplay?'&autoplay=1':'')+'" title="IU '+esc(song.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  var meta=CHSP_META[song.id]||['','官方應援法'];
+  if(stageTitleEl)stageTitleEl.textContent=song.title;
+  if(stageMetaEl)stageMetaEl.textContent=meta[0]+' · '+meta[1];
+  if(barCoverEl)barCoverEl.src='assets/yt-'+song.vid+'.jpg';
+  if(barTitleEl)barTitleEl.textContent=song.title;
+  if(barMetaEl)barMetaEl.textContent='IU · '+meta[1]+' · 點歌名進舞台';
+  paintProgress(startAt);
+  var g=GUIDE[song.id]||null;
+  if(modeSegEl)modeSegEl.style.display=g?'':'none';
+  if(modeSegEl)modeSegEl.querySelectorAll('button').forEach(function(b){
+    var on=b.getAttribute('data-mode')===mode;
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  if(modeNoteEl){
+    modeNoteEl.textContent=g?(mode==='guide'?'應援影片模式：'+g.label+'（官方 Fanchants Guide），同步歌詞與金色應援照常':'有官方應援教學影片，可切換應援影片模式'):'無官方應援教學影片';
+    modeNoteEl.classList.toggle('has-guide',!!g);
+  }
+  var startSec=Math.floor(toVideoTime(startAt));
+  videoEl.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+vidNow()+'?rel=0&playsinline=1&enablejsapi=1'+(startSec>1?'&start='+startSec:'')+(autoplay?'&autoplay=1':'')+'" title="IU '+esc(song.title)+(mode==='guide'?' 官方應援教學':'')+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   iframe=videoEl.querySelector('iframe');
   iframe.addEventListener('load',function(){handshake();setTimeout(handshake,700);setTimeout(function(){cmd('setPlaybackRate',[rate]);if(autoplay)cmd('playVideo');},900);});
-  srcEl.innerHTML=esc(song.src)+' '+(SYNC_CHANT_SRC[song.id]?esc(SYNC_CHANT_SRC[song.id])+' <a href="https://fanchants.iutsc.com/" target="_blank" rel="noopener">IU Fanchants 應援詞網站 ↗</a> · <a href="https://namu.wiki/w/%EC%95%84%EC%9D%B4%EC%9C%A0/%EC%9D%91%EC%9B%90%EB%B2%95" target="_blank" rel="noopener">나무위키「아이유/응원법」↗</a>':'')+' 歌詞版權歸原作者與權利人，本站非官方、非營利，僅供粉絲練習；完整歌詞請以官方影片字幕為準。 <a href="https://www.youtube.com/watch?v='+song.vid+'" target="_blank" rel="noopener">在 YouTube 開啟原始影片 ↗</a>';
+  srcEl.innerHTML=(mode==='guide'&&g?'應援影片模式：官方應援教學影片（이지금 [IU Official] Fanchants Guide），已對齊歌曲時間軸，同步歌詞與金色應援照常；教學開頭講解跳過至歌曲開始處，完整教學請開下方教學影片連結。 ':'原本模式：')+esc(song.src)+' '+(SYNC_CHANT_SRC[song.id]?esc(SYNC_CHANT_SRC[song.id])+' <a href="https://fanchants.iutsc.com/" target="_blank" rel="noopener">IU Fanchants 應援詞網站 ↗</a> · <a href="https://namu.wiki/w/%EC%95%84%EC%9D%B4%EC%9C%A0/%EC%9D%91%EC%9B%90%EB%B2%95" target="_blank" rel="noopener">나무위키「아이유/응원법」↗</a>':'')+' 歌詞版權歸原作者與權利人，本站非官方、非營利，僅供粉絲練習；完整歌詞請以官方影片字幕為準。 <a href="https://www.youtube.com/watch?v='+song.vid+'" target="_blank" rel="noopener">在 YouTube 開啟原始影片 ↗</a>'+(g?' · <a href="https://www.youtube.com/watch?v='+g.vid+'" target="_blank" rel="noopener">在 YouTube 開啟官方應援教學影片 ↗</a>':'');
   lyricsEl.innerHTML='';
   curChants=(SYNC_CHANTS[song.id]||[]).slice().sort(function(a,b){return a[0]-b[0];});
   curChantIdx=-1;
@@ -4790,15 +4955,16 @@ function loadSong(song,autoplay){
     return it;
   });
   lyricsEl.scrollTop=0;
-  if(autoplay){setLocal(0);playing=true;setIcoBtn(playBtn,'pause','暫停');}
-  nextEl.innerHTML=autoplay?'正在播放 <b>'+esc(song.title)+'</b>，歌詞同步中':'已選 <b>'+esc(song.title)+'</b>，點影片或按播放開始';
-  update(0,true);
+  if(autoplay){setLocal(startAt);playing=true;setPlayUI(true);}
+  nextEl.innerHTML=autoplay?'正在播放 <b>'+esc(song.title)+'</b>'+(mode==='guide'?'（應援影片模式）':'')+'，歌詞同步中':'已選 <b>'+esc(song.title)+'</b>'+(mode==='guide'?'（應援影片模式）':'')+'，點影片或按播放開始';
+  update(startAt,true);
 }
 function seekTo(t){
+  t=Math.max(minSongTime(),t);
   setLocal(t);ytTime=t;ytStamp=performance.now();
-  cmd('seekTo',[t,true]);cmd('playVideo');cmd('setPlaybackRate',[rate]);
-  playing=true;setIcoBtn(playBtn,'pause','暫停');
-  update(t,true);
+  cmd('seekTo',[toVideoTime(t),true]);cmd('playVideo');cmd('setPlaybackRate',[rate]);
+  playing=true;setPlayUI(true);
+  update(t,true);paintProgress(t);
 }
 function setPlaying(on){
   if(on===playing&&on)return;
@@ -4806,7 +4972,7 @@ function setPlaying(on){
   playing=on;
   cmd(on?'playVideo':'pauseVideo');
   if(on)cmd('setPlaybackRate',[rate]);
-  setIcoBtn(playBtn,on?'pause':'play',on?'暫停':'播放');
+  setPlayUI(on);
 }
 playBtn.addEventListener('click',function(){setPlaying(!playing);});
 document.getElementById('syncrestart').addEventListener('click',function(){seekTo(0);});
@@ -4832,13 +4998,50 @@ function setOffset(d){
 }
 document.getElementById('syncoffminus').addEventListener('click',function(){setOffset(-0.5);});
 document.getElementById('syncoffplus').addEventListener('click',function(){setOffset(0.5);});
-SYNC.forEach(function(song){
+CHSP_LIST.forEach(function(song,i){
+  var meta=CHSP_META[song.id]||['','官方應援法'];
   var b=document.createElement('button');
-  b.type='button';b.textContent=song.title;b.setAttribute('data-id',song.id);
-  b.setAttribute('aria-label','同步練習 '+song.title);
-  b.addEventListener('click',function(){loadSong(song,false);});
+  b.type='button';b.className='chsp-track';b.setAttribute('data-id',song.id);
+  b.setAttribute('aria-label','播放應援歌 '+song.title+'（'+meta[1]+'），點底部歌名進練習舞台');
+  b.innerHTML='<span class="chsp-idx"><span class="chsp-idxnum">'+(i+1)+'</span><span class="sp-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>'
+    +'<img src="assets/yt-'+song.vid+'.jpg" alt="" loading="lazy">'
+    +'<span class="chsp-tmeta"><span class="chsp-tname">'+esc(song.title)+'</span>'
+    +'<span class="chsp-tsub">'+esc(meta[0])+'</span>'
+    +'<span class="chsp-ttag">'+esc(meta[1])+(GUIDE[song.id]?' · 有官方教學':'')+'</span></span>';
+  /* 點歌列直接播放（不點開也能聽）；同一首再點一次暫停/繼續 */
+  b.addEventListener('click',function(){
+    if(cur.id===song.id&&iframe){setPlaying(!playing);return;}
+    loadSong(song,true);
+  });
   songsEl.appendChild(b);
 });
+/* 底部播放列：點歌名/練習舞台進舞台，返回清單不中斷音樂，上下首照清單順序 */
+function stepSong(dir){
+  var i=CHSP_LIST.indexOf(cur);if(i<0)i=0;
+  loadSong(CHSP_LIST[(i+dir+CHSP_LIST.length)%CHSP_LIST.length],true);
+}
+var barLeftBtn=document.getElementById('chspbarleft'),stageBtn=document.getElementById('chspstagebtn'),
+backBtn=document.getElementById('chspback'),prevBtn=document.getElementById('chspprev'),nextBtn=document.getElementById('chspnext');
+if(barLeftBtn)barLeftBtn.addEventListener('click',function(){enterStage(true);});
+if(stageBtn)stageBtn.addEventListener('click',function(){enterStage(true);});
+if(backBtn)backBtn.addEventListener('click',function(){if(appEl)appEl.setAttribute('data-view','list');});
+if(prevBtn)prevBtn.addEventListener('click',function(){stepSong(-1);});
+if(nextBtn)nextBtn.addEventListener('click',function(){stepSong(1);});
+if(barPlayBtn)barPlayBtn.addEventListener('click',function(){setPlaying(!playing);});
+/* 模式切換：保留目前進度與播放狀態，只換影片來源（原本影片 ↔ 官方應援教學影片） */
+if(modeSegEl)modeSegEl.querySelectorAll('button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var m=b.getAttribute('data-mode');
+    if(m===mode||!GUIDE[cur.id])return;
+    var t=nowSec(),wasPlaying=playing;
+    mode=m;
+    loadSong(cur,wasPlaying,t);
+  });
+});
+if(seekEl){
+  seekEl.addEventListener('input',function(){seeking=true;if(curTimeEl)curTimeEl.textContent=fmt(parseFloat(seekEl.value));seekEl.style.setProperty('--fill',(seekEl.max>0?seekEl.value/seekEl.max*100:0)+'%');});
+  seekEl.addEventListener('change',function(){seeking=false;seekTo(parseFloat(seekEl.value));});
+}
 /* 應援 TOP 10 卡片＋全部清單：不跳 YouTube，跳到下方同步練習器對應歌曲並自動播放 */
 document.querySelectorAll('[data-sync-song]').forEach(function(card){
   card.addEventListener('click',function(e){
@@ -4847,13 +5050,7 @@ document.querySelectorAll('[data-sync-song]').forEach(function(card){
     SYNC.forEach(function(s){if(s.id===id)song=s;});
     if(!song)return;
     loadSong(song,true);
-    var target=document.getElementById('sync-trainer');
-    if(target){
-      var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var go=function(){target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});};
-      requestAnimationFrame(go);
-      setTimeout(go,450);
-    }
+    enterStage(true);
   });
 });
 /* 接收 YouTube 播放器時間／狀態：倍速改變時同步跟著走 */
@@ -4866,9 +5063,10 @@ window.addEventListener('message',function(e){
   if(typeof data==='string'){try{data=JSON.parse(data);}catch(err){return;}}
   if(!data||!data.info)return;
   var vd=data.info.videoData;
-  if(vd&&vd.video_id&&vd.video_id!==cur.vid)return;
+  if(vd&&vd.video_id&&vd.video_id!==vidNow())return;
+  if(typeof data.info.duration==='number'&&data.info.duration>0&&mode!=='guide'){duration=data.info.duration;paintProgress(nowSec());}
   if(typeof data.info.currentTime==='number'){
-    ytTime=data.info.currentTime;ytStamp=performance.now();
+    ytTime=toSongTime(data.info.currentTime);ytStamp=performance.now();
     if(!playing)setLocal(ytTime);
   }
   if(typeof data.info.playbackRate==='number'&&data.info.playbackRate>0){
@@ -4878,10 +5076,11 @@ window.addEventListener('message',function(e){
     });
   }
   if(typeof data.info.playerState==='number'){
-    if(data.info.playerState===1&&!playing){setLocal(nowSec());playing=true;setIcoBtn(playBtn,'pause','暫停');}
-    if((data.info.playerState===2||data.info.playerState===0)&&playing){
-      setLocal(nowSec());playing=false;setIcoBtn(playBtn,'play','播放');
+    if(data.info.playerState===1&&!playing){setLocal(nowSec());playing=true;setPlayUI(true);}
+    if(data.info.playerState===2&&playing){
+      setLocal(nowSec());playing=false;setPlayUI(false);
     }
+    if(data.info.playerState===0){stepSong(1);}
   }
 });
 function update(t,force){
@@ -4935,7 +5134,7 @@ function update(t,force){
   }
 }
 function loop(){
-  if(playing)update(nowSec(),false);
+  if(playing){update(nowSec(),false);paintProgress(nowSec());}
   rafId=requestAnimationFrame(loop);
 }
 loadSong(SYNC[0],false);
