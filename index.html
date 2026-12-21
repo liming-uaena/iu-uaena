@@ -620,7 +620,7 @@ a.chant{display:block;text-decoration:none;color:inherit;padding-bottom:36px}
 img[data-album-group]{cursor:pointer;transition:filter .25s ease,border-color .25s ease,transform .25s cubic-bezier(.22,1,.36,1)}
 @media(hover:hover){img[data-album-group]:hover{filter:brightness(1.12);border-color:rgba(242,200,121,.9);transform:scale(1.03)}}
 img[data-album-group]:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-.albumplay{position:absolute;z-index:3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.96);color:#241735;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;transform:translateY(6px) scale(.85);transition:opacity .22s ease,transform .25s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.album .albumplay{position:absolute;z-index:3;width:36px;height:36px;margin:0;border-radius:50%;display:grid;place-items:center;line-height:0;background:rgba(255,255,255,.96);color:#241735;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:0;transform:translateY(6px) scale(.85);transition:opacity .22s ease,transform .25s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .album:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 .album:hover .albumplay,.album:focus-visible .albumplay{opacity:1;transform:translateY(0) scale(1.1)}
 @media(hover:none){.albumplay{opacity:1;transform:none}}
@@ -1322,7 +1322,7 @@ form.note.shake{animation:noteshake .5s ease}
 .herovideo-btns button,.cheerpause,.newspause,.syncbtn,.sp-playall,.notes .voicebtn,.btn,.songback,.weekexpand,.newsmodal-nav button,.weekmodal-nav button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .cheerarrow .ico,.newsarrow .ico,.lbclose .ico,.lbnav .ico,.newsmodal-close .ico,.weekmodal-close .ico,.notemodal-close .ico,.vclose .ico,.sendtoast button .ico{width:20px;height:20px}
 .lbnav .ico,.cheerarrow .ico,.newsarrow .ico{width:22px;height:22px}
-.albumplay .ico{width:16px;height:16px;margin-left:2px;fill:#241735}
+.albumplay .ico{display:block;width:21px;height:21px;margin:0;fill:#241735}
 .play i .ico{width:24px;height:24px;margin-left:3px}
 .sp-libico .ico{width:17px;height:17px;vertical-align:-3px}
 .cheerpause,.newspause{border-color:rgba(167,139,202,.55);background:linear-gradient(120deg,rgba(139,107,184,.5),rgba(122,58,138,.42));color:#f3eaff}
@@ -1562,6 +1562,7 @@ h2{font-size:22px}
 .albums.studio>.album img{width:128px;height:128px;border-radius:14px}
 .albums.studio .am b{font-size:22px}
 .albums.studio .albumplay{top:calc(50% + 26px);left:92px;width:30px;height:30px}
+.albums.studio .albumplay .ico{width:17px;height:17px}
 .albums.studio>.album:nth-child(even) .albumplay{left:92px;right:auto}
 }
 
@@ -1576,7 +1577,7 @@ h2{font-size:22px}
 .albums.eps .tag{margin-bottom:3px}
 .albums.eps .albumcredit{font-size:11px;opacity:.75}
 .albums.eps .albumplay{width:26px;height:26px;top:calc(50% + 3px);left:48px;right:auto}
-.albums.eps .albumplay .ico{width:12px;height:12px;margin-left:1px}
+.albums.eps .albumplay .ico{width:15px;height:15px;margin:0}
 @media(hover:hover){.albums.eps>.album:hover{background:rgba(167,139,202,.10)}.albums.eps>.album:hover img{transform:scale(1.05)}}
 @media(max-width:760px){.albums.eps{grid-template-columns:1fr}}
 
@@ -2197,7 +2198,7 @@ html.fs-lock{overflow:hidden}
 <h2>知恩成長史：從一間房到世界舞台</h2><p class="sub">一年一段，慢慢往下滑，讀她從一間房走到世界舞台的故事。</p>
 <div class="links jumpchips"><a href="#story">成長史</a><a href="#albums">作品與專輯</a><a href="#edam">EDAM 與她的團隊</a><a href="#charity">捐款天使</a><a href="#awards">獎項與紀錄</a><a href="#more-iu">更多知恩</a></div>
 <div class="tl">
-<div><img src="assets/a1774894ef6ff632.jpg" alt="IU 年輕時期的照片，紅色高領毛衣" loading="lazy"><div><span class="yr">1993–2007</span><br><b>童年：一間房的歲月</b><p>1993-05-16 生於首爾，本名李知恩，藝名 IU 取「I and You 透過音樂成為一體」。家道中落時，她曾與弟弟、祖母擠在一間又冷、食物不足的房間逾一年，自述因此喜歡待在溫暖、能吃飽的練習室。約 20 次徵選落選、還遇過假經紀公司詐騙，2007 年簽進 LOEN（現 Kakao Entertainment），訓練 10 個月後出道。</p><p class="imgcredit">圖片出處：桌布照片蒐集自公開社群，版權歸原作者</p></div></div>
+<div><img src="assets/a1774894ef6ff632.jpg" alt="IU 年輕時期的照片，紅色高領毛衣" loading="lazy" style="object-position:50% 46%"><div><span class="yr">1993–2007</span><br><b>童年：一間房的歲月</b><p>1993-05-16 生於首爾，本名李知恩，藝名 IU 取「I and You 透過音樂成為一體」。家道中落時，她曾與弟弟、祖母擠在一間又冷、食物不足的房間逾一年，自述因此喜歡待在溫暖、能吃飽的練習室。約 20 次徵選落選、還遇過假經紀公司詐騙，2007 年簽進 LOEN（現 Kakao Entertainment），訓練 10 個月後出道。</p><p class="imgcredit">圖片出處：桌布照片蒐集自公開社群，版權歸原作者</p></div></div>
 <div><img src="assets/8397a131d7d9d001.jpg" alt="IU《Growing Up》專輯封面" loading="lazy" data-album-group="growingup" data-play-song="Boo" tabindex="0" role="button" title="點封面播放《Growing Up》" aria-label="播放《Growing Up》：跳到點歌頁從〈Boo〉開始播放整張專輯"><div><span class="yr">2008–2009</span><br><b>15 歲出道：從噓聲開始</b><p>2008-09-18 以〈迷兒（미아）〉首唱出道，台下傳來辱罵聲，銷量慘淡——她後來反而感謝這次失敗，讓她學會不被一時的評價定義。2009 年首張正規專輯《Growing Up》主打〈Boo〉、迷你專輯〈Marshmallow〉慢慢累積人氣，同年開始主持與綜藝，國民度一點一點長大。</p><p class="imgcredit">圖片出處：官方專輯／單曲封面 © EDAM Entertainment／Kakao Entertainment（早期作品為 LOEN）</p></div></div>
 <div><img src="assets/ff85632dbe29cc88.jpg" alt="IU《Real》專輯封面" loading="lazy" data-album-group="real" data-play-song="Good Day" tabindex="0" role="button" title="點封面播放《Real》" aria-label="播放《Real》：跳到點歌頁從〈Good Day〉開始播放整張專輯"><div><span class="yr">2010</span><br><b>〈Good Day〉三段高音，全國走紅</b><p>2010 年《Real》主打〈Good Day（좋은 날）〉的三段高音引爆全國，Gaon 五連冠，後來被 Billboard 列為 2010 年代最偉大 K-pop 歌曲第一名。同年她在《英雄豪傑》等綜藝以「國民妹妹」形象深入人心，從歌手變成全韓國都認識的女孩。</p><p class="imgcredit">圖片出處：官方專輯／單曲封面 © EDAM Entertainment／Kakao Entertainment（早期作品為 LOEN）</p></div></div>
 <div><img src="assets/8d46fd098145631a.jpg" alt="IU《Last Fantasy》專輯封面" loading="lazy" data-album-group="lastfantasy" data-play-song="You &amp; I" tabindex="0" role="button" title="點封面播放《Last Fantasy》" aria-label="播放《Last Fantasy》：跳到點歌頁從〈You & I〉開始播放整張專輯"><div><span class="yr">2011</span><br><b>《Last Fantasy》與〈You &amp; I〉</b><p>2011 年第二張正規專輯《Last Fantasy》主打〈You &amp; I〉再奪冠軍，演唱會中後段全場一起喊「아이유 참 좋다（IU 真的很棒）」的應援傳統就從這首歌開始。同年首度主演電視劇《Dream High》飾演金必淑，演員之路正式起步。</p><p class="imgcredit">圖片出處：官方專輯／單曲封面 © EDAM Entertainment／Kakao Entertainment（早期作品為 LOEN）</p></div></div>
