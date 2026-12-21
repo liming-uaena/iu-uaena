@@ -1658,6 +1658,7 @@ h2{font-size:22px}
 .weekgrid .weekbody{padding:4px 6px 4px 28px}
 .weekgrid .weekbody h3{font-size:22px;min-height:0}
 .weekgrid .weekbody>p:not(.weeksrc){min-height:0;-webkit-line-clamp:4}
+.weekgrid .weeksrc{display:block;-webkit-line-clamp:unset;overflow:visible}
 @media(hover:hover){.weekgrid>.weekcard:hover{transform:none;border-color:rgba(167,139,202,.3);box-shadow:none}.weekgrid>.weekcard:hover .weekmedia img{transform:scale(1.04)}}
 .weekgrid .weekmedia img{transition:transform .5s cubic-bezier(.22,1,.36,1)}
 @media(max-width:760px){
@@ -1967,7 +1968,7 @@ html.fs-lock{overflow:hidden}
 
 <section id="videos">
 <h2>必看舞台：燈一暗，知恩就站在你面前</h2>
-<p class="sub">大圖主打先看，下方依分類排成播放清單，挑你的命定舞台。滑鼠移上去偷看預覽，點下去開聲音。</p>
+<p class="sub">大圖主打先看，下方依分類排成播放清單，挑你的命定舞台。點下去才播放並開聲音，不會自動播放。</p>
 <div class="vfeature" id="vfeature">
 <div class="vftrack" id="vftrack" tabindex="0" aria-label="主打舞台輪播，可左右滑動"></div>
 <div class="vfbar"><div class="vfdots" id="vfdots" aria-label="主打舞台選片"></div><div class="vfarrows"><button type="button" id="vfprev" aria-label="上一支主打舞台"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button type="button" id="vfnext" aria-label="下一支主打舞台"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div></div>
@@ -2223,7 +2224,7 @@ html.fs-lock{overflow:hidden}
 <section id="albums">
 <h2>作品與專輯封面</h2><p class="sub">榜單紀錄：31 首冠軍單曲史上最多；PAK 21 首（加合作曲 22 首），兩種口徑並列。每一張都附上封面照。點任一張封面，會跳到點歌頁從代表曲開始播放整張專輯。</p>
 <h3 class="cheersub">正規專輯</h3>
-<div class="albums studio"><div class="album" data-album-group="growingup" data-play-song="Boo" tabindex="0" role="button" aria-label="播放《Growing Up》：跳到點歌頁從〈Boo〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/8397a131d7d9d001.jpg" alt="IU《Growing Up》專輯封面" loading="lazy"><div class="am"><span class="tag">正規專輯</span><b>Growing Up</b><span>2009-04-23 · Gaon 6</span><p>代表曲：Boo</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="lastfantasy" data-play-song="You &amp; I" tabindex="0" role="button" aria-label="播放《Last Fantasy》：跳到點歌頁從〈You & I〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/8d46fd098145631a.jpg" alt="IU《Last Fantasy》專輯封面" loading="lazy"><div class="am"><span class="tag">正規專輯</span><b>Last Fantasy</b><span>2011-11-29 · Gaon 1</span><p>代表曲：You &amp; I、秘密</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="moderntimes" data-play-song="The Red Shoes" tabindex="0" role="button" aria-label="播放《Modern Times》：跳到點歌頁從〈The Red Shoes〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/173c1e23cb3a1bf0.jpg" alt="IU《Modern Times》專輯封面" loading="lazy"><div class="am"><span class="tag">正規專輯</span><b>Modern Times</b><span>2013-10-08 · Gaon 1</span><p>代表曲：紅舞鞋</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="palette" data-play-song="Palette" tabindex="0" role="button" aria-label="播放《Palette》：跳到點歌頁從〈Palette〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/8dc8473274651737.jpg" alt="IU《Palette》專輯封面" loading="lazy"><div class="am"><span class="tag">正規專輯</span><b>Palette</b><span>2017-04-21 · Gaon 1 · Billboard 世界專輯榜 1</span><p>代表曲：夜信、Palette</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="lilac" data-play-song="LILAC" tabindex="0" role="button" aria-label="播放《LILAC》：跳到點歌頁從〈LILAC〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/c6af3a148b30acb3.jpg" alt="IU《LILAC》專輯封面" loading="lazy"><div class="am"><span class="tag">正規專輯</span><b>LILAC</b><span>2021-03-25 · Gaon 1 · KMCA 白金</span><p>代表曲：Celebrity、LILAC、Coin</p></div></div><div class="album hl" data-album-group="unknownplanet" data-play-song="Unknown Planet" tabindex="0" role="button" aria-label="播放《Unknown Person》：跳到點歌頁從〈Unknown Planet〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/7b1d6dd500bd66d5.jpg" alt="IU 2027 世界巡演海報概念照（《Unknown Person》正式封面尚未公布）" loading="lazy"><div class="am"><span class="tag">正規專輯</span><b>Unknown Person</b><span>2027-01-04 18:00 KST（預定）</span><p>正式封面尚未公布，圖為 IU 2027 巡演海報概念照。已知曲目：Unknown Planet、B-movie</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div></div>
+<div class="albums studio"><div class="album" data-album-group="growingup" data-play-song="Boo" tabindex="0" role="button" aria-label="播放《Growing Up》：跳到點歌頁從〈Boo〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/8397a131d7d9d001.jpg" alt="IU《Growing Up》專輯封面" loading="lazy"><div class="am"><span class="tag">正規專輯</span><b>Growing Up</b><span>2009-04-23 · Gaon 6</span><p>代表曲：Boo</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="lastfantasy" data-play-song="You &amp; I" tabindex="0" role="button" aria-label="播放《Last Fantasy》：跳到點歌頁從〈You & I〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/8d46fd098145631a.jpg" alt="IU《Last Fantasy》專輯封面" loading="lazy"><div class="am"><span class="tag">正規專輯</span><b>Last Fantasy</b><span>2011-11-29 · Gaon 1</span><p>代表曲：You &amp; I、秘密</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="moderntimes" data-play-song="The Red Shoes" tabindex="0" role="button" aria-label="播放《Modern Times》：跳到點歌頁從〈The Red Shoes〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/173c1e23cb3a1bf0.jpg" alt="IU《Modern Times》專輯封面" loading="lazy"><div class="am"><span class="tag">正規專輯</span><b>Modern Times</b><span>2013-10-08 · Gaon 1</span><p>代表曲：紅舞鞋</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="palette" data-play-song="Palette" tabindex="0" role="button" aria-label="播放《Palette》：跳到點歌頁從〈Palette〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/8dc8473274651737.jpg" alt="IU《Palette》專輯封面" loading="lazy"><div class="am"><span class="tag">正規專輯</span><b>Palette</b><span>2017-04-21 · Gaon 1 · Billboard 世界專輯榜 1</span><p>代表曲：夜信、Palette</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="lilac" data-play-song="LILAC" tabindex="0" role="button" aria-label="播放《LILAC》：跳到點歌頁從〈LILAC〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/c6af3a148b30acb3.jpg" alt="IU《LILAC》專輯封面" loading="lazy"><div class="am"><span class="tag">正規專輯</span><b>LILAC</b><span>2021-03-25 · Gaon 1 · KMCA 白金</span><p>代表曲：Celebrity、LILAC、Coin</p></div></div><div class="album hl" data-album-group="unknownplanet" data-play-song="Unknown Planet" tabindex="0" role="button" aria-label="播放《Unknown Person》：跳到點歌頁從〈Unknown Planet〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/7b1d6dd500bd66d5.jpg" alt="IU 2027 世界巡演海報概念照（《Unknown Person》正式封面尚未公布）" loading="lazy"><div class="am"><span class="tag">正規專輯</span><b>Unknown Person</b><span>2027-01-04 18:00 KST（預定）</span><p>正式封面尚未公布，圖為 IU 2027 巡演海報概念照（非正式封面）。2026-12-21 公布 12 首曲目表，主打第 2 首〈Good girl recipe〉，12 首歌詞全由 IU 單獨填寫、無 featuring。曲序：1 White Blackberry、2 Good girl recipe（TITLE）、3 B-movie、4 문제아에게、5 Dear my crazy soulmate、6 스테레오 클럽、7 릴스 테니스（Reels Tennis）、8 이 별로부터、9 stranger、10 페르세우스、11 문간에 선 슬픔、12 모노레일。</p><span class="albumcredit">圖說出處：IU 2027 巡演海報概念照 © EDAM Entertainment；正式封面尚未公布</span></div></div></div>
 <h3 class="cheersub">EP／翻唱／單曲</h3>
 <div class="albums eps"><div class="album" data-album-group="real" data-play-song="Good Day" tabindex="0" role="button" aria-label="播放《Real》：跳到點歌頁從〈Good Day〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/ff85632dbe29cc88.jpg" alt="IU《Real》專輯封面" loading="lazy"><div class="am"><span class="tag">EP</span><b>Real</b><span>2010 · EP</span><p>〈Good Day〉三段高音</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="flower1" data-play-song="The Meaning of You" tabindex="0" role="button" aria-label="播放《花書籤》：跳到點歌頁從〈The Meaning of You〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/4f34b193a1263cf2.jpg" alt="IU《花書籤》專輯封面" loading="lazy"><div class="am"><span class="tag">翻唱專輯</span><b>花書籤</b><span>2014 · 翻唱專輯</span><p>〈你的意義〉〈我的舊故事〉</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="chatshire" data-play-song="Twenty-three" tabindex="0" role="button" aria-label="播放《CHAT-SHIRE》：跳到點歌頁從〈Twenty-three〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/92e9e01190e4eaba.jpg" alt="IU《CHAT-SHIRE》專輯封面" loading="lazy"><div class="am"><span class="tag">EP</span><b>CHAT-SHIRE</b><span>2015 · EP</span><p>〈二十三〉包辦全部歌詞</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="flower2" data-play-song="Autumn Morning" tabindex="0" role="button" aria-label="播放《花書籤二》：跳到點歌頁從〈Autumn Morning〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/4a7c8a860701cac2.jpg" alt="IU《花書籤二》專輯封面" loading="lazy"><div class="am"><span class="tag">翻唱專輯</span><b>花書籤二</b><span>2017 · 翻唱專輯</span><p>〈秋日清晨〉〈秘密花園〉</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="bbibbi" data-play-song="BBIBBI" tabindex="0" role="button" aria-label="播放《BBIBBI》：跳到點歌頁從〈BBIBBI〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/9f24f94747e41795.jpg" alt="IU《BBIBBI》專輯封面" loading="lazy"><div class="am"><span class="tag">單曲</span><b>BBIBBI</b><span>2018 · 單曲</span><p>出道十週年，黃牌警告</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="lovepoem" data-play-song="Blueming" tabindex="0" role="button" aria-label="播放《Love Poem》：跳到點歌頁從〈Blueming〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/5025cbbfb87501e5.jpg" alt="IU《Love Poem》專輯封面" loading="lazy"><div class="am"><span class="tag">EP</span><b>Love Poem</b><span>2019 · EP</span><p>〈Blueming〉〈Love Poem〉雙冠軍</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="eight" data-play-song="eight" tabindex="0" role="button" aria-label="播放《eight》：跳到點歌頁從〈eight〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/7a3c72f690b63758.jpg" alt="IU《eight》專輯封面" loading="lazy"><div class="am"><span class="tag">單曲</span><b>eight</b><span>2020 · 單曲</span><p>Prod. &amp; Feat. SUGA</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="pieces" data-play-song="Drama" tabindex="0" role="button" aria-label="播放《Pieces》：跳到點歌頁從〈Drama〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/a5656159d22daa56.jpg" alt="IU《Pieces》專輯封面" loading="lazy"><div class="am"><span class="tag">EP</span><b>Pieces</b><span>2021 · EP</span><p>〈Drama〉〈冬眠〉</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="winning" data-play-song="Love wins all" tabindex="0" role="button" aria-label="播放《The Winning》：跳到點歌頁從〈Love wins all〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/3e049c9e064e248b.jpg" alt="IU《The Winning》專輯封面" loading="lazy"><div class="am"><span class="tag">EP</span><b>The Winning</b><span>2024 · EP</span><p>〈Love wins all〉〈Holssi〉</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="flower3" data-play-song="Never Ending Story" tabindex="0" role="button" aria-label="播放《花書籤三》：跳到點歌頁從〈Never Ending Story〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/32e4601a0ab2a8ab.jpg" alt="IU《花書籤三》專輯封面" loading="lazy"><div class="am"><span class="tag">翻唱專輯</span><b>花書籤三</b><span>2025 · 翻唱專輯</span><p>〈Never Ending Story〉〈美人〉</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div><div class="album" data-album-group="unknownplanet" data-play-song="Unknown Planet" tabindex="0" role="button" aria-label="播放《Unknown Planet》：跳到點歌頁從〈Unknown Planet〉開始播放整張專輯"><span class="albumplay" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.03 1.03 0 0 0 8 5.14Z"/></svg></span><img src="assets/3509bbbf72eb6811.jpg" alt="IU《Unknown Planet》專輯封面" loading="lazy"><div class="am"><span class="tag">先行雙主打</span><b>Unknown Planet</b><span>2026-09-10 · 先行雙主打</span><p>〈Dear my crazy soulmate〉</p><span class="albumcredit">封面出處：官方專輯封面 © EDAM／Kakao Entertainment</span></div></div></div>
 </section>
@@ -2371,7 +2372,7 @@ html.fs-lock{overflow:hidden}
 </div>
 </div>
 <div class="cards ticket-rows">
-<div class="card fx fx17"><b>高雄售票</b><p>UAENA 9 期預售 2026-12-25 12:00–12-26 08:00（台灣時間，tixCraft，需先於 Berriz 登記，登記已於 12-16 23:00 截止）；一般售票 12-26 12:00。票價／座位圖截至 12-15 未公布。</p><span class="more">高雄國家體育場（世運主場館）2027-02-13/14 18:30 開唱，是這次巡演的台灣第一站。預售登記已截止，沒登記到的 Uaena 請把握 12-26 一般售票。</span></div>
+<div class="card fx fx17"><b>高雄售票</b><p>UAENA 9 期會員優先購 2026-12-25 12:00–12-26 08:00（台灣時間，拓元 tixCraft，需先於 Berriz 登記，登記已於 12-16 23:00 截止）；一般開賣 12-26 12:00。截至 2026-12-21 查核，官方票價、座位圖、實名制與限購張數仍待公布，請勿採信網路預估價。</p><span class="more">高雄國家體育場（世運主場館）2027-02-13/14 18:30 開唱，是這次巡演的台灣第一站。預售登記已截止，沒登記到的 Uaena 請把握 12-26 一般售票。</span></div>
 <div class="card fx fx18"><b>台北售票</b><p>台北大巨蛋場售票時間截至 2026-12-14/15 未公布，請以 EDAM 公告與主辦方頁面為準。</p><span class="more">台北大巨蛋 2027-04-17/18 連唱兩天，排在東京巨蛋（04-07/08）之後、香港啟德（04-24/25）之前。售票消息一公布，這裡會更新。</span></div>
 <div class="card fx fx19"><b>其他城市</b><p>曼谷已於 AllTicket 開賣（Trip.com 通路截止日有 12-16 與 12-31 兩說，待核）；布拉干粉絲預售 12-19。</p><span class="more">巡演共 10 城 19 場：曼谷、布拉干、高雄、雪梨、新加坡、吉隆坡、東京、台北、香港、雅加達。東京巨蛋是韓國女歌手首位個人專場。</span></div>
 </div>
@@ -2517,16 +2518,42 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 </section>
 
 <section id="news">
-<h2>知恩快訊 Top 10</h2><p class="sub">共 10 則，截至 2026-12-17。點任一則看詳細，每則附新聞來源連結。售票資訊變動快，購票前請再核對官方公告。</p>
+<h2>知恩快訊 Top 10</h2><p class="sub">共 10 則，截至 2026-12-21。點任一則看詳細，每則附新聞來源連結。售票資訊變動快，購票前請再核對官方公告。</p>
 <div class="newsjump" aria-label="最新消息快速跳轉">
-<a href="#news-1">1 〈B-movie〉預告</a><a href="#news-2">2 第六張專輯</a><a href="#news-3">3 巡演名稱</a><a href="#news-4">4 Melon 年終數據</a><a href="#news-5">5 IG 清空直播</a><a href="#news-6">6 高雄售票</a><a href="#news-7">7 台北大巨蛋</a><a href="#news-8">8 東京巨蛋紀錄</a><a href="#news-9">9 先行雙主打</a><a href="#news-10">10 《大君夫人》近況</a>
+<a href="#news-1">1 曲目表公布</a><a href="#news-2">2 〈Reels Tennis〉預告</a><a href="#news-3">3 巡演預告片</a><a href="#news-4">4 〈B-movie〉預告</a><a href="#news-5">5 第六張專輯</a><a href="#news-6">6 巡演名稱</a><a href="#news-7">7 Melon 年終數據</a><a href="#news-8">8 IG 清空直播</a><a href="#news-9">9 高雄售票</a><a href="#news-10">10 台北大巨蛋</a>
 </div>
 <div class="newshead"><span class="top10badge">TOP 10</span><span class="newsarrows"><button type="button" class="newsarrow" data-dir="-1" aria-label="最新消息上一頁"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m14.5 5.5-6 6.5 6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="newsarrow" data-dir="1" aria-label="最新消息下一頁"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9.5 5.5 6 6.5-6 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div>
 <div class="newsgrid" id="newsrail" aria-label="最新消息 Top 10，每頁 3 則、每 5 秒自動翻頁，第 10 名單獨一頁">
 <div class="newstrack" id="newstrack">
 <div class="newspage" role="group" aria-label="第 1 到 3 名">
 
-<article class="newscard featured" id="news-1" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/d1528a74c099539d.jpg');--pos:58% 28%"><span class="newsnum">1</span>
+<article class="newscard featured" id="news-1" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/7b1d6dd500bd66d5.jpg');--pos:50% 30%"><span class="newsnum">1</span>
+<div class="newsmeta"><span class="newsdate">2026-12-21</span><span class="newstag gold">曲目表公布</span></div>
+<h3>《Unknown Person》12 首曲目表公布，主打〈Good girl recipe〉，全碟歌詞 IU 單獨填寫</h3>
+<div class="newsdetail"><p>《Unknown Person》曲目表已於 <span class="key">2026-12-21 00:00 KST</span> 公布：共 <span class="key">12 首</span>，主打是第 2 首〈Good girl recipe〉，12 首歌詞全由 IU 單獨填寫、無 featuring。專輯將於 2027-01-04 18:00 KST 發行。</p>
+<p>完整曲序：1 White Blackberry、2 Good girl recipe（TITLE）、3 B-movie、4 문제아에게、5 Dear my crazy soulmate、6 스테레오 클럽、7 릴스 테니스（Reels Tennis）、8 이 별로부터、9 stranger、10 페르세우스、11 문간에 선 슬픔、12 모노레일。</p>
+<p class="newsimgcredit">配圖出處：IU 2027 巡演海報概念照 © EDAM Entertainment（正式封面尚未公布，此圖不是曲目表圖；曲目表圖見下方原文連結）</p><div class="newslinks"><a class="src" href="https://www.instagram.com/p/DhK6OKeye90/" target="_blank" rel="noopener">Instagram @dlwlrma 原文 ↗</a><a class="src" href="https://www.instagram.com/p/DhK6f-7IUQg/" target="_blank" rel="noopener">Instagram @iu_edamofficial 原文 ↗</a><a class="src" href="https://x.com/_iuofficial/status/2134665138833596914" target="_blank" rel="noopener">官方 X @_iuofficial ↗</a><a class="src" href="https://www.starnewskorea.com/en/music/2026/12/21/2026122108041791325" target="_blank" rel="noopener">Star News 報導 ↗</a><a class="in" href="#weekly">站內：每週更新看曲目表圖 →</a><a class="in" href="#albums">站內：作品區曲目表 →</a></div></div>
+</article>
+
+<article class="newscard" id="news-2" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/d6d99425f234eb1b.jpg');--pos:50% 35%"><span class="newsnum">2</span>
+<div class="newsmeta"><span class="newsdate">2026-12-18</span><span class="newstag gold">MV 預告</span></div>
+<h3>〈Reels Tennis〉MV 預告公開：與 Uaena 的訊息對話，結尾問「What do you think of me?」</h3>
+<div class="newsdetail"><p>收錄曲〈릴스 테니스（Reels Tennis）〉的 MV 預告於 <span class="key">2026-12-18 00:00 KST</span> 由官方公開，約 17–18 秒的直式影片：畫面是 IU 與 Uaena 的訊息對話、身邊放著網球道具，結尾響起歌詞「<span class="key">What do you think of me?</span>」。</p>
+<p>完整 MV 將於 <span class="key">2027-01-18 18:00 KST</span> 公開；專輯《Unknown Person》先在 2027-01-04 18:00 KST 發行，這首歌排在曲目表第 7 首。</p>
+<p class="newsimgcredit">配圖出處：官方 YouTube〈Reels Tennis〉MV 預告縮圖 © EDAM Entertainment（이지금 [IU Official]）</p><div class="newslinks"><a class="src" href="https://www.youtube.com/watch?v=hcCr0dR5h74" target="_blank" rel="noopener">YouTube 看預告 ↗</a><a class="src" href="https://www.instagram.com/reel/DhDczbGvHvY/" target="_blank" rel="noopener">Instagram @dlwlrma ↗</a><a class="src" href="https://www.sportschosun.com/en/k-pop/2026-12-18/202612180100106980008203" target="_blank" rel="noopener">Sports Chosun 報導 ↗</a><a class="in" href="#weekly">站內：每週更新內嵌播放 →</a></div></div>
+</article>
+
+<article class="newscard" id="news-3" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/6d8457afff38ec9d.jpg');--pos:50% 50%"><span class="newsnum">3</span>
+<div class="newsmeta"><span class="newsdate">2026-12-18</span><span class="newstag">世界巡演</span></div>
+<h3>2027 世界巡演〈A Known Person〉預告片公開，約 4 分鐘</h3>
+<div class="newsdetail"><p>官方於 <span class="key">2026-12-18</span> 在 YouTube 公開 2027 世界巡演「<span class="key">A Known Person</span>」約 4 分鐘的預告片，官方 Instagram @iu_edamofficial 同步發布短片。巡演名稱與新專輯《Unknown Person》互相對照。</p>
+<p>巡演 2027-01-16／17 從曼谷 Rajamangala National Stadium 出發，台灣場為 02-13／14 高雄國家體育場與 04-17／18 台北大巨蛋；完整場次與售票時程見站內巡演區。</p>
+<p class="newsimgcredit">配圖出處：官方 YouTube 巡演預告縮圖 © EDAM Entertainment（이지금 [IU Official]）</p><div class="newslinks"><a class="src" href="https://www.youtube.com/watch?v=JS4rH-CpTVE" target="_blank" rel="noopener">YouTube 看預告 ↗</a><a class="src" href="https://www.instagram.com/reel/DhFYbhEoLzF/" target="_blank" rel="noopener">Instagram @iu_edamofficial ↗</a><a class="in" href="#tour">站內：完整巡演表 →</a></div></div>
+</article>
+
+</div>
+<div class="newspage" role="group" aria-label="第 4 到 6 名">
+<article class="newscard" id="news-4" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/d1528a74c099539d.jpg');--pos:58% 28%"><span class="newsnum">4</span>
 <div class="newsmeta"><span class="newsdate">2026-12-16</span><span class="newstag gold">新歌預告</span></div>
 <h3>〈B-movie〉MV 預告公開：與許南俊陽台吻戲，影評人李東振驚喜客串</h3>
 <div class="newsdetail"><p>EDAM 於 12 月 16 日凌晨公開第六張專輯收錄曲〈B-movie〉約 <span class="key">27 秒的 MV 預告</span>，這是回歸日程表中五支「Unknown Video」的第一支。IU 化身古典老電影女主角，身穿白洋裝站在鮮花欄杆前，伸手替許南俊遮雨——致敬兩人去年合作的〈Never Ending Story〉MV 擋雨場景；接著兩人在陽台相擁接吻，鏡頭切到戴著招牌紅框眼鏡的影評人李東振露出驚訝表情，成為最大彩蛋。</p>
@@ -2534,15 +2561,15 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <p class="newsimgcredit">配圖出處：EDAM 官方〈B-movie〉預告畫面（YouTube 이지금 [IU Official]）</p><div class="newslinks"><a class="src" href="https://star.ettoday.net/news/3289467" target="_blank" rel="noopener">閱讀報導 ↗</a><a class="src" href="https://www.youtube.com/watch?v=cuX6_hAKaIc" target="_blank" rel="noopener">YouTube 看預告 ↗</a><a class="in" href="#videos">站內：影片區直接播放 →</a></div></div>
 </article>
 
-<article class="newscard" id="news-2" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/60f54f9d9cc1d72a.jpg');--pos:50% 35%"><span class="newsnum">2</span>
+<article class="newscard" id="news-5" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/60f54f9d9cc1d72a.jpg');--pos:50% 35%"><span class="newsnum">5</span>
 <div class="newsmeta"><span class="newsdate">2026-12-14／15</span><span class="newstag">新專輯</span></div>
 <h3>第六張正規專輯《Unknown Person》定檔 2027-01-04，睽違近六年</h3>
-<div class="newsdetail"><p>EDAM 於 12 月 14 日晚間釋出預告片〈stranger〉，午夜再公開專輯日程：第六張正規專輯將於 <span class="key">2027-01-04 18:00 KST</span>（台灣時間 17:00）發行，距 2021 年《LILAC》近六年。日程做成可加入手機的共享行事曆，12 月 16 日起陸續公開五支影片，<span class="key">12 月 21 日公布曲目表</span>，另有內容未明的「Unknown Feed」與「Unknown Event」。</p>
+<div class="newsdetail"><p>EDAM 於 12 月 14 日晚間釋出預告片〈stranger〉，午夜再公開專輯日程：第六張正規專輯將於 <span class="key">2027-01-04 18:00 KST</span>（台灣時間 17:00）發行，距 2021 年《LILAC》近六年。日程做成可加入手機的共享行事曆，12 月 16 日起陸續公開五支影片，<span class="key">12 月 21 日已公布曲目表</span>，另有內容未明的「Unknown Feed」與「Unknown Event」。</p>
 <p>這張專輯原定 2026 年下半年與演唱會一起推出，7 月因 IU 長期耳咽管開放症惡化、醫療團隊建議暫緩大型演出而延期；12 月 10 日她先在 Melon 年終影片中確認「2027 年發行」，這次終於定下確切日期。</p>
 <p class="newsimgcredit">配圖出處：EDAM 官方〈stranger〉預告畫面（YouTube 이지금 [IU Official]／Instagram @dlwlrma）</p><div class="newslinks"><a class="src" href="https://www.mk.co.kr/en/musics/12234300" target="_blank" rel="noopener">閱讀報導 ↗</a><a class="src" href="https://cn.yna.co.kr/view/ACK20261215000800881" target="_blank" rel="noopener">韓聯社報導 ↗</a><a class="in" href="#songs">站內：歌曲區先聽先行曲 →</a></div></div>
 </article>
 
-<article class="newscard" id="news-3" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/e351032eb450da66.jpg');--pos:50% 12%"><span class="newsnum">3</span>
+<article class="newscard" id="news-6" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/e351032eb450da66.jpg');--pos:50% 12%"><span class="newsnum">6</span>
 <div class="newsmeta"><span class="newsdate">2026-12-14／15</span><span class="newstag">世界巡演</span></div>
 <h3>巡演定名「A Known Person」，與專輯《Unknown Person》概念對照</h3>
 <div class="newsdetail"><p>EDAM 同步公開兩張巡演海報，正式定名「<span class="key">2027 IU WORLD TOUR CONCERT ‘A Known Person’</span>」：個人 IG 的「Unknown Person（未知的人）」對上官方帳號的「A Known Person（已知的人）」，〈stranger〉預告中「有時不想認識你、也不想認識自己」的歌詞正是這個概念的註腳。</p>
@@ -2551,8 +2578,8 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 </article>
 
 </div>
-<div class="newspage" role="group" aria-label="第 4 到 6 名">
-<article class="newscard" id="news-4" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/5518a89feb62ae76.jpg');--pos:50% 30%"><span class="newsnum">4</span>
+<div class="newspage" role="group" aria-label="第 7 到 9 名">
+<article class="newscard" id="news-7" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/5518a89feb62ae76.jpg');--pos:50% 30%"><span class="newsnum">7</span>
 <div class="newsmeta"><span class="newsdate">2026-12-14</span><span class="newstag">音源成績</span></div>
 <h3>Melon 年終結算：2026 年播放逾 2.3 億次，〈Love wins all〉仍是年度最愛</h3>
 <div class="newsdetail"><p>Melon「2026 年終結算」由 IU 打頭陣：今年她在 Melon 累計播放 <span class="key">逾 2 億 3038 萬次</span>，聽眾逾 319 萬人。最常被播放的不是新歌，而是 2024 年的〈Love wins all〉，逾 180 萬人播放逾 2558 萬次；〈Never Ending Story〉逾 1924 萬次、〈Through the Night〉逾 902 萬次、〈Blueming〉逾 634 萬次，新舊歌曲一起長紅。</p>
@@ -2560,7 +2587,7 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <p class="newsimgcredit">配圖出處：〈Love wins all〉MV 畫面 © EDAM Entertainment</p><div class="newslinks"><a class="src" href="https://www.starnewskorea.com/zh/music/2026/12/14/2026121408362231497" target="_blank" rel="noopener">閱讀報導 ↗</a><a class="in" href="#songs">站內：歌曲區播放 →</a></div></div>
 </article>
 
-<article class="newscard" id="news-5" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/eb2234913f3a8ba0.jpg');--pos:88% 18%"><span class="newsnum">5</span>
+<article class="newscard" id="news-8" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/eb2234913f3a8ba0.jpg');--pos:88% 18%"><span class="newsnum">8</span>
 <div class="newsmeta"><span class="newsdate">2026-12-11／12</span><span class="newstag">回歸造勢</span></div>
 <h3>清空 3336 萬追蹤的 IG、無預警沉默直播，簡介只剩「Unknown Person」</h3>
 <div class="newsdetail"><p>12 月 11 日，IU 突然刪光個人 Instagram（@dlwlrma，約 <span class="key">3,336 萬追蹤</span>）所有貼文與頭像，簡介改成「Unknown Person」，引發粉絲猜測。隔日她無預警開了約 8 分鐘直播，幾乎不說話、只播放音樂片段，結束後簡介新增「2027.01.04 6PM (KST)」，率先揭曉發行日期。</p>
@@ -2568,48 +2595,22 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <p class="newsimgcredit">配圖出處：Instagram @dlwlrma 頁面截圖（經中時新聞網、JUKSY 報導）</p><div class="newslinks"><a class="src" href="https://www.sportschosun.com/en/celebrity/2026-12-15/202612150100086170006661" target="_blank" rel="noopener">閱讀報導 ↗</a><a class="src" href="https://www.instagram.com/dlwlrma" target="_blank" rel="noopener">IU 的 Instagram ↗</a></div></div>
 </article>
 
-<article class="newscard" id="news-6" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/8e04f5756881c23d.jpg');--pos:68% 32%"><span class="newsnum">6</span>
+<article class="newscard" id="news-9" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/8e04f5756881c23d.jpg');--pos:68% 32%"><span class="newsnum">9</span>
 <div class="newsmeta"><span class="newsdate">2026-12-11 公布</span><span class="newstag gold">台灣售票</span></div>
 <h3>高雄場售票時程出爐：會員預售 12-25、一般售票 12-26 拓元開賣</h3>
 <div class="newsdetail"><p>高雄場 <span class="key">2027-02-13／14 18:30</span> 在高雄國家體育場（世運主場館）連唱兩天，售票平台為拓元 tixCraft。UAENA 9 期會員預售登記已於 12 月 16 日 23:00（台灣時間）截止；完成登記者可於 <span class="key">12-25 12:00 至 12-26 08:00</span> 優先購票，購票時輸入「12 碼會員編號＋Berriz 登記手機末 4 碼」組成的 16 碼驗證碼。</p>
-<p>一般售票 <span class="key">12-26 12:00</span> 全面開賣，建議提前完成拓元帳號手機驗證。票價、座位圖、實名制與限購張數截至目前尚未公布，以主辦單位 iMe TW 後續公告為準。</p>
+<p>一般售票 <span class="key">12-26 12:00</span> 全面開賣，建議提前完成拓元帳號手機驗證。截至 2026-12-21 查核，官方票價、座位圖、實名制與限購張數仍未公布、維持「待公布」，不要把網路預估價當官方價；以主辦單位 iMe TW 後續公告為準。</p>
 <p class="newsimgcredit">配圖出處：蒐集自公開報導之配圖，版權歸原作者（報導連結見卡片）</p><div class="newslinks"><a class="src" href="https://www.nownews.com/news/6900237" target="_blank" rel="noopener">售票整理 ↗</a><a class="src" href="https://star.sanlih.com.tw/news/1953165" target="_blank" rel="noopener">三立新聞報導 ↗</a><a class="in" href="#tour">站內：演唱會專區 →</a></div></div>
 </article>
 
 </div>
-<div class="newspage" role="group" aria-label="第 7 到 9 名">
-<article class="newscard" id="news-7" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/bf2c30dd3b9bc473.jpg');--pos:50% 32%"><span class="newsnum">7</span>
+<div class="newspage solo" role="group" aria-label="第 10 名，單獨一頁">
+<article class="newscard" id="news-10" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/bf2c30dd3b9bc473.jpg');--pos:50% 32%"><span class="newsnum">10</span>
 <div class="newsmeta"><span class="newsdate">2027-04-17／18</span><span class="newstag gold">台灣場次</span></div>
 <h3>台北大巨蛋連唱兩天，台灣雙城共 4 場；台北售票尚未公布</h3>
 <div class="newsdetail"><p>這次巡演台灣一口氣安排兩座城市：2 月先唱高雄世運，<span class="key">4 月 17、18 日再登台北大巨蛋</span>，是 IU 繼 2024 年台北小巨蛋後睽違近三年來台，也是她首度攻上這兩座大型場館。台北場排在東京巨蛋（04-07／08）之後、香港啟德（04-24／25）之前。</p>
 <p>台北場由遠雄創藝承辦，但售票時間、平台、票價與座位圖截至 12 月中仍未公布；看到「已可購票」或私下轉售的訊息先不要匯款，等官方公告。</p>
 <p class="newsimgcredit">配圖出處：蒐集自公開報導之配圖，版權歸原作者（報導連結見卡片）</p><div class="newslinks"><a class="src" href="https://news.tvbs.com.tw/entertainment/jk-pop/4055274" target="_blank" rel="noopener">閱讀報導 ↗</a><a class="in" href="#tour">站內：演唱會專區 →</a></div></div>
-</article>
-
-<article class="newscard" id="news-8" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/1eefdea6621521fd.jpg');--pos:55% 22%"><span class="newsnum">8</span>
-<div class="newsmeta"><span class="newsdate">2026-11-23 公布</span><span class="newstag">歷史紀錄</span></div>
-<h3>東京巨蛋兩場：韓國女歌手首位個人專場，約 5.5 萬人場館</h3>
-<div class="newsdetail"><p>EDAM 11 月 23 日公布首波巡演行程時，東京站最受矚目：<span class="key">2027-04-07／08 東京巨蛋</span>連唱兩天，IU 將成為首位在此舉辦個人專場的韓國女歌手。東京巨蛋演唱會容量約 5.5 萬人，過去登上此舞台的韓國藝人多為團體。</p>
-<p>這也是她繼 2022 年首爾奧林匹克主競技場、2024 年首爾世界盃競技場之後，第三座以個人名義攻下的大型場館。東京場票價與售票方式截至 12 月中尚未公布。</p>
-<p class="newsimgcredit">配圖出處：蒐集自公開報導之配圖，版權歸原作者（報導連結見卡片）</p><div class="newslinks"><a class="src" href="https://www.koreaherald.com/article/print/10968737" target="_blank" rel="noopener">Korea Herald 報導 ↗</a><a class="src" href="https://www.koreatimes.co.kr/entertainment/k-pop/20261124/iu-to-become-1st-korean-female-soloist-to-headline-tokyo-dome" target="_blank" rel="noopener">Korea Times 報導 ↗</a><a class="in" href="#tour">站內：完整巡演表 →</a></div></div>
-</article>
-
-<article class="newscard" id="news-9" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/3509bbbf72eb6811.jpg');--pos:50% 28%"><span class="newsnum">9</span>
-<div class="newsmeta"><span class="newsdate">2026-09-10／16</span><span class="newstag">先行單曲</span></div>
-<h3>先行雙主打〈Unknown Planet〉〈Dear my crazy soulmate〉，後者獻給劉寅娜</h3>
-<div class="newsdetail"><p>專輯延期期間，IU 於 9 月 10 日先發行數位單曲，收錄雙主打〈Unknown Planet（이 별로부터）〉與〈Dear my crazy soulmate〉，兩首皆由她親自作詞，之後將收進第六張專輯。〈Dear my crazy soulmate〉的歌曲介紹只有一句「<span class="key">獻給劉寅娜</span>」，MV 請來金英玉、羅文姬飾演相伴多年的老友，IU 與沈達琪演鄰里警察，囚犯編號「2288」還藏了兩人的專屬數字。</p>
-<p>〈Unknown Planet〉MV 於 9 月 16 日公開，IU 與智利演員 Jorge López 透過虛構視訊服務「PLANET」跨越星球相連。單曲發行當天即登上 Melon HOT100、Genie、Bugs 等榜冠軍，並拿下台灣、新加坡 iTunes Top Songs 第一名。</p>
-<p class="newsimgcredit">配圖出處：官方專輯／單曲封面 © EDAM Entertainment／Kakao Entertainment（早期作品為 LOEN）</p><div class="newslinks"><a class="src" href="https://kagit.kr/posts/iu-loves-you-in-na" target="_blank" rel="noopener">閱讀報導 ↗</a><a class="in" href="#videos">站內：影片區看 MV →</a><a class="in" href="#songs">站內：歌曲區播放 →</a></div></div>
-</article>
-
-</div>
-<div class="newspage solo" role="group" aria-label="第 10 名，單獨一頁">
-<article class="newscard" id="news-10" tabindex="0" aria-label="最新消息，點一下開啟詳細小視窗" style="--poster:url('assets/7d75ef9411389b7e.jpg');--pos:50% 10%"><span class="newsnum">10</span>
-<div class="newsmeta"><span class="newsdate">2026-12-30 頒獎</span><span class="newstag">演員近況</span></div>
-<h3>《21世紀大君夫人》MBC 年度收視冠軍，年底演技大獎大賞熱門</h3>
-<div class="newsdetail"><p>IU 與邊佑錫主演的《21世紀大君夫人》以最高 <span class="key">13.8%</span> 的全國收視成為今年 MBC 電視劇收視第一；大結局首都圈 14.1%、瞬間最高 16.1%。劇情設定在 21 世紀君主立憲制的大韓民國，IU 飾演財閥千金成熙周，與邊佑錫的理安大君先婚後愛，兩人十年前曾在《月之戀人－步步驚心：麗》短暫對戲。</p>
-<p>不過劇集尾聲因登基儀式使用「千歲」「九旒冕冠」等引發歷史考據爭議，製作團隊與兩位主演都已公開道歉並修正播出版本。12 月 30 日 MBC 演技大獎的大賞之爭，這部劇與《法官李漢英》被視為兩大熱門。</p>
-<p class="newsimgcredit">配圖出處：《21世紀大君夫人》劇照 © MBC</p><div class="newslinks"><a class="src" href="https://www.mk.co.kr/cn/broadcasting-service/12223667" target="_blank" rel="noopener">閱讀報導 ↗</a><a class="in" href="#story">站內：知恩成長史 →</a></div></div>
 </article>
 </div>
 </div>
@@ -2629,7 +2630,7 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <div class="newsmodal-backdrop" id="newsmodal" hidden>
 <div class="newsmodal" id="newsmodalbox" role="dialog" aria-modal="true" aria-labelledby="newsmodal-title">
 <button type="button" class="newsmodal-close" id="newsmodal-close" aria-label="關閉小視窗"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg></button>
-<div class="newsmodal-hero"><img id="newsmodal-img" src="assets/d1528a74c099539d.jpg" alt=""><span class="newsmodal-rank" id="newsmodal-rank" aria-hidden="true">1</span></div>
+<div class="newsmodal-hero"><img id="newsmodal-img" src="assets/7b1d6dd500bd66d5.jpg" alt=""><span class="newsmodal-rank" id="newsmodal-rank" aria-hidden="true">1</span></div>
 <div class="newsmodal-body">
 <div class="newsmeta" id="newsmodal-meta"></div>
 <h3 id="newsmodal-title"></h3>
@@ -2645,8 +2646,8 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 </section>
 
 <section id="weekly">
-<div class="weekhead"><h2>每週更新：社群精選</h2><span class="weekbadge">本週 12/11–12/17</span></div>
-<p class="sub">本期更新於 2026-12-17，下次每週一更新。官方與粉絲帳號分開標示，逐張標明出處與日期。</p>
+<div class="weekhead"><h2>每週更新：社群精選</h2><span class="weekbadge">本週 12/18–12/21</span></div>
+<p class="sub">本期更新於 2026-12-21，下次每週一更新。官方與粉絲帳號分開標示，逐張標明平台、帳號、日期與原文連結；上一期的〈B-movie〉、〈stranger〉等卡片保留在本週新卡之後。</p>
 <div class="weekfilters" role="group" aria-label="每週更新篩選">
 <button type="button" class="on" data-weekfilter="all" aria-pressed="true">全部</button>
 <button type="button" data-weekfilter="ig" aria-pressed="false">Instagram</button>
@@ -2656,6 +2657,62 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <button type="button" data-weekfilter="article" aria-pressed="false">文章</button>
 </div>
 <div class="weekgrid" aria-label="每週更新社群精選列表">
+
+<article class="weekcard" data-cat="ig article">
+<div class="weekmedia tall"><span class="weekplat">Instagram · 官方曲目表</span><iframe src="https://www.instagram.com/p/DhK6OKeye90/embed/" title="IU Instagram Unknown Person 曲目表貼文" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
+<div class="weekbody"><h3>《Unknown Person》曲目表公布：12 首全由 IU 填詞，主打〈Good girl recipe〉</h3>
+<p>曲目表已於 2026-12-21 00:00 KST 公布：共 12 首，主打第 2 首〈Good girl recipe〉，12 首歌詞全由 IU 單獨填寫、無 featuring。完整曲序：1 White Blackberry、2 Good girl recipe（TITLE）、3 B-movie、4 문제아에게、5 Dear my crazy soulmate、6 스테레오 클럽、7 릴스 테니스（Reels Tennis）、8 이 별로부터、9 stranger、10 페르세우스、11 문간에 선 슬픔、12 모노레일。內嵌框即官方曲目表圖，可直接滑看。</p>
+<p class="weeksrc">出處：Instagram 官方個人帳號 @dlwlrma · 2026-12-21 · <a href="https://www.instagram.com/p/DhK6OKeye90/" target="_blank" rel="noopener">在 Instagram 看原文 ↗</a><br>同步公布：Instagram 官方 @iu_edamofficial · <a href="https://www.instagram.com/p/DhK6f-7IUQg/" target="_blank" rel="noopener">原文 ↗</a>；官方 X @_iuofficial · <a href="https://x.com/_iuofficial/status/2134665138833596914" target="_blank" rel="noopener">原文 ↗</a><br>報導：<a href="https://www.starnewskorea.com/en/music/2026/12/21/2026122108041791325" target="_blank" rel="noopener">Star News Korea（2026-12-21）</a></p></div>
+</article>
+
+<article class="weekcard" data-cat="video ig">
+<div class="weekmedia"><span class="weekplat">YouTube · 官方 MV 預告</span><iframe src="https://www.youtube-nocookie.com/embed/hcCr0dR5h74?rel=0&enablejsapi=1" title="IU Reels Tennis MV 預告" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="weekbody"><h3>〈Reels Tennis〉MV 預告：和 Uaena 的訊息對話</h3>
+<p>2026-12-18 00:00 KST 官方公開約 17–18 秒的直式預告：IU 與 Uaena 的訊息對話、網球道具，結尾歌詞「What do you think of me?」。完整 MV 2027-01-18 18:00 KST 公開，專輯 2027-01-04 18:00 KST 發行。</p>
+<p class="weeksrc">出處：YouTube 官方頻道 이지금 [IU Official] · 2026-12-18 · <a href="https://www.youtube.com/watch?v=hcCr0dR5h74" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a><br>同步發布：Instagram 官方 @dlwlrma · <a href="https://www.instagram.com/reel/DhDczbGvHvY/" target="_blank" rel="noopener">Reels 原文 ↗</a><br>報導：<a href="https://www.sportschosun.com/en/k-pop/2026-12-18/202612180100106980008203" target="_blank" rel="noopener">Sports Chosun（2026-12-18）</a></p></div>
+</article>
+
+<article class="weekcard" data-cat="video ig">
+<div class="weekmedia"><span class="weekplat">YouTube · 官方巡演預告</span><iframe src="https://www.youtube-nocookie.com/embed/JS4rH-CpTVE?rel=0&enablejsapi=1" title="2027 IU 世界巡演 A Known Person 預告" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="weekbody"><h3>2027 世界巡演〈A Known Person〉預告片</h3>
+<p>2026-12-18 官方公開約 4 分鐘的巡演預告：2027 IU WORLD TOUR「A Known Person」，與新專輯《Unknown Person》概念對照。巡演 2027-01-16／17 從曼谷出發，台灣高雄、台北兩城都在行程內。</p>
+<p class="weeksrc">出處：YouTube 官方頻道 이지금 [IU Official] · 2026-12-18 · <a href="https://www.youtube.com/watch?v=JS4rH-CpTVE" target="_blank" rel="noopener">在 YouTube 觀看 ↗</a><br>同步發布：Instagram 官方 @iu_edamofficial · <a href="https://www.instagram.com/reel/DhFYbhEoLzF/" target="_blank" rel="noopener">Reels 原文 ↗</a></p></div>
+</article>
+
+<article class="weekcard" data-cat="ig article">
+<div class="weekmedia tall"><span class="weekplat">Instagram · 官方預告照片</span><iframe src="https://www.instagram.com/p/DhH9MJOEmA5/embed/" title="IU Instagram Unknown Person 新預告照片組" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
+<div class="weekbody"><h3>新預告照片：「How's it feel to see me again, your Unknown Person?」</h3>
+<p>2026-12-19 至 12-20 00:00 KST，官方 X／社群接連公開新預告照片，caption 含「How's it feel to see me again, your Unknown Person?」與「U and me.」。兩組照片都在下方原文連結，內嵌框可滑看第一組；每句 caption 對應哪一張以原文為準，本站不逐張硬配。</p>
+<p class="weeksrc">出處：Instagram 官方個人帳號 @dlwlrma · 2026-12-19／20 · <a href="https://www.instagram.com/p/DhH9MJOEmA5/" target="_blank" rel="noopener">照片組一 ↗</a>、<a href="https://www.instagram.com/p/DhK2lX9kko2/" target="_blank" rel="noopener">照片組二 ↗</a><br>報導：<a href="https://www.allkpop.com/article/2026/12/iu-highlights-her-striking-natural-beauty-in-new-teaser-photos-for-her-upcoming-full-album-unknown-person" target="_blank" rel="noopener">allkpop 預告照片報導</a></p></div>
+</article>
+
+<article class="weekcard" data-cat="ig video">
+<div class="weekmedia tall"><span class="weekplat">Instagram · 官方曼谷場預告</span><iframe src="https://www.instagram.com/reel/DhKGnWTu8AM/embed/" title="IU 曼谷場預告 Instagram Reels" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
+<div class="weekbody"><h3>曼谷場預告：2027-01-16／17 Rajamangala 體育場</h3>
+<p>官方帳號發布巡演首站曼谷場預告：2027-01-16／17 在 Rajamangala National Stadium 連唱兩天，是「A Known Person」世界巡演的起點，之後依序前往布拉干、高雄等城市。</p>
+<p class="weeksrc">出處：Instagram 官方 @iu_edamofficial · 2026-12-20 · <a href="https://www.instagram.com/reel/DhKGnWTu8AM/" target="_blank" rel="noopener">在 Instagram 看原文 ↗</a></p></div>
+</article>
+
+<article class="weekcard" data-cat="fb article">
+<div class="weekmedia"><span class="weekplat">Facebook · 官方專頁</span><img src="assets/c2f4a844d4ec56fa.jpg" alt="IU 官方 Facebook 專頁頭像，白色上衣肖像照" loading="lazy" style="object-position:50% 22%"></div>
+<div class="weekbody"><h3>官方 Facebook 同步發布曲目表圖</h3>
+<p>IU 官方 Facebook 專頁「아이유(IU)」也同步貼出《Unknown Person》曲目表圖，與 Instagram、X 同一波公布。左圖為官方專頁頭像，曲目表圖請點原文看。</p>
+<p class="weeksrc">出處：Facebook 官方專頁 아이유(IU) · 2026-12-20（台灣時間深夜，對應韓國 12-21 00:00 KST 公布）· <a href="https://www.facebook.com/iu.loen/posts/pfbid0h7QqWRpyLkg5zjNddS8rf6W5hWH2kRRxbuw1oHcRq3D2dhQ2WWMhKjN5bcGbgEuYl" target="_blank" rel="noopener">在 Facebook 看原文 ↗</a></p></div>
+</article>
+
+<article class="weekcard" data-cat="threads article">
+<div class="weekmedia"><span class="weekplat">Threads · 粉絲分享（非官方）</span><img src="assets/7b1d6dd500bd66d5.jpg" alt="IU 2027 世界巡演海報概念照，正式專輯封面尚未公布" loading="lazy" style="object-position:50% 30%"></div>
+<div class="weekbody"><h3>Threads 粉絲分享與整理曲目表（非官方）</h3>
+<p>曲目表公布後，Threads 上已有粉絲分享曲目表圖與整理版，方便快速對照 12 首曲序。以下兩則都是粉絲帳號、非官方發布，內容核對請以官方 @dlwlrma／@iu_edamofficial 原文為準。左圖為巡演海報概念照，不是粉絲貼文原圖。</p>
+<p class="weeksrc">出處：Threads 粉絲帳號（非官方）@r.yuuuuuulllllllll · 2026-12-20（台灣時間深夜，韓國已是 12-21）· <a href="https://www.threads.com/@r.yuuuuuulllllllll/post/DhLL8yuIAiH" target="_blank" rel="noopener">分享曲目表圖 ↗</a><br>Threads 粉絲帳號（非官方）@nntcosmicnews · 2026-12-21 · <a href="https://www.threads.com/@nntcosmicnews/post/DhLS7vnH4Kb" target="_blank" rel="noopener">整理曲目表 ↗</a></p></div>
+</article>
+
+<article class="weekcard" data-cat="fb article">
+<div class="weekmedia"><span class="weekplat">Facebook · 粉絲專頁（非官方）</span><img src="assets/c2f4a844d4ec56fa.jpg" alt="IU 白色上衣肖像照" loading="lazy" style="object-position:50% 38%"></div>
+<div class="weekbody"><h3>Facebook 粉絲專頁 Stantasy for IU 分享曲目表（非官方）</h3>
+<p>粉絲專頁 Stantasy for IU 分享了《Unknown Person》曲目表，方便同好轉傳對照。這是粉絲專頁、非官方發布，曲序與主打請以官方公布為準。</p>
+<p class="weeksrc">出處：Facebook 粉絲專頁（非官方）Stantasy for IU · 2026-12-20（台灣時間深夜，韓國已是 12-21）· <a href="https://www.facebook.com/stantasyforiu/posts/pfbid0T4vT7hNhinZ5QtmguL8U9ajKDVdF983yALu5WTiPYvQoehWkbnZk7KmMDTVVFbPBl" target="_blank" rel="noopener">在 Facebook 看原文 ↗</a></p></div>
+</article>
 
 <article class="weekcard" data-cat="ig video">
 <div class="weekmedia tall"><span class="weekplat">Instagram · 官方圖片／影片</span><iframe src="https://www.instagram.com/p/Dg7yC4SEs2p/embed/" title="IU Instagram Low Battery 貼文" loading="lazy" scrolling="no" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe></div>
@@ -2688,7 +2745,7 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <article class="weekcard" data-cat="article ig">
 <div class="weekmedia"><span class="weekplat">文章 · 巡演海報</span><img src="assets/e351032eb450da66.jpg" alt="2027 IU 世界巡演 A Known Person 官方海報" loading="lazy" style="object-position:50% 30%"></div>
 <div class="weekbody"><h3>巡演定名「A Known Person」，專輯時程公開</h3>
-<p>EDAM 於 12/14–15 接連公開兩張世界巡演海報與專輯行事曆：2027 世界巡演定名「A Known Person」，與專輯的「Unknown Person」互相呼應；曲目表預定 12/21 公開。</p>
+<p>EDAM 於 12/14–15 接連公開兩張世界巡演海報與專輯行事曆：2027 世界巡演定名「A Known Person」，與專輯的「Unknown Person」互相呼應；曲目表已於 12/21 公布（見本週第一則）。</p>
 <p class="weeksrc">出處：<a href="https://www.allkpop.com/article/2026/12/iu-wipes-social-media-and-shares-cryptic-photos-ahead-of-stranger-comeback" target="_blank" rel="noopener">allkpop</a>、<a href="https://www.sportschosun.com/en/celebrity/2026-12-15/202612150100086400006675" target="_blank" rel="noopener">Sports Chosun</a>（2026-12-15）<br>海報：EDAM 官方公開</p></div>
 </article>
 
@@ -3063,7 +3120,7 @@ window.setIcoBtn=function(el,icon,text){if(el)el.innerHTML=(window.Ico[icon]||''
 <li>每週更新社群精選：Threads／Instagram／Facebook 原貼文，逐則標明帳號、日期與原文連結。</li>
 <li>同步應援練習器歌詞與應援段落：參考官方 Fanchants Guide、IU Fanchants 應援詞網站（fanchants.iutsc.com）與公開同步歌詞時間軸；中文翻譯為 AI 翻譯、空耳為連音近似唸法，僅供粉絲練習，歌詞版權歸原作者與權利人。點歌區開唱秒數以公開同步歌詞第一句時間為主、MV 版合理估計。</li>
 <li>巡演地圖：© OpenStreetMap contributors；官方頻道縮圖為各官方帳號公開頭像／縮圖；選單 GIF 與便利貼底圖桌布為粉絲蒐集，版權歸原作者；知恩動態圖、便利貼 AI 回覆與韓文語音為 AI 生成。</li>
-<li>資料來源（2026-12-17 讀取）：<a href="https://en.wikipedia.org/wiki/IU_(entertainer)" target="_blank" rel="noopener">Wikipedia IU</a>、<a href="https://en.wikipedia.org/wiki/IU_discography" target="_blank" rel="noopener">唱片目錄</a>、<a href="https://www.koreatimes.co.kr/entertainment/k-pop/20261124/iu-to-become-1st-korean-female-soloist-to-headline-tokyo-dome" target="_blank" rel="noopener">Korea Times 巡演報導</a>、<a href="https://www.edam-ent.com" target="_blank" rel="noopener">EDAM</a>。專輯正式名稱待 EDAM 曲目表最終確認。</li>
+<li>資料來源（2026-12-17 讀取）：<a href="https://en.wikipedia.org/wiki/IU_(entertainer)" target="_blank" rel="noopener">Wikipedia IU</a>、<a href="https://en.wikipedia.org/wiki/IU_discography" target="_blank" rel="noopener">唱片目錄</a>、<a href="https://www.koreatimes.co.kr/entertainment/k-pop/20261124/iu-to-become-1st-korean-female-soloist-to-headline-tokyo-dome" target="_blank" rel="noopener">Korea Times 巡演報導</a>、<a href="https://www.edam-ent.com" target="_blank" rel="noopener">EDAM</a>。本週更新（2026-12-21 讀取）：官方 Instagram @dlwlrma／@iu_edamofficial、官方 X @_iuofficial、官方 YouTube 이지금 [IU Official]、Facebook 官方專頁 아이유(IU)，與 Star News Korea、Sports Chosun、allkpop 報導，原文連結逐則附於每週更新與知恩快訊卡片；Threads／Facebook 粉絲貼文已標明非官方。</li>
 <li>「dlwlrma」是韓文鍵盤打「이지금（知金）」的結果，也雙關「此時此刻」。</li>
 </ul>
 <p>便利貼牆上的 <b>AI 回覆與韓文語音均為 AI 生成</b>，並非 IU 本人的發言或錄音，也不代表 IU 本人或 EDAM 的立場。</p>
